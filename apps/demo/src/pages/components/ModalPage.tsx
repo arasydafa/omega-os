@@ -101,6 +101,8 @@ const [open, setOpen] = useState(false);
         { name: 'footer', type: 'ReactNode', defaultValue: '-', desc: 'Right-aligned action row.' },
         { name: 'icon', type: 'ReactNode', defaultValue: '-', desc: 'Leading title icon, e.g. trash-2 for destructive confirms.' },
         { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", defaultValue: "'md'", desc: 'Panel width: 380 / 420 / 640 / 896px.' },
+        { name: 'initialFocusRef', type: 'RefObject<HTMLElement | null>', defaultValue: '-', desc: 'Element to focus on open instead of the panel, e.g. Cancel in a destructive dialog.' },
+        { name: 'role', type: "'dialog' | 'alertdialog'", defaultValue: "'dialog'", desc: 'Use alertdialog when the user must decide.' },
       ]}
       rules={[
         'Destructive confirms use maroon + trash-2, with Cancel (secondary) beside Delete.',
