@@ -5,27 +5,34 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.3.0] - hooks, layout, light class, docs overhaul
+
 ### Added
 
-- Docs: Theme customization page. A scoped retheme you can try, the Tailwind
-  recipe for changing the brand color and radius (compiled and checked), and a
-  token reference generated from `tokens.css`.
-- Docs: Playground page. Pick a component (Button, Badge, Alert, Input, Tag,
+- `useTheme`: light and dark in one hook. The `dark` class on `<html>` is the
+  source of truth, the choice is remembered in localStorage, it follows the
+  system until the user chooses, and it syncs other tabs. `toggle(origin)` plays
+  the circular reveal. No provider needed.
+- `useMediaQuery(query)` and `useBreakpoint()` with the `BREAKPOINTS` table
+  (Tailwind's defaults, which the preset keeps). Safe on the server: false and
+  `base` until mount.
+- `Stack` (row or column with a gap from the spacing scale, `align`, `justify`,
+  `wrap`, `as`) and `Container` (centered, width-capped, responsive padding).
+- `tokens.css`: a `.light` class (alongside `.dark`) forces the light theme on an
+  element and its children, for example a light card inside a dark page.
+- Docs: Playground. Pick a component (Button, Badge, Alert, Input, Tag,
   Progress, Avatar, Spinner), edit its props, and get a live preview with a
   copyable snippet. Theme (page, light, dark) and width (full, 768, 390) can be
   forced. Settings live in the URL, so a link shares exactly what you see.
-- `tokens.css`: a `.light` class (alongside `.dark`) forces the light theme on an
-  element and its children, for example a light card inside a dark page.
-- Docs: foundations pages for Design principles, Spacing, Elevation, Motion,
-  Breakpoints, Dark mode and Accessibility.
-- Docs: component pages gain a "Copy for AI" button (the page as markdown),
-  an "On this page" rail on wide screens, and a Preview/Code toggle per
-  variant.
-- Docs: sidebar groups fold with an icon and chevron, the group holding the
-  current page opens on navigation, and the fold state is remembered.
-- Docs: Getting started walkthrough and an in-site Changelog page.
-- Docs: API reference page listing every public export (kind, related types,
-  link to its docs page), generated from the live package entry point.
+- Docs: Theme customization (a scoped retheme you can try, the Tailwind recipe
+  for the brand color and radius, and a token reference generated from
+  `tokens.css`), plus foundations pages for Design principles, Spacing,
+  Elevation, Motion, Breakpoints, Dark mode and Accessibility.
+- Docs: component pages gain a "Copy for AI" button (the page as markdown), an
+  "On this page" rail on wide screens, and a Preview/Code toggle per variant.
+  Sidebar groups fold, open on the current page, and remember their state.
+- Docs: Getting started, Changelog, API reference (generated from the live
+  package entry point), and pages for the new hooks, Stack and Container.
 - `AGENTS.md`: usage rules for AI coding assistants.
 - `npm run check:routes` (also in CI): fails when a docs route points at a
   missing page or a nav/search link is unregistered.
