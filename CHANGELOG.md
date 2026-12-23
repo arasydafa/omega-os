@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `tokens.css`: a `.light` class (alongside `.dark`) forces the light theme on an
+  element and its children, for example a light card inside a dark page.
+- Docs: foundations pages for Design principles, Spacing, Elevation, Motion,
+  Breakpoints, Dark mode and Accessibility.
 - Docs: component pages gain a "Copy for AI" button (the page as markdown),
   an "On this page" rail on wide screens, and a Preview/Code toggle per
   variant.

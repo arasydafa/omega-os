@@ -75,7 +75,7 @@ export function TypographyPage() {
         'Muted text supports the message. It never carries it alone.',
         'Mono is reserved for code, addresses, and logs.',
       ]}
-      prev={{ to: '/components', label: 'Components' }}
+      prev={{ to: '/foundations/design-principles', label: 'Design principles' }}
       next={{ to: '/foundations/colors', label: 'Colors' }}
     />
   );

@@ -16,6 +16,13 @@ const PAGES_DIR = path.join(root, 'apps', 'demo', 'src', 'pages');
 
 /** Demo page file (relative to PAGES_DIR) -> library interfaces. Null skips (token tables). */
 const PAGE_MAP = {
+  'foundations/DesignPrinciplesPage.tsx': null,
+  'foundations/SpacingPage.tsx': null,
+  'foundations/ElevationPage.tsx': null,
+  'foundations/MotionPage.tsx': null,
+  'foundations/BreakpointsPage.tsx': null,
+  'foundations/DarkModePage.tsx': null,
+  'foundations/AccessibilityPage.tsx': null,
   'foundations/TypographyPage.tsx': null,
   'foundations/ColorsPage.tsx': null,
   'foundations/RadiusPage.tsx': null,

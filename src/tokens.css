@@ -9,7 +9,8 @@
 
 /* OmegaOS Design Tokens v0.1 — light default, dark via `.dark` */
 
-:root {
+:root,
+.light {
   --ot-font-sans: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
   --ot-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
 
