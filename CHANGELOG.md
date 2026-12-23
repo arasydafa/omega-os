@@ -8,6 +8,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Docs: Getting started walkthrough and an in-site Changelog page.
+- Docs: API reference page listing every public export (kind, related types,
+  link to its docs page), generated from the live package entry point.
 - `AGENTS.md`: usage rules for AI coding assistants.
 - `npm run check:routes` (also in CI): fails when a docs route points at a
   missing page or a nav/search link is unregistered.
