@@ -94,6 +94,15 @@ export type { LogLine, LogLevel, LogViewerProps } from './components/LogViewer.j
 export { Markdown } from './components/Markdown.js';
 export type { MarkdownProps } from './components/Markdown.js';
 
+export { ConfirmDialog } from './components/ConfirmDialog.js';
+export type { ConfirmDialogProps } from './components/ConfirmDialog.js';
+
+export { Popover } from './components/Popover.js';
+export type { PopoverPosition, PopoverProps } from './components/Popover.js';
+
+export { Tag, TagInput } from './components/Tag.js';
+export type { TagInputProps, TagProps } from './components/Tag.js';
+
 export { Modal } from './components/Modal.js';
 export type { ModalProps, ModalSize } from './components/Modal.js';
 

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Accordion } from './Accordion.js';
 import { Drawer } from './Drawer.js';
+import { Modal } from './Modal.js';
 import { Tabs } from './Tabs.js';
 
 afterEach(() => {
@@ -144,5 +145,27 @@ describe('Accordion keyboard', () => {
     await user.click(screen.getByRole('button', { name: /One/ }));
     await user.click(screen.getByRole('button', { name: /Two/ }));
     expect(onMulti).toHaveBeenLastCalledWith(['1', '2']);
+  });
+});
+
+describe('focus stays put when the parent re-renders with a new onClose', () => {
+  it.each([
+    ['modal', Modal],
+    ['drawer', Drawer],
+  ] as const)('%s keeps focus on the active input', async (_name, Cmp) => {
+    const user = userEvent.setup();
+    const ui = () => (
+      // A fresh inline onClose on every render, as most apps write it.
+      <Cmp open onClose={() => {}} title="Form">
+        <input aria-label="Name" />
+      </Cmp>
+    );
+    const { rerender } = render(ui());
+    const input = screen.getByLabelText('Name');
+    await user.click(input);
+    expect(input).toHaveFocus();
+    rerender(ui());
+    rerender(ui());
+    expect(input).toHaveFocus();
   });
 });
