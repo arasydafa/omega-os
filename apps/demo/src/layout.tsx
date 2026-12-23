@@ -24,8 +24,8 @@ export function PageLoading() {
 }
 
 export function DocsLayout() {
-  const [dark, setDark] = useState(false);
-  const [icon, setIcon] = useState<'sun' | 'moon'>('moon');
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const icon = dark ? 'sun' : 'moon';
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const location = useLocation();
@@ -44,8 +44,12 @@ export function DocsLayout() {
     toggleThemeReveal(x, y, () => {
       const next = !dark;
       setDark(next);
-      setIcon(next ? 'sun' : 'moon');
       document.documentElement.classList.toggle('dark', next);
+      try {
+        localStorage.setItem('omega-theme', next ? 'dark' : 'light');
+      } catch {
+        /* storage unavailable: theme still applies for this session */
+      }
     });
   };
 
