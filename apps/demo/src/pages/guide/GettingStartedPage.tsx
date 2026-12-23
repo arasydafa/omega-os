@@ -3,26 +3,25 @@ import { Link } from 'react-router-dom';
 import { Alert, CodeBlock, Tabs } from '@omega-os/ui';
 import { ArrowRight } from 'lucide-react';
 
-const TARBALL = 'https://github.com/arasydafa/omega-os/releases/download/v1.1.1/omega-os-ui-1.1.1.tgz';
-
 const SOURCES = [
-  { id: 'release', label: 'GitHub release' },
+  { id: 'github', label: 'GitHub' },
   { id: 'local', label: 'Local checkout' },
   { id: 'npm', label: 'npm' },
 ];
 
 const INSTALL: Record<string, { note: ReactNode; code: string }> = {
-  release: {
-    note: 'Works today. Each release attaches the packed tarball.',
-    code: `npm install ${TARBALL} lucide-react`,
+  github: {
+    note: 'Works today. The package builds itself during install, so expect a few seconds. Add #<commit> to pin a version.',
+    code: 'npm install github:arasydafa/omega-os lucide-react',
   },
   local: {
-    note: 'Best while you are changing the library itself.',
+    note: 'Best while you are changing the library itself. npm pack builds it and writes a tarball you can install anywhere.',
     code: `git clone https://github.com/arasydafa/omega-os
-cd omega-os && npm ci && npm run build
+cd omega-os && npm install && npm pack   # omega-os-ui-<version>.tgz
 
 # in your app
-npm install file:../omega-os lucide-react`,
+npm install ../omega-os/omega-os-ui-<version>.tgz lucide-react
+# or link the checkout: npm install file:../omega-os lucide-react`,
   },
   npm: {
     note: 'Not published yet. This is the command once the package is on npm.',
@@ -46,7 +45,7 @@ function Step({ n, title, last, children }: { n: number; title: string; last?: b
 }
 
 export function GettingStartedPage() {
-  const [source, setSource] = useState('release');
+  const [source, setSource] = useState('github');
   const install = INSTALL[source];
 
   return (
