@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Spinner } from './Spinner.js';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'solid' | 'danger' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'solid' | 'danger' | 'ghost' | 'inverse' | 'inverse-outline';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -19,6 +19,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
   solid: 'bg-ot-surface-2 border-ot-border text-ot-text hover:bg-ot-border',
   danger: 'bg-maroon text-white hover:bg-maroon-600',
   ghost: 'bg-transparent text-ot-muted hover:bg-ot-surface hover:text-ot-text',
+  // For use on navy or other dark fills, in both themes.
+  inverse: 'bg-white text-navy hover:bg-white/90',
+  'inverse-outline': 'bg-transparent border-white/40 text-white hover:bg-white/10',
 };
 
 const SIZES: Record<ButtonSize, string> = {

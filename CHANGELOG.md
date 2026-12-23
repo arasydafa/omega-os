@@ -5,6 +5,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `Button` gained `inverse` and `inverse-outline` variants for navy and
+  other dark fills.
+
+### Changed
+
+- Demo: Icons page loads a static icon map instead of the whole lucide
+  namespace (chunk 763 kB down to 29 kB).
+- Demo: home hero buttons are readable, hero has a subtle grid backdrop,
+  and the content column is wider.
+
 ## [1.1.1] - latin font subset, full docs site
 
 ### Added
