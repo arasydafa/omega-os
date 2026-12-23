@@ -88,7 +88,7 @@ localStorage.setItem('omega-theme', dark ? 'dark' : 'light');`,
         'Check every new screen in both themes before shipping.',
       ]}
       prev={{ to: '/foundations/icons', label: 'Icons' }}
-      next={{ to: '/foundations/accessibility', label: 'Accessibility' }}
+      next={{ to: '/foundations/theme-customization', label: 'Theme customization' }}
     />
   );
 }
