@@ -23,6 +23,7 @@ export const PAGE_INDEX: PageIndexEntry[] = [
   { id: 'breakpoints', label: 'Breakpoints', group: 'Foundations', to: '/foundations/breakpoints', keywords: 'responsive mobile first sm md lg xl 2xl width screen' },
   { id: 'dark-mode', label: 'Dark mode', group: 'Foundations', to: '/foundations/dark-mode', keywords: 'theme toggle class reveal flash localStorage prefers-color-scheme' },
   { id: 'accessibility', label: 'Accessibility', group: 'Foundations', to: '/foundations/accessibility', keywords: 'a11y keyboard focus aria screen reader contrast reduced motion label' },
+  { id: 'theme-customization', label: 'Theme customization', group: 'Foundations', to: '/foundations/theme-customization', keywords: 'theme override css variables tailwind config rebrand brand color radius token reference scoped sand midnight' },
   { id: 'typography', label: 'Typography', group: 'Foundations', to: '/foundations/typography', keywords: 'font jakarta mono heading body muted scale type' },
   { id: 'colors', label: 'Colors', group: 'Foundations', to: '/foundations/colors', keywords: 'navy maroon status surface tint token palette blue yellow green' },
   { id: 'radius', label: 'Radius', group: 'Foundations', to: '/foundations/radius', keywords: 'rounded corner pill 8 12 16 20' },

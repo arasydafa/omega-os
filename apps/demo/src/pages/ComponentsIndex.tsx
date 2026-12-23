@@ -29,6 +29,7 @@ const DIRECTORY: DirGroup[] = [
       { name: 'Breakpoints', desc: 'Mobile first widths.', to: '/foundations/breakpoints' },
       { name: 'Icons', desc: 'Approved lucide set, no emoji.', to: '/foundations/icons' },
       { name: 'Dark mode', desc: 'One class flips every token.', to: '/foundations/dark-mode' },
+      { name: 'Theme customization', desc: 'Variables, Tailwind config, token reference.', to: '/foundations/theme-customization' },
       { name: 'Accessibility', desc: 'Keyboard, labels, focus.', to: '/foundations/accessibility' },
     ],
   },
