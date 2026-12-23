@@ -34,6 +34,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Getting started', to: '/getting-started' },
       { label: 'All components', to: '/components' },
       { label: 'Showcase', to: '/showcase' },
+      { label: 'Playground', to: '/playground' },
       { label: 'API reference', to: '/api' },
       { label: 'Changelog', to: '/changelog' },
     ],

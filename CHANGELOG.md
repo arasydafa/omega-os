@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Docs: Playground page. Pick a component (Button, Badge, Alert, Input, Tag,
+  Progress, Avatar, Spinner), edit its props, and get a live preview with a
+  copyable snippet. Theme (page, light, dark) and width (full, 768, 390) can be
+  forced. Settings live in the URL, so a link shares exactly what you see.
 - `tokens.css`: a `.light` class (alongside `.dark`) forces the light theme on an
   element and its children, for example a light card inside a dark page.
 - Docs: foundations pages for Design principles, Spacing, Elevation, Motion,
