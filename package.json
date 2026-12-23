@@ -35,7 +35,7 @@
     "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "tsc -p tsconfig.build.json && node scripts/copy-assets.cjs",
     "verify": "node scripts/verify-dist.cjs",
-    "prepack": "npm run build"
+    "prepare": "npm run build"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.2.5",

@@ -22,9 +22,31 @@ default with dark via `class="dark"`, rounded everything, lucide icons only.
 
 ## Install
 
+The package is not on npm yet, so install it from GitHub. The package builds
+itself during install, so the first install takes a few seconds:
+
 ```bash
-npm install @omega-os/ui lucide-react
+npm install github:arasydafa/omega-os lucide-react
 ```
+
+Pin a commit or tag for a reproducible install, for example
+`github:arasydafa/omega-os#<commit>`.
+
+Other ways, before the first npm release:
+
+```bash
+# a packed tarball (npm pack builds it first)
+git clone https://github.com/arasydafa/omega-os && cd omega-os
+npm install && npm pack        # writes omega-os-ui-<version>.tgz
+npm install ../omega-os/omega-os-ui-<version>.tgz   # in your app
+
+# or link a local checkout (build it once with `npm run build`)
+npm install file:../omega-os
+```
+
+Once the package is published to npm it will be `npm install @omega-os/ui lucide-react`.
+Tagging a release (`v*`) publishes to npm and attaches the tarball to a GitHub
+release; that has not happened yet.
 
 Peer dependencies: `react` and `react-dom` (>=18), `tailwindcss` ^3.3, and
 `lucide-react`. The `Markdown` component additionally needs two optional
@@ -35,14 +57,6 @@ npm install react-markdown remark-gfm
 ```
 
 Without them `Markdown` falls back to plain text and logs a hint.
-
-Before the first npm release, or to try an unreleased build, install from
-GitHub Releases (each release attaches the packed `.tgz`) or a local checkout:
-
-```bash
-npm install https://github.com/arasydafa/omega-os/releases/download/v1.1.1/omega-os-ui-1.1.1.tgz
-npm install file:../omega-os
-```
 
 ## Usage
 
