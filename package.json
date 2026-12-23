@@ -31,6 +31,7 @@
     "test:coverage": "vitest run --coverage",
     "check:docs": "node scripts/check-docs-props.cjs",
     "check:preview": "node scripts/check-preview.cjs",
+    "check:routes": "node scripts/check-routes.cjs",
     "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "tsc -p tsconfig.build.json && node scripts/copy-assets.cjs",
     "verify": "node scripts/verify-dist.cjs",

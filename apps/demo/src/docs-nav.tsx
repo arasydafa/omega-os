@@ -16,8 +16,10 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Start',
     items: [
       { label: 'Home', to: '/' },
+      { label: 'Getting started', to: '/getting-started' },
       { label: 'All components', to: '/components' },
       { label: 'Showcase', to: '/showcase' },
+      { label: 'Changelog', to: '/changelog' },
     ],
   },
   {

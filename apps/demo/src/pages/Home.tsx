@@ -120,7 +120,12 @@ export function Home() {
 
       <section className="mt-4 rounded-ot-lg border border-ot-border bg-ot-surface p-5">
         <h2 className="mb-1 text-lg font-bold">Quickstart</h2>
-        <p className="mb-4 text-sm text-ot-muted">Tokens, Tailwind preset, then semantic classes.</p>
+        <p className="mb-4 text-sm text-ot-muted">
+          Tokens, Tailwind preset, then semantic classes.{' '}
+          <Link to="/getting-started" className="font-semibold text-navy-text underline-offset-2 hover:underline">
+            Full walkthrough
+          </Link>
+        </p>
         <div className="grid gap-3">
           <CodeBlock language="tsx" code={`import '@omega-os/ui/tokens.css';`} />
           <CodeBlock
