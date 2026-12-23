@@ -1,0 +1,37 @@
+name: Release
+
+# Push a tag like v1.2.0 (matching package.json) to publish to npm and attach
+# an installable tarball to the GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --no-audit --no-fund
+      - name: Tag must match package.json version
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm run check && npm run lint && npm test
+      - run: npm run build && npm run verify
+      - name: Pack tarball
+        run: npm pack
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: GitHub release with tarball
+        run: gh release create "${GITHUB_REF_NAME}" ./*.tgz --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

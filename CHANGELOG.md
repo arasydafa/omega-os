@@ -14,7 +14,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Drawer focus trap, restore and exit animation, Tabs and Accordion
   keyboard navigation.
 
+- Release workflow: pushing a `v*` tag publishes to npm with provenance and
+  attaches the packed tarball to a GitHub release. `publishConfig` is public.
+
 ### Changed
+
+- `Markdown` loads `react-markdown` and `remark-gfm` lazily. Both moved from
+  `dependencies` to optional `peerDependencies`; install them if you use
+  `Markdown`, otherwise it renders plain text. Apps that skip `Markdown` no
+  longer install or bundle them.
 
 - CI cancels superseded runs on the same ref.
 - Demo: docs routes are a single table backed by `import.meta.glob`
