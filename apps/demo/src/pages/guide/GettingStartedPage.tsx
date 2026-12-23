@@ -1,0 +1,147 @@
+import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { Alert, CodeBlock, Tabs } from '@omega-os/ui';
+import { ArrowRight } from 'lucide-react';
+
+const TARBALL = 'https://github.com/arasydafa/omega-os/releases/download/v1.1.1/omega-os-ui-1.1.1.tgz';
+
+const SOURCES = [
+  { id: 'release', label: 'GitHub release' },
+  { id: 'local', label: 'Local checkout' },
+  { id: 'npm', label: 'npm' },
+];
+
+const INSTALL: Record<string, { note: ReactNode; code: string }> = {
+  release: {
+    note: 'Works today. Each release attaches the packed tarball.',
+    code: `npm install ${TARBALL} lucide-react`,
+  },
+  local: {
+    note: 'Best while you are changing the library itself.',
+    code: `git clone https://github.com/arasydafa/omega-os
+cd omega-os && npm ci && npm run build
+
+# in your app
+npm install file:../omega-os lucide-react`,
+  },
+  npm: {
+    note: 'Not published yet. This is the command once the package is on npm.',
+    code: 'npm install @omega-os/ui lucide-react',
+  },
+};
+
+function Step({ n, title, last, children }: { n: number; title: string; last?: boolean; children: ReactNode }) {
+  return (
+    <li className="relative grid grid-cols-[2.25rem_1fr] gap-x-4">
+      <div className="flex flex-col items-center">
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-navy text-sm font-extrabold text-white">{n}</span>
+        {!last && <span aria-hidden="true" className="mt-1 w-px flex-1 bg-ot-border" />}
+      </div>
+      <div className={`min-w-0 ${last ? '' : 'pb-8'}`}>
+        <h2 className="pt-1.5 text-lg font-bold">{title}</h2>
+        <div className="mt-2 grid gap-3 text-sm text-ot-muted">{children}</div>
+      </div>
+    </li>
+  );
+}
+
+export function GettingStartedPage() {
+  const [source, setSource] = useState('release');
+  const install = INSTALL[source];
+
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <header className="mb-6">
+        <p className="text-xs font-bold uppercase tracking-wider text-navy-text">Getting started</p>
+        <h1 className="mt-1 text-3xl font-extrabold tracking-tight md:text-4xl">From zero to a themed page</h1>
+        <p className="mt-2 text-sm text-ot-muted md:text-base">
+          Five steps. You need a React 18+ app that already uses Tailwind 3.
+        </p>
+      </header>
+
+      <ol className="rounded-ot-lg border border-ot-border bg-ot-surface p-5 md:p-7">
+        <Step n={1} title="Install the package">
+          <Tabs tabs={SOURCES} value={source} onChange={setSource} label="Install source" />
+          <p>{install.note}</p>
+          <CodeBlock language="bash" code={install.code} />
+          <p>
+            Peers: <code className="font-mono text-ot-text">react</code>, <code className="font-mono text-ot-text">react-dom</code>,{' '}
+            <code className="font-mono text-ot-text">tailwindcss</code> and{' '}
+            <code className="font-mono text-ot-text">lucide-react</code>.
+          </p>
+        </Step>
+
+        <Step n={2} title="Load the tokens">
+          <p>Import the CSS variables once, at the entry of your app, so theme colors exist before anything renders.</p>
+          <CodeBlock language="tsx" code={`// src/main.tsx\nimport '@omega-os/ui/tokens.css';`} />
+        </Step>
+
+        <Step n={3} title="Add the Tailwind preset">
+          <p>
+            The preset gives you the semantic classes (<code className="font-mono text-ot-text">bg-ot-surface</code>,{' '}
+            <code className="font-mono text-ot-text">rounded-ot-md</code>). Include the library in{' '}
+            <code className="font-mono text-ot-text">content</code> so its classes are not purged.
+          </p>
+          <CodeBlock
+            language="js"
+            code={`// tailwind.config.js
+export default {
+  presets: [require('@omega-os/ui/tailwind.preset.js')],
+  content: ['./index.html', './src/**/*.{ts,tsx}', './node_modules/@omega-os/ui/dist/**/*.js'],
+};`}
+          />
+        </Step>
+
+        <Step n={4} title="Render a component">
+          <CodeBlock
+            language="tsx"
+            code={`import { Alert, Button } from '@omega-os/ui';
+
+export function Hello() {
+  return (
+    <div className="grid gap-3 bg-ot-bg p-6 text-ot-text">
+      <Alert tone="success" title="It works.">Tokens and preset are wired.</Alert>
+      <Button>Continue</Button>
+    </div>
+  );
+}`}
+          />
+        </Step>
+
+        <Step n={5} title="Turn on dark mode" last>
+          <p>
+            Dark mode is one class on <code className="font-mono text-ot-text">&lt;html&gt;</code>. Every component follows it.
+          </p>
+          <CodeBlock language="ts" code={`document.documentElement.classList.toggle('dark');`} />
+          <Alert tone="info" title="Optional: Markdown.">
+            The <code className="font-mono">Markdown</code> component needs{' '}
+            <code className="font-mono">npm install react-markdown remark-gfm</code>. Everything else works without them.
+          </Alert>
+        </Step>
+      </ol>
+
+      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+        <Link
+          to="/foundations/colors"
+          className="group flex items-center justify-between rounded-ot-md border border-ot-border bg-ot-surface p-4 transition-colors hover:border-navy"
+        >
+          <span>
+            <span className="block text-sm font-bold">Learn the tokens</span>
+            <span className="text-[13px] text-ot-muted">Colors, type, radius, icons</span>
+          </span>
+          <ArrowRight size={16} className="text-ot-muted transition-transform group-hover:translate-x-0.5" />
+        </Link>
+        <Link
+          to="/components"
+          className="group flex items-center justify-between rounded-ot-md border border-ot-border bg-ot-surface p-4 transition-colors hover:border-navy"
+        >
+          <span>
+            <span className="block text-sm font-bold">Pick a component</span>
+            <span className="text-[13px] text-ot-muted">Preview, usage, API</span>
+          </span>
+          <ArrowRight size={16} className="text-ot-muted transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+    </div>
+  );
+}

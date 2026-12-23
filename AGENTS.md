@@ -1,0 +1,36 @@
+# Using @omega-os/ui (notes for AI coding assistants)
+
+Short rules so generated code matches the design system. Human docs live at
+https://arasydafa.github.io/omega-os/.
+
+## Setup
+
+- `import '@omega-os/ui/tokens.css'` once, at the app entry.
+- Tailwind: `presets: [require('@omega-os/ui/tailwind.preset.js')]` and add
+  `./node_modules/@omega-os/ui/dist/**/*.js` to `content`.
+- Peers: react, react-dom, tailwindcss 3, lucide-react. `Markdown` also needs
+  the optional `react-markdown` and `remark-gfm`.
+
+## Rules
+
+- Colors come from tokens, never hex: `bg-ot-bg`, `bg-ot-surface`,
+  `border-ot-border`, `text-ot-text`, `text-ot-muted`, `bg-navy`.
+- Navy is the primary color. Maroon is for danger only.
+- Radius by element: `rounded-ot-sm` inputs, `rounded-ot-md` buttons,
+  `rounded-ot-lg` cards and modals.
+- Icons: `lucide-react` only. No emoji in the UI.
+- Dark mode is the `dark` class on `<html>`. Do not branch on theme in
+  components.
+- Prefer a library component over hand-built markup (Button, Modal, Popover,
+  ConfirmDialog, Tag/TagInput, Table, Tabs).
+- Destructive actions use `ConfirmDialog` with `tone="danger"`.
+
+## Working in this repo
+
+- Before a PR run `npm run check`, `lint`, `check:docs`, `test`, `build`, then
+  `verify` (inspects the built `dist`).
+- Every public prop must appear in the component's docs page table
+  (`npm run check:docs`).
+- New docs page: add it to `PAGE_ROUTES`, `docs-nav.tsx`, `search-index.ts`
+  and `scripts/check-docs-props.cjs`.
+- Do not tag or publish releases unless asked.

@@ -10,6 +10,8 @@ const Showcase = lazy(() => import('./pages/Showcase.js').then((m) => ({ default
 
 /** Route path -> page file (relative to ./pages, no extension). The page's named export matches the file name. */
 const PAGE_ROUTES: ReadonlyArray<readonly [string, string]> = [
+  ['getting-started', 'guide/GettingStartedPage'],
+  ['changelog', 'guide/ChangelogPage'],
   ['foundations/typography', 'foundations/TypographyPage'],
   ['foundations/colors', 'foundations/ColorsPage'],
   ['foundations/radius', 'foundations/RadiusPage'],
@@ -76,7 +78,7 @@ const PAGE_ROUTES: ReadonlyArray<readonly [string, string]> = [
 
 // Vite turns each page into its own lazy chunk. A path in PAGE_ROUTES with no matching file throws when
 // this module loads, so load every new route in the browser: tsc and vite build do not catch a typo here.
-const PAGE_LOADERS = import.meta.glob<Record<string, ComponentType>>(['./pages/components/**/*Page.tsx', './pages/foundations/*Page.tsx']);
+const PAGE_LOADERS = import.meta.glob<Record<string, ComponentType>>(['./pages/components/**/*Page.tsx', './pages/foundations/*Page.tsx', './pages/guide/*Page.tsx']);
 
 const PAGES = PAGE_ROUTES.map(([path, file]) => {
   const load = PAGE_LOADERS[`./pages/${file}.tsx`];
