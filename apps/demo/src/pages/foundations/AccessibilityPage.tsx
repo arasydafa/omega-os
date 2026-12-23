@@ -62,7 +62,7 @@ export function AccessibilityPage() {
         'Do not signal state by color alone. Pair it with an icon or text.',
         'Keep body text contrast at 4.5:1 or better, in both themes.',
       ]}
-      prev={{ to: '/foundations/dark-mode', label: 'Dark mode' }}
+      prev={{ to: '/foundations/theme-customization', label: 'Theme customization' }}
       next={{ to: '/components/accordion', label: 'Accordion' }}
     />
   );

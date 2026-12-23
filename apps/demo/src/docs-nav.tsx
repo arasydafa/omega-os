@@ -53,6 +53,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Breakpoints', to: '/foundations/breakpoints' },
       { label: 'Icons', to: '/foundations/icons' },
       { label: 'Dark mode', to: '/foundations/dark-mode' },
+      { label: 'Theme customization', to: '/foundations/theme-customization' },
       { label: 'Accessibility', to: '/foundations/accessibility' },
     ],
   },
