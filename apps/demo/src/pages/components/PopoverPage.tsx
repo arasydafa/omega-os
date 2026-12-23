@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Filter, Settings } from 'lucide-react';
-import { Badge, Button, Input, Popover } from '@omega-os/ui';
+import { Badge, Button, Input, Modal, Popover } from '@omega-os/ui';
 import { ComponentPage } from '../ComponentPage.js';
 
 function ControlledDemo() {
@@ -23,6 +23,41 @@ function ControlledDemo() {
         </Button>
       </div>
     </Popover>
+  );
+}
+
+function ModalDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Open modal
+      </Button>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Share report"
+        footer={
+          <Button size="sm" onClick={() => setOpen(false)}>
+            Done
+          </Button>
+        }
+      >
+        <div className="flex items-center gap-2">
+          <span>Visibility</span>
+          <Popover
+            label="Visibility help"
+            trigger={
+              <Button variant="ghost" size="sm">
+                What is this?
+              </Button>
+            }
+          >
+            Private reports are visible to you only. Press ESC once to close this, again to close the modal.
+          </Popover>
+        </div>
+      </Modal>
+    </>
   );
 }
 
@@ -89,6 +124,17 @@ export function PopoverPage() {
   <Button size="sm" onClick={() => setOpen(false)}>Done</Button>
 </Popover>`,
           demo: <ControlledDemo />,
+        },
+        {
+          id: 'in-modal',
+          title: 'Inside a Modal',
+          desc: 'Renders above the dialog. ESC closes the popover first, then the modal.',
+          code: `<Modal open={open} onClose={close} title="Share report">
+  <Popover trigger={<Button variant="ghost">What is this?</Button>}>
+    Private reports are visible to you only.
+  </Popover>
+</Modal>`,
+          demo: <ModalDemo />,
         },
       ]}
       propsRows={[

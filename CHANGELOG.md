@@ -5,6 +5,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.1] - popover never clipped
+
+### Fixed
+
+- `Popover` rendered inside its parent and was clipped by `overflow-hidden`
+  ancestors. It now renders in a portal with fixed positioning: it flips
+  between top and bottom and clamps to the viewport, follows the trigger on
+  scroll and hides when the trigger scrolls away.
+- `Popover` inside a `Modal` or `Drawer` shows above the dialog, and ESC
+  closes the popover first, the dialog on the next press.
+- Docs: Popover page gains an "Inside a Modal" example.
+
 ## [1.2.0] - confirm dialog, popover, tags, lazy Markdown
 
 ### Added
@@ -12,8 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `ConfirmDialog`: alertdialog on top of `Modal`. Focus starts on Cancel,
   async `onConfirm` shows a spinner and blocks dismissal until it settles.
 - `Popover`: anchored panel for rich or interactive content, controlled or
-  uncontrolled. Renders in a portal (never clipped by overflow), flips and
-  clamps to the viewport, closes on outside press and ESC, returns focus.
+  uncontrolled, closes on outside press and ESC and returns focus.
 - `Tag` and `TagInput`: removable pill plus a multi-value field (Enter or
   comma adds, Backspace removes, pasted lists are split, `max`).
 - `Button` variants `inverse` and `inverse-outline` for navy and other dark fills.
