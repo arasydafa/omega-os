@@ -7,6 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Docs: sidebar groups fold with an icon and chevron, the group holding the
+  current page opens on navigation, and the fold state is remembered.
 - Docs: Getting started walkthrough and an in-site Changelog page.
 - Docs: API reference page listing every public export (kind, related types,
   link to its docs page), generated from the live package entry point.
