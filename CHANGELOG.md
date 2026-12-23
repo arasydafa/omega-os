@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Docs: Getting started walkthrough and an in-site Changelog page.
+- `AGENTS.md`: usage rules for AI coding assistants.
+- `npm run check:routes` (also in CI): fails when a docs route points at a
+  missing page or a nav/search link is unregistered.
+
 ## [1.2.1] - popover never clipped
 
 ### Fixed

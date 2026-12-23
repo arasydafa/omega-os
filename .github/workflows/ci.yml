@@ -24,6 +24,7 @@ jobs:
       - run: npm run lint
       - run: npm run check:docs
       - run: npm run check:preview
+      - run: npm run check:routes
       - run: npm run test:coverage
       - run: npm run build
       - run: npm run verify
