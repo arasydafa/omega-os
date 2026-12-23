@@ -6,6 +6,8 @@ import {
   Compass,
   FileText,
   Layers,
+  LayoutGrid,
+  Webhook,
   MousePointerClick,
   Palette,
   Rocket,
@@ -118,6 +120,22 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'SearchBar', to: '/components/search-bar' },
       { label: 'SubmenuBar', to: '/components/submenu-bar' },
       { label: 'Stepper', to: '/components/stepper' },
+    ],
+  },
+  {
+    label: 'Layout',
+    icon: <LayoutGrid size={16} />,
+    items: [
+      { label: 'Stack', to: '/components/stack' },
+      { label: 'Container', to: '/components/container' },
+    ],
+  },
+  {
+    label: 'Hooks',
+    icon: <Webhook size={16} />,
+    items: [
+      { label: 'useTheme', to: '/hooks/use-theme' },
+      { label: 'useBreakpoint', to: '/hooks/use-breakpoint' },
     ],
   },
   {

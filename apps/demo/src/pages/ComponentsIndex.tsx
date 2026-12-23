@@ -80,6 +80,20 @@ const DIRECTORY: DirGroup[] = [
     ],
   },
   {
+    label: 'Layout',
+    entries: [
+      { name: 'Stack', desc: 'Row or column with a gap from the scale.', to: '/components/stack' },
+      { name: 'Container', desc: 'Centered, width-capped page wrapper.', to: '/components/container' },
+    ],
+  },
+  {
+    label: 'Hooks',
+    entries: [
+      { name: 'useTheme', desc: 'Light and dark, remembered.', to: '/hooks/use-theme' },
+      { name: 'useBreakpoint', desc: 'Current screen size, plus useMediaQuery.', to: '/hooks/use-breakpoint' },
+    ],
+  },
+  {
     label: 'Navigation',
     entries: [
       { name: 'Navbar', desc: 'Brand, links, actions.', to: '/components/navbar' },

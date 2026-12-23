@@ -76,6 +76,24 @@ bg-info-bg text-info / bg-warning-bg text-warning / bg-success-bg text-success /
 4. Dark mode: toggle `class="dark"` on `<html>`. The `toggleThemeReveal(x, y, apply)`
    helper does it with a circular wipe from the click point.
 
+### Hooks and layout
+
+```tsx
+import { Container, Stack, useBreakpoint, useTheme } from '@omega-os/ui';
+
+function Page() {
+  const { theme, toggle } = useTheme(); // dark class on <html>, remembered, follows the system
+  const bp = useBreakpoint(); // 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+  return (
+    <Container size="lg" as="main">
+      <Stack gap={4}>
+        <button onClick={(e) => toggle({ x: e.clientX, y: e.clientY })}>{theme}</button>
+      </Stack>
+    </Container>
+  );
+}
+```
+
 ## Principles
 
 - Modern minimalist. Brand: navy `#1E3A5F` (primary), maroon `#7B1E26`
