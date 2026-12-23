@@ -19,6 +19,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Demo: header has an icon-only search button and a compact theme toggle on
+  small screens, so search and the title fit on phones.
 - `Markdown` loads `react-markdown` and `remark-gfm` lazily. Both moved from
   `dependencies` to optional `peerDependencies`; install them if you use
   `Markdown`, otherwise it renders plain text. Apps that skip `Markdown` no
