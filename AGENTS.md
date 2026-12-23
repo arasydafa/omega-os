@@ -24,6 +24,10 @@ https://arasydafa.github.io/omega-os/.
 - Prefer a library component over hand-built markup (Button, Modal, Popover,
   ConfirmDialog, Tag/TagInput, Table, Tabs).
 - Destructive actions use `ConfirmDialog` with `tone="danger"`.
+- Theme: `useTheme()` (never hand-roll the `dark` class). Screen size in code: `useBreakpoint()`.
+  Prefer responsive Tailwind classes first.
+- Layout: `Stack` (flex with a gap from the scale) and `Container` (centered, capped width)
+  instead of repeating flex and max-width classes.
 
 ## Working in this repo
 

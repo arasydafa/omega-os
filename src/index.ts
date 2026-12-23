@@ -157,6 +157,14 @@ export type { WordCloudProps, WordDatum } from './components/WordCloud.js';
 export { ToasterProvider, useToast } from './components/Toast.js';
 export type { ToastApi, ToastKind, ToastOptions } from './components/Toast.js';
 
+export { useTheme } from './useTheme.js';
+export type { Theme, UseTheme, UseThemeOptions } from './useTheme.js';
+export { BREAKPOINTS, useBreakpoint, useMediaQuery } from './useMediaQuery.js';
+export type { Breakpoint } from './useMediaQuery.js';
+
+export { Container, Stack } from './components/Layout.js';
+export type { ContainerProps, ContainerSize, StackAlign, StackDirection, StackGap, StackJustify, StackProps } from './components/Layout.js';
+
 export { REVEAL_DURATION_FALLBACK, REVEAL_EASING_FALLBACK, readRevealTokens, toggleThemeReveal } from './theme.js';
 export type { RevealTokens } from './theme.js';
 
