@@ -1,5 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import {
+  ChartColumn,
+  ChevronDown,
+  Compass,
+  FileText,
+  Layers,
+  MousePointerClick,
+  Palette,
+  Rocket,
+  Table2,
+  TextCursorInput,
+  Eye,
+} from 'lucide-react';
 
 interface NavItem {
   label: string;
@@ -8,12 +21,14 @@ interface NavItem {
 
 interface NavGroup {
   label: string;
+  icon: ReactNode;
   items: NavItem[];
 }
 
 const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Start',
+    icon: <Rocket size={16} />,
     items: [
       { label: 'Home', to: '/' },
       { label: 'Getting started', to: '/getting-started' },
@@ -25,6 +40,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Foundations',
+    icon: <Palette size={16} />,
     items: [
       { label: 'Typography', to: '/foundations/typography' },
       { label: 'Colors', to: '/foundations/colors' },
@@ -34,6 +50,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Actions',
+    icon: <MousePointerClick size={16} />,
     items: [
       { label: 'Button', to: '/components/button' },
       { label: 'Badge', to: '/components/badge' },
@@ -43,6 +60,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Data',
+    icon: <Table2 size={16} />,
     items: [
       { label: 'Table', to: '/components/table' },
       { label: 'Pagination', to: '/components/pagination' },
@@ -52,6 +70,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Overlays',
+    icon: <Layers size={16} />,
     items: [
       { label: 'Modal', to: '/components/modal' },
       { label: 'Toast', to: '/components/toast' },
@@ -65,6 +84,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Forms',
+    icon: <TextCursorInput size={16} />,
     items: [
       { label: 'Input', to: '/components/input' },
       { label: 'Select', to: '/components/select' },
@@ -80,6 +100,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Navigation',
+    icon: <Compass size={16} />,
     items: [
       { label: 'Navbar', to: '/components/navbar' },
       { label: 'Sidebar', to: '/components/sidebar' },
@@ -92,6 +113,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Content',
+    icon: <FileText size={16} />,
     items: [
       { label: 'Card', to: '/components/card' },
       { label: 'Accordion', to: '/components/accordion' },
@@ -106,6 +128,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Viewers',
+    icon: <Eye size={16} />,
     items: [
       { label: 'FileViewer', to: '/components/file-viewer' },
       { label: 'CodeBlock', to: '/components/code-block' },
@@ -116,6 +139,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Charts',
+    icon: <ChartColumn size={16} />,
     items: [
       { label: 'Bar', to: '/components/charts/bar' },
       { label: 'Line', to: '/components/charts/line' },
@@ -132,25 +156,71 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
+const STORAGE_KEY = 'omega-nav-open';
+const DEFAULT_OPEN = ['Start', 'Foundations'];
+
+function groupOf(pathname: string): string | undefined {
+  return NAV_GROUPS.find((g) => g.items.some((i) => i.to === pathname))?.label;
+}
+
+function initialOpen(pathname: string): Set<string> {
+  let saved: string[] = DEFAULT_OPEN;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) saved = (JSON.parse(raw) as unknown[]).filter((x): x is string => typeof x === 'string');
+  } catch {
+    // storage unavailable or corrupt: use the defaults
+  }
+  const open = new Set(saved);
+  const active = groupOf(pathname);
+  if (active) open.add(active);
+  return open;
+}
+
 /**
- * Single-panel docs navigation. Rendered inside one bordered panel whose
- * inner list scrolls, so the panel border never hides behind a scrollbar.
+ * Single-panel docs navigation. Groups fold, the group holding the current page
+ * is always opened on navigation, and the fold state is remembered. Rendered
+ * inside one bordered panel whose inner list scrolls.
  */
 export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const navRef = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(() => initialOpen(pathname));
+
+  // Landing on a page (link, search, deep link) opens its group.
+  useEffect(() => {
+    const active = groupOf(pathname);
+    if (active) setOpen((prev) => (prev.has(active) ? prev : new Set(prev).add(active)));
+  }, [pathname]);
+
+  const toggle = (label: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(label)) next.delete(label);
+      else next.add(label);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
+      } catch {
+        // not persisted; still works for this visit
+      }
+      return next;
+    });
 
   // Keep the active item visible inside the scrolling panel. Moves only the panel,
   // never the window, so it does not fight the scroll-to-top on route change.
+  // Waits a frame so a group opened by the effect above is already expanded.
   useEffect(() => {
-    const el = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
-    const box = el?.closest<HTMLElement>('.overflow-y-auto');
-    if (!el || !box) return;
-    const b = box.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    if (r.top < b.top) box.scrollTop -= b.top - r.top + 8;
-    else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8;
+    const id = requestAnimationFrame(() => {
+      const el = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      const box = el?.closest<HTMLElement>('.overflow-y-auto');
+      if (!el || !box) return;
+      const b = box.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      if (r.top < b.top) box.scrollTop -= b.top - r.top + 8;
+      else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8;
+    });
+    return () => cancelAnimationFrame(id);
   }, [pathname]);
 
   const go = (to: string) => {
@@ -159,31 +229,50 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
   };
   return (
     <nav ref={navRef} aria-label="Docs pages" className="grid content-start gap-1 font-sans text-sm">
-      {NAV_GROUPS.map((group, i) => (
-        <div key={group.label} className={i === 0 ? '' : 'border-t border-ot-border pt-3'}>
-          <p className="mb-1 px-3 text-[11px] font-bold uppercase tracking-wide text-ot-muted">{group.label}</p>
-          <div className="grid gap-0.5">
-            {group.items.map((item) => {
-              const active = pathname === item.to;
-              return (
-                <button
-                  key={item.to}
-                  type="button"
-                  onClick={() => go(item.to)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex w-full items-center rounded-ot-sm px-3 py-2 text-left transition-colors ${
-                    active
-                      ? 'bg-navy-bg font-semibold text-navy-text'
-                      : 'text-ot-muted hover:bg-ot-surface hover:text-ot-text'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+      {NAV_GROUPS.map((group, i) => {
+        const isOpen = open.has(group.label);
+        const panelId = `nav-group-${group.label.toLowerCase()}`;
+        const hasActive = group.items.some((item) => item.to === pathname);
+        return (
+          <div key={group.label} className={i === 0 ? '' : 'border-t border-ot-border pt-1.5'}>
+            <button
+              type="button"
+              onClick={() => toggle(group.label)}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              className="group flex w-full items-center gap-2.5 rounded-ot-sm px-3 py-2 text-left font-bold text-ot-text transition-colors hover:bg-ot-surface"
+            >
+              <span className={hasActive ? 'text-navy-text' : 'text-ot-muted'}>{group.icon}</span>
+              <span className="flex-1">{group.label}</span>
+              <ChevronDown
+                size={15}
+                aria-hidden="true"
+                className={`text-ot-muted transition-transform duration-150 ${isOpen ? '' : '-rotate-90'}`}
+              />
+            </button>
+            <div id={panelId} hidden={!isOpen} className={`ml-[1.4rem] gap-0.5 border-l border-ot-border pl-2 ${isOpen ? 'grid' : 'hidden'}`}>
+              {group.items.map((item) => {
+                const active = pathname === item.to;
+                return (
+                  <button
+                    key={item.to}
+                    type="button"
+                    onClick={() => go(item.to)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex w-full items-center rounded-ot-sm px-3 py-1.5 text-left transition-colors ${
+                      active
+                        ? 'bg-navy-bg font-semibold text-navy-text'
+                        : 'text-ot-muted hover:bg-ot-surface hover:text-ot-text'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </nav>
   );
 }
