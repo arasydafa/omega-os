@@ -22,14 +22,27 @@ default with dark via `class="dark"`, rounded everything, lucide icons only.
 
 ## Install
 
-Not on the npm registry yet — install from a local checkout (same layout the
-pilot app uses):
-
 ```bash
-npm install file:../omega-os
+npm install @omega-os/ui lucide-react
 ```
 
-npm publish is planned; the package name `@omega-os/ui` is still free.
+Peer dependencies: `react` and `react-dom` (>=18), `tailwindcss` ^3.3, and
+`lucide-react`. The `Markdown` component additionally needs two optional
+peers, loaded only when you render it:
+
+```bash
+npm install react-markdown remark-gfm
+```
+
+Without them `Markdown` falls back to plain text and logs a hint.
+
+Before the first npm release, or to try an unreleased build, install from
+GitHub Releases (each release attaches the packed `.tgz`) or a local checkout:
+
+```bash
+npm install https://github.com/arasydafa/omega-os/releases/download/v1.1.1/omega-os-ui-1.1.1.tgz
+npm install file:../omega-os
+```
 
 ## Usage
 
