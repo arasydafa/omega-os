@@ -12,7 +12,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `ConfirmDialog`: alertdialog on top of `Modal`. Focus starts on Cancel,
   async `onConfirm` shows a spinner and blocks dismissal until it settles.
 - `Popover`: anchored panel for rich or interactive content, controlled or
-  uncontrolled, closes on outside press and ESC and returns focus.
+  uncontrolled. Renders in a portal (never clipped by overflow), flips and
+  clamps to the viewport, closes on outside press and ESC, returns focus.
 - `Tag` and `TagInput`: removable pill plus a multi-value field (Enter or
   comma adds, Backspace removes, pasted lists are split, `max`).
 - `Button` variants `inverse` and `inverse-outline` for navy and other dark fills.
