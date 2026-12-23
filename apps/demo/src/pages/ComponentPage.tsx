@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CircleCheck, OctagonX } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CircleCheck, Copy, OctagonX } from 'lucide-react';
 import { Breadcrumbs, Button, CodeBlock, Table } from '@omega-os/ui';
-import { scrollToId } from '../docs.js';
+import { scrollToId, useScrollSpy } from '../docs.js';
 
 export interface PropRow {
   name: string;
@@ -53,6 +53,116 @@ const PAGE_SECTIONS = [
   { id: 'rules', label: 'Rules' },
 ];
 
+const cell = (v: string) => v.replace(/\|/g, '\\|').replace(/\n/g, ' ');
+
+/** Plain markdown of the page (no demos), for pasting into an AI assistant or an issue. */
+export function pageToMarkdown(p: ComponentPageProps): string {
+  const out: string[] = [`# ${p.title}`, '', p.desc, '', '## Import', '', '```tsx', p.importCode.trim(), '```'];
+  if (p.variants.length) {
+    out.push('', '## Variants');
+    for (const v of p.variants) {
+      out.push('', `### ${v.title}`);
+      if (v.desc) out.push('', v.desc);
+      out.push('', '```tsx', v.code.trim(), '```');
+    }
+  }
+  out.push('', '## API', '', '| Prop | Type | Default | Description |', '| --- | --- | --- | --- |');
+  for (const r of p.propsRows) out.push(`| \`${cell(r.name)}\` | \`${cell(r.type)}\` | \`${cell(r.defaultValue)}\` | ${cell(r.desc)} |`);
+  if (p.propsNote) out.push('', p.propsNote);
+  if (p.doDont) {
+    out.push('', '## Guidelines', '', `- Do: ${p.doDont.doTitle} ${p.doDont.doBody}`, `- Avoid: ${p.doDont.dontTitle} ${p.doDont.dontBody}`);
+  }
+  if (p.a11y?.length) out.push('', '## Accessibility', '', ...p.a11y.map((n) => `- ${n}`));
+  out.push('', '## Rules', '', ...p.rules.map((r) => `- ${r}`), '');
+  return out.join('\n');
+}
+
+function CopyForAi({ markdown }: { markdown: string }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard?.writeText(markdown);
+    } catch {
+      // clipboard unavailable: still confirm so the button never dead-ends
+    }
+    setDone(true);
+    setTimeout(() => setDone(false), 1800);
+  };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      title="Copy this page as markdown, ready to paste into an AI assistant"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ot-border px-3 py-1.5 text-xs font-semibold text-ot-muted transition-colors hover:border-navy hover:text-ot-text"
+    >
+      {done ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+      <span aria-live="polite">{done ? 'Copied' : 'Copy for AI'}</span>
+    </button>
+  );
+}
+
+function VariantCard({ v }: { v: VariantDef }) {
+  const [view, setView] = useState<'preview' | 'code'>('preview');
+  return (
+    <div id={`variant-${v.id}`} className="grid gap-2.5 rounded-ot-md border border-ot-border bg-ot-bg p-4">
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm font-bold">{v.title}</p>
+        <div role="group" aria-label={`${v.title} view`} className="inline-flex shrink-0 rounded-full border border-ot-border p-0.5 text-xs font-semibold">
+          {(['preview', 'code'] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={view === k}
+              onClick={() => setView(k)}
+              className={`rounded-full px-2.5 py-1 capitalize transition-colors ${
+                view === k ? 'bg-navy text-white' : 'text-ot-muted hover:text-ot-text'
+              }`}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+      </div>
+      {v.desc ? <p className="text-sm text-ot-muted">{v.desc}</p> : null}
+      {/* Both stay mounted so a stateful demo keeps its state when you flip to the code and back. */}
+      <div className={`flex-wrap items-center gap-2.5 ${view === 'preview' ? 'flex' : 'hidden'}`}>{v.demo}</div>
+      <div className={view === 'code' ? '' : 'hidden'}>
+        <CodeBlock language="tsx" code={v.code} />
+      </div>
+    </div>
+  );
+}
+
+function SectionRail({ items }: { items: { id: string; label: string }[] }) {
+  const active = useScrollSpy(items.map((s) => `doc-${s.id}`));
+  return (
+    <aside aria-label="On this page" className="absolute inset-y-0 left-full ml-8 hidden w-40 2xl:block">
+      <div className="sticky top-28">
+        <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-ot-muted">On this page</p>
+        <ul className="grid gap-0.5 border-l border-ot-border text-[13px]">
+          {items.map((s) => {
+            const on = active === `doc-${s.id}`;
+            return (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  onClick={() => scrollToId(`doc-${s.id}`)}
+                  aria-current={on ? 'location' : undefined}
+                  className={`-ml-px w-full border-l-2 py-1 pl-3 text-left transition-colors ${
+                    on ? 'border-navy font-semibold text-navy-text' : 'border-transparent text-ot-muted hover:text-ot-text'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </aside>
+  );
+}
+
 export function ComponentPage(props: ComponentPageProps) {
   const {
     title,
@@ -73,7 +183,8 @@ export function ComponentPage(props: ComponentPageProps) {
   const navigate = useNavigate();
   const pills = PAGE_SECTIONS.filter((s) => !s.optional || (s.id === 'guidelines' && doDont) || (s.id === 'access' && a11y?.length));
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className="relative mx-auto w-full max-w-4xl">
+      <SectionRail items={pills} />
       <Breadcrumbs
         items={[
           { label: 'Home', onClick: () => navigate('/') },
@@ -81,11 +192,14 @@ export function ComponentPage(props: ComponentPageProps) {
           { label: title },
         ]}
       />
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight">{title}</h1>
+      <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
+        <h1 className="text-3xl font-extrabold tracking-tight">{title}</h1>
+        <CopyForAi markdown={pageToMarkdown(props)} />
+      </div>
       <p className="mt-1.5 max-w-2xl text-[15px] text-ot-muted">{desc}</p>
       {badges ? <div className="mt-3 flex flex-wrap gap-2">{badges}</div> : null}
 
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
+      <div className="mt-4 flex gap-2 overflow-x-auto pb-1 2xl:hidden">
         {pills.map((s) => (
           <button
             key={s.id}
@@ -115,12 +229,7 @@ export function ComponentPage(props: ComponentPageProps) {
         <p className="mb-4 text-sm text-ot-muted">Each variant with its snippet. Copy and adapt it.</p>
         <div className="grid gap-4">
           {variants.map((v) => (
-            <div key={v.id} id={`variant-${v.id}`} className="grid gap-2.5 rounded-ot-md border border-ot-border bg-ot-bg p-4">
-              <p className="text-sm font-bold">{v.title}</p>
-              {v.desc ? <p className="text-sm text-ot-muted">{v.desc}</p> : null}
-              <div className="flex flex-wrap items-center gap-2.5">{v.demo}</div>
-              <CodeBlock language="tsx" code={v.code} />
-            </div>
+            <VariantCard key={v.id} v={v} />
           ))}
         </div>
       </section>
