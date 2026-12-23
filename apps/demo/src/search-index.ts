@@ -11,6 +11,7 @@ export interface PageIndexEntry {
 export const PAGE_INDEX: PageIndexEntry[] = [
   { id: 'home', label: 'Home', group: 'Pages', to: '/', keywords: 'start quickstart install tokens tailwind' },
   { id: 'getting-started', label: 'Getting started', group: 'Pages', to: '/getting-started', keywords: 'install npm tarball tokens tailwind preset setup dark mode steps' },
+  { id: 'api', label: 'API reference', group: 'Pages', to: '/api', keywords: 'exports types props hooks functions constants public surface list' },
   { id: 'changelog', label: 'Changelog', group: 'Pages', to: '/changelog', keywords: 'release notes versions added fixed changed' },
   { id: 'components', label: 'All components', group: 'Pages', to: '/components', keywords: 'index directory list every' },
   { id: 'showcase', label: 'Showcase', group: 'Pages', to: '/showcase', keywords: 'all examples anchors single page' },
