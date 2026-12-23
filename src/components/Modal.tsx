@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
@@ -16,6 +16,10 @@ export interface ModalProps {
   icon?: ReactNode;
   /** Panel width. Defaults to 'md' (420px, legacy). */
   size?: ModalSize;
+  /** Element to focus on open instead of the panel, e.g. the safe action of a destructive dialog. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
+  /** Use 'alertdialog' for dialogs that demand a decision. Defaults to 'dialog'. */
+  role?: 'dialog' | 'alertdialog';
 }
 
 const MODAL_WIDTH: Record<ModalSize, string> = {
@@ -33,10 +37,23 @@ function focusables(root: HTMLElement): HTMLElement[] {
   );
 }
 
-export function Modal({ open, onClose, title, children, footer, icon, size = 'md' }: ModalProps) {
+export function Modal({
+  open,
+  onClose,
+  title,
+  children,
+  footer,
+  icon,
+  size = 'md',
+  initialFocusRef,
+  role = 'dialog',
+}: ModalProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const prevFocus = useRef<Element | null>(null);
+  // Latest onClose without making the focus effect depend on its identity.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [rendered, setRendered] = useState(open);
   const [closing, setClosing] = useState(false);
 
@@ -59,10 +76,10 @@ export function Modal({ open, onClose, title, children, footer, icon, size = 'md
   useEffect(() => {
     if (!rendered) return;
     prevFocus.current = document.activeElement;
-    panelRef.current?.focus();
+    (initialFocusRef?.current ?? panelRef.current)?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (e.key !== 'Tab' || !panelRef.current) return;
@@ -86,7 +103,7 @@ export function Modal({ open, onClose, title, children, footer, icon, size = 'md
       document.removeEventListener('keydown', onKey);
       (prevFocus.current as HTMLElement | null)?.focus?.();
     };
-  }, [rendered, onClose]);
+  }, [rendered]);
 
   if (!rendered) return null;
 
@@ -101,7 +118,7 @@ export function Modal({ open, onClose, title, children, footer, icon, size = 'md
     >
       <div
         ref={panelRef}
-        role="dialog"
+        role={role}
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}

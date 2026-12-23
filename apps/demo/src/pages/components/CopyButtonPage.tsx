@@ -58,7 +58,7 @@ export function CopyButtonPage() {
         'Confirm state pairs icon plus text.',
         'Callback toasts confirm only when the copy matters.',
       ]}
-      prev={{ to: '/components/command-palette', label: 'CommandPalette' }}
+      prev={{ to: '/components/confirm-dialog', label: 'ConfirmDialog' }}
       next={{ to: '/components/date-picker', label: 'DatePicker' }}
     />
   );

@@ -30,6 +30,7 @@ const DIRECTORY: DirGroup[] = [
     entries: [
       { name: 'Button', desc: 'Primary, secondary, danger, sizes, loading.', to: '/components/button' },
       { name: 'Badge', desc: 'Pill status, one tone per meaning.', to: '/components/badge' },
+      { name: 'Tag', desc: 'Removable pill plus multi-value TagInput.', to: '/components/tag' },
       { name: 'CopyButton', desc: 'Copy to clipboard with confirm.', to: '/components/copy-button' },
     ],
   },
@@ -49,6 +50,8 @@ const DIRECTORY: DirGroup[] = [
       { name: 'Toast', desc: 'ToasterProvider plus useToast.', to: '/components/toast' },
       { name: 'Dropdown', desc: 'Flyout submenus up to three levels.', to: '/components/dropdown' },
       { name: 'Tooltip', desc: 'Hover hints.', to: '/components/tooltip' },
+      { name: 'Popover', desc: 'Anchored panel for rich content.', to: '/components/popover' },
+      { name: 'ConfirmDialog', desc: 'Ask before destructive actions.', to: '/components/confirm-dialog' },
       { name: 'Drawer', desc: 'Side panel, same contract as Modal.', to: '/components/drawer' },
       { name: 'CommandPalette', desc: 'Ctrl+K fuzzy commands.', to: '/components/command-palette' },
     ],

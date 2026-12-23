@@ -83,7 +83,7 @@ const [open, setOpen] = useState(false);
         'Empty query shows everything. No match shows an empty state.',
       ]}
       prev={{ to: '/components/combobox', label: 'Combobox' }}
-      next={{ to: '/components/copy-button', label: 'CopyButton' }}
+      next={{ to: '/components/confirm-dialog', label: 'ConfirmDialog' }}
     />
   );
 }

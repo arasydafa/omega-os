@@ -83,7 +83,7 @@ const [tab, setTab] = useState('overview');
         'Disabled tabs dim but keep layout steady.',
       ]}
       prev={{ to: '/components/table', label: 'Table' }}
-      next={{ to: '/components/timeline', label: 'Timeline' }}
+      next={{ to: '/components/tag', label: 'Tag' }}
     />
   );
 }
