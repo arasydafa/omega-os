@@ -49,8 +49,8 @@ import { Trash2 } from 'lucide-react';
         'One icon keeps one meaning across the whole product.',
         'Destructive uses trash-2, warning uses triangle-alert, error uses octagon-x.',
       ]}
-      prev={{ to: '/foundations/radius', label: 'Radius' }}
-      next={{ to: '/components/accordion', label: 'Accordion' }}
+      prev={{ to: '/foundations/breakpoints', label: 'Breakpoints' }}
+      next={{ to: '/foundations/dark-mode', label: 'Dark mode' }}
     />
   );
 }

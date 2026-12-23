@@ -19,10 +19,17 @@ const DIRECTORY: DirGroup[] = [
   {
     label: 'Foundations',
     entries: [
+      { name: 'Design principles', desc: 'Five rules behind every choice.', to: '/foundations/design-principles' },
       { name: 'Typography', desc: 'Jakarta Sans plus JetBrains Mono scale.', to: '/foundations/typography' },
       { name: 'Colors', desc: 'Brand, status, and surfaces.', to: '/foundations/colors' },
+      { name: 'Spacing', desc: 'Six steps on a 4px grid.', to: '/foundations/spacing' },
       { name: 'Radius', desc: '8, 12, 16, 20, plus full.', to: '/foundations/radius' },
+      { name: 'Elevation', desc: 'Shadows, focus ring, z layers.', to: '/foundations/elevation' },
+      { name: 'Motion', desc: 'Durations, easing, reduced motion.', to: '/foundations/motion' },
+      { name: 'Breakpoints', desc: 'Mobile first widths.', to: '/foundations/breakpoints' },
       { name: 'Icons', desc: 'Approved lucide set, no emoji.', to: '/foundations/icons' },
+      { name: 'Dark mode', desc: 'One class flips every token.', to: '/foundations/dark-mode' },
+      { name: 'Accessibility', desc: 'Keyboard, labels, focus.', to: '/foundations/accessibility' },
     ],
   },
   {
