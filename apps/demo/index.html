@@ -7,7 +7,20 @@
       name="description"
       content="OmegaOS UI docs. Navy primary, maroon danger-only, rounded everything, lucide icons only."
     />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1e3a5f" />
+    <meta property="og:title" content="OmegaOS UI" />
+    <meta property="og:description" content="Navy primary, maroon danger-only, rounded everything, lucide icons only." />
     <title>OmegaOS UI Docs</title>
+    <script>
+      // Apply the saved (or system) theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('omega-theme');
+        if (t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
