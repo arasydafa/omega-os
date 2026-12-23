@@ -7,6 +7,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Docs: component pages gain a "Copy for AI" button (the page as markdown),
+  an "On this page" rail on wide screens, and a Preview/Code toggle per
+  variant.
 - Docs: sidebar groups fold with an icon and chevron, the group holding the
   current page opens on navigation, and the fold state is remembered.
 - Docs: Getting started walkthrough and an in-site Changelog page.
