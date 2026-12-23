@@ -1,6 +1,30 @@
+import { useState } from 'react';
 import { Filter, Settings } from 'lucide-react';
 import { Badge, Button, Input, Popover } from '@omega-os/ui';
 import { ComponentPage } from '../ComponentPage.js';
+
+function ControlledDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover
+      label="Settings"
+      open={open}
+      onOpenChange={setOpen}
+      trigger={
+        <Button variant="ghost" icon={<Settings size={16} />}>
+          Settings
+        </Button>
+      }
+    >
+      <div className="grid gap-2.5">
+        <p className="text-[13px]">Closes from inside via state.</p>
+        <Button size="sm" onClick={() => setOpen(false)}>
+          Done
+        </Button>
+      </div>
+    </Popover>
+  );
+}
 
 export function PopoverPage() {
   return (
@@ -64,17 +88,13 @@ export function PopoverPage() {
 <Popover open={open} onOpenChange={setOpen} trigger={<Button>Settings</Button>}>
   <Button size="sm" onClick={() => setOpen(false)}>Done</Button>
 </Popover>`,
-          demo: (
-            <Popover label="Settings" defaultOpen trigger={<Button variant="ghost" icon={<Settings size={16} />}>Settings</Button>}>
-              Starts open via defaultOpen.
-            </Popover>
-          ),
+          demo: <ControlledDemo />,
         },
       ]}
       propsRows={[
         { name: 'trigger', type: 'ReactElement', defaultValue: '-', desc: 'Single element that toggles the panel. Receives aria-expanded, aria-controls and onClick.' },
         { name: 'children', type: 'ReactNode', defaultValue: '-', desc: 'Panel content.' },
-        { name: 'position', type: "'top' | 'bottom' | 'left' | 'right'", defaultValue: "'bottom'", desc: 'Panel side.' },
+        { name: 'position', type: "'top' | 'bottom' | 'left' | 'right'", defaultValue: "'bottom'", desc: 'Preferred side. Flips between top and bottom when there is no room.' },
         { name: 'label', type: 'string', defaultValue: '-', desc: 'Accessible name for the panel.' },
         { name: 'open', type: 'boolean', defaultValue: '-', desc: 'Controlled open state. Omit for uncontrolled.' },
         { name: 'defaultOpen', type: 'boolean', defaultValue: 'false', desc: 'Initial state when uncontrolled.' },
@@ -95,7 +115,8 @@ export function PopoverPage() {
       rules={[
         'Hover hints are Tooltip. Menus of commands are Dropdown. Popover is for free-form content.',
         'One popover open at a time.',
-        'The panel is positioned relative to the trigger and can be clipped by an overflow-hidden parent.',
+        'The panel renders in a portal, so overflow-hidden parents never clip it. It flips and stays inside the viewport.',
+        'Inside a Modal or Drawer, ESC closes the popover first and the dialog on the next press.',
       ]}
       prev={{ to: '/components/pagination', label: 'Pagination' }}
       next={{ to: '/components/progress', label: 'Progress' }}

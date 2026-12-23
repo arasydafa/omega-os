@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ConfirmDialog } from './ConfirmDialog.js';
+import { Modal } from './Modal.js';
 import { Popover } from './Popover.js';
 import { Tag, TagInput } from './Tag.js';
 
@@ -105,6 +106,64 @@ describe('Popover', () => {
   });
 });
 
+describe('Popover placement', () => {
+  it('renders outside clipping ancestors', async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-testid="clip" style={{ overflow: 'hidden', height: 20 }}>
+        <Popover trigger={<button type="button">Open</button>}>content</Popover>
+      </div>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    const panel = screen.getByRole('dialog');
+    expect(screen.getByTestId('clip')).not.toContainElement(panel);
+    expect(panel.parentElement).toBe(document.body);
+    expect(panel.style.position).toBe('fixed');
+  });
+
+  it('flips above when there is no room below, and clamps inside the viewport', async () => {
+    const user = userEvent.setup();
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
+      top: 700, bottom: 740, left: 5, right: 105, width: 100, height: 40, x: 5, y: 700, toJSON() {},
+    } as DOMRect);
+    const w = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(200);
+    const h = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(100);
+    try {
+      render(<Popover trigger={<button type="button">Open</button>}>content</Popover>);
+      await user.click(screen.getByRole('button', { name: 'Open' }));
+      const panel = screen.getByRole('dialog');
+      // jsdom viewport is 768 tall: below would end at 848, so it flips to 700 - 8 - 100.
+      expect(panel.style.top).toBe('592px');
+      // left 5 is inside the 8px edge margin, so it is clamped to 8.
+      expect(panel.style.left).toBe('8px');
+    } finally {
+      rect.mockRestore();
+      w.mockRestore();
+      h.mockRestore();
+    }
+  });
+
+  it('closes only the popover on Escape when used inside a Modal', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(
+      <Modal open onClose={onClose} title="Edit">
+        <Popover trigger={<button type="button">More</button>}>
+          <input aria-label="Inside popover" />
+        </Popover>
+      </Modal>,
+    );
+    await user.click(screen.getByRole('button', { name: 'More' }));
+    expect(screen.getAllByRole('dialog')).toHaveLength(2);
+    await user.click(screen.getByLabelText('Inside popover'));
+    await user.keyboard('{Escape}');
+    expect(screen.queryByLabelText('Inside popover')).not.toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+    await user.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('Tag', () => {
   it('renders a removable tag with a named remove button', async () => {
     const user = userEvent.setup();
@@ -179,5 +238,29 @@ describe('TagInput', () => {
     rerender(<TagInput value={[]} onChange={onChange} label="Tags" error="Too few" />);
     expect(screen.getByLabelText('Tags')).toBeInvalid();
     expect(screen.getByRole('alert')).toHaveTextContent('Too few');
+  });
+});
+
+describe('Popover visibility', () => {
+  it('hides the panel when its trigger scrolls out of the viewport', async () => {
+    const user = userEvent.setup();
+    let top = 100;
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+      () => ({ top, bottom: top + 40, left: 20, right: 120, width: 100, height: 40, x: 20, y: top, toJSON() {} }) as DOMRect,
+    );
+    try {
+      render(<Popover trigger={<button type="button">Open</button>}>content</Popover>);
+      await user.click(screen.getByRole('button', { name: 'Open' }));
+      const panel = screen.getByRole('dialog');
+      expect(panel.style.visibility).toBe('visible');
+      top = -500;
+      window.dispatchEvent(new Event('scroll'));
+      expect(panel.style.visibility).toBe('hidden');
+      top = 100;
+      window.dispatchEvent(new Event('scroll'));
+      expect(panel.style.visibility).toBe('visible');
+    } finally {
+      rect.mockRestore();
+    }
   });
 });
