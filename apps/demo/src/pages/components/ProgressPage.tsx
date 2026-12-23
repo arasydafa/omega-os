@@ -64,7 +64,7 @@ export function ProgressPage() {
         'Labels name the task for readers.',
         'Indeterminate drops the value so readers hear ongoing.',
       ]}
-      prev={{ to: '/components/pagination', label: 'Pagination' }}
+      prev={{ to: '/components/popover', label: 'Popover' }}
       next={{ to: '/components/search-bar', label: 'SearchBar' }}
     />
   );

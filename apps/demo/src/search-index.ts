@@ -69,6 +69,9 @@ export const PAGE_INDEX: PageIndexEntry[] = [
   { id: 'timeline', label: 'Timeline', group: 'Content', to: '/components/timeline', keywords: 'feed events dots tone time history' },
   { id: 'timing-bar', label: 'TimingBar', group: 'Charts', to: '/components/timing-bar', keywords: 'stacked duration segments legend total unit ms' },
   { id: 'toast', label: 'Toast', group: 'Overlays', to: '/components/toast', keywords: 'notification provider info warning success danger duration title dismiss' },
+  { id: 'popover', label: 'Popover', group: 'Overlays', to: '/components/popover', keywords: 'floating panel anchored trigger filters menu rich content outside click position' },
+  { id: 'confirm-dialog', label: 'ConfirmDialog', group: 'Overlays', to: '/components/confirm-dialog', keywords: 'confirm delete destructive alertdialog are you sure async loading cancel' },
+  { id: 'tag', label: 'Tag', group: 'Forms', to: '/components/tag', keywords: 'chip pill removable tag input multi value comma enter backspace paste max' },
   { id: 'tooltip', label: 'Tooltip', group: 'Overlays', to: '/components/tooltip', keywords: 'hover hint position delay top bottom left right' },
   { id: 'tree-view', label: 'TreeView', group: 'Content', to: '/components/tree-view', keywords: 'tree files expand select arrow nested folder' },
 ];

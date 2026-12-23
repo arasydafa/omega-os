@@ -74,6 +74,9 @@ const PAGE_MAP = {
   'components/TimingBarPage.tsx': ['TimingBarProps'],
   'components/ToastPage.tsx': ['ToastApi', 'ToastOptions'],
   'components/TooltipPage.tsx': ['TooltipProps'],
+  'components/ConfirmDialogPage.tsx': ['ConfirmDialogProps'],
+  'components/PopoverPage.tsx': ['PopoverProps'],
+  'components/TagPage.tsx': ['TagProps', 'TagInputProps'],
   'components/TreeViewPage.tsx': ['TreeViewProps'],
 };
 

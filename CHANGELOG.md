@@ -5,37 +5,57 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.1] - popover never clipped
+
+### Fixed
+
+- `Popover` rendered inside its parent and was clipped by `overflow-hidden`
+  ancestors. It now renders in a portal with fixed positioning: it flips
+  between top and bottom and clamps to the viewport, follows the trigger on
+  scroll and hides when the trigger scrolls away.
+- `Popover` inside a `Modal` or `Drawer` shows above the dialog, and ESC
+  closes the popover first, the dialog on the next press.
+- Docs: Popover page gains an "Inside a Modal" example.
+
+## [1.2.0] - confirm dialog, popover, tags, lazy Markdown
+
 ### Added
 
-- `Button` gained `inverse` and `inverse-outline` variants for navy and
-  other dark fills.
-
-- `npm run test:coverage` (v8) scoped to `src/`, run in CI. New tests cover
-  Drawer focus trap, restore and exit animation, Tabs and Accordion
-  keyboard navigation.
-
+- `ConfirmDialog`: alertdialog on top of `Modal`. Focus starts on Cancel,
+  async `onConfirm` shows a spinner and blocks dismissal until it settles.
+- `Popover`: anchored panel for rich or interactive content, controlled or
+  uncontrolled, closes on outside press and ESC and returns focus.
+- `Tag` and `TagInput`: removable pill plus a multi-value field (Enter or
+  comma adds, Backspace removes, pasted lists are split, `max`).
+- `Button` variants `inverse` and `inverse-outline` for navy and other dark fills.
+- `Modal` props `initialFocusRef` and `role` (`dialog` | `alertdialog`).
+- `npm run test:coverage` (v8, scoped to `src/`), run in CI. New tests cover
+  Drawer, Modal, Tabs and Accordion behaviour.
 - Release workflow: pushing a `v*` tag publishes to npm with provenance and
   attaches the packed tarball to a GitHub release. `publishConfig` is public.
+- Docs: pages, nav, directory and search entries for the new components.
 
 ### Changed
 
-- Demo: header has an icon-only search button and a compact theme toggle on
-  small screens, so search and the title fit on phones.
-- `Markdown` loads `react-markdown` and `remark-gfm` lazily. Both moved from
-  `dependencies` to optional `peerDependencies`; install them if you use
-  `Markdown`, otherwise it renders plain text. Apps that skip `Markdown` no
-  longer install or bundle them.
-
+- Migration: `Markdown` loads `react-markdown` and `remark-gfm` lazily and both
+  moved from `dependencies` to optional `peerDependencies`. If you use
+  `Markdown`, run `npm i react-markdown remark-gfm`; without them it renders
+  plain text and logs a hint. Apps that skip `Markdown` no longer install or
+  bundle them.
 - CI cancels superseded runs on the same ref.
-- Demo: docs routes are a single table backed by `import.meta.glob`
-  instead of about 120 hand-written lines.
-- Demo: theme persists in `localStorage`, follows the system preference
-  on first visit, and is applied before first paint (no flash).
-
-- Demo: Icons page loads a static icon map instead of the whole lucide
+- Docs: Icons page loads a static icon map instead of the whole lucide
   namespace (chunk 763 kB down to 29 kB).
-- Demo: home hero buttons are readable, hero has a subtle grid backdrop,
-  and the content column is wider.
+- Docs: routes are one table backed by `import.meta.glob`.
+- Docs: theme persists in `localStorage`, follows the system preference on first
+  visit and is applied before first paint (no flash).
+- Docs: readable hero buttons, subtle hero backdrop, wider content column.
+- Docs: on small screens the header has an icon-only search button and a compact
+  theme toggle. The sidebar keeps the active item in view.
+
+### Fixed
+
+- `Modal` and `Drawer` pulled focus back to the panel whenever the parent
+  re-rendered with a new `onClose` function, stealing focus from inputs inside.
 
 ## [1.1.1] - latin font subset, full docs site
 

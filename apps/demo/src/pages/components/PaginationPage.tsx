@@ -59,7 +59,7 @@ const [page, setPage] = useState(1);
         'Page state lives in the parent. Announce changes.',
       ]}
       prev={{ to: '/components/navbar', label: 'Navbar' }}
-      next={{ to: '/components/progress', label: 'Progress' }}
+      next={{ to: '/components/popover', label: 'Popover' }}
     />
   );
 }

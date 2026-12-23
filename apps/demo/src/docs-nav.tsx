@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 interface NavItem {
@@ -33,6 +34,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Button', to: '/components/button' },
       { label: 'Badge', to: '/components/badge' },
+      { label: 'Tag', to: '/components/tag' },
       { label: 'CopyButton', to: '/components/copy-button' },
     ],
   },
@@ -52,6 +54,8 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Toast', to: '/components/toast' },
       { label: 'Dropdown', to: '/components/dropdown' },
       { label: 'Tooltip', to: '/components/tooltip' },
+      { label: 'Popover', to: '/components/popover' },
+      { label: 'ConfirmDialog', to: '/components/confirm-dialog' },
       { label: 'Drawer', to: '/components/drawer' },
       { label: 'CommandPalette', to: '/components/command-palette' },
     ],
@@ -132,12 +136,26 @@ const NAV_GROUPS: NavGroup[] = [
 export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const navRef = useRef<HTMLElement>(null);
+
+  // Keep the active item visible inside the scrolling panel. Moves only the panel,
+  // never the window, so it does not fight the scroll-to-top on route change.
+  useEffect(() => {
+    const el = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    const box = el?.closest<HTMLElement>('.overflow-y-auto');
+    if (!el || !box) return;
+    const b = box.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (r.top < b.top) box.scrollTop -= b.top - r.top + 8;
+    else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8;
+  }, [pathname]);
+
   const go = (to: string) => {
     onNavigate?.();
     navigate(to);
   };
   return (
-    <nav aria-label="Docs pages" className="grid content-start gap-1 font-sans text-sm">
+    <nav ref={navRef} aria-label="Docs pages" className="grid content-start gap-1 font-sans text-sm">
       {NAV_GROUPS.map((group, i) => (
         <div key={group.label} className={i === 0 ? '' : 'border-t border-ot-border pt-3'}>
           <p className="mb-1 px-3 text-[11px] font-bold uppercase tracking-wide text-ot-muted">{group.label}</p>

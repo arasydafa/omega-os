@@ -67,11 +67,15 @@ const PAGE_ROUTES: ReadonlyArray<readonly [string, string]> = [
   ['components/timeline', 'components/TimelinePage'],
   ['components/timing-bar', 'components/TimingBarPage'],
   ['components/toast', 'components/ToastPage'],
+  ['components/confirm-dialog', 'components/ConfirmDialogPage'],
+  ['components/popover', 'components/PopoverPage'],
+  ['components/tag', 'components/TagPage'],
   ['components/tooltip', 'components/TooltipPage'],
   ['components/tree-view', 'components/TreeViewPage'],
 ];
 
-// Vite turns each page into its own lazy chunk; a missing file fails the build instead of 404ing at runtime.
+// Vite turns each page into its own lazy chunk. A path in PAGE_ROUTES with no matching file throws when
+// this module loads, so load every new route in the browser: tsc and vite build do not catch a typo here.
 const PAGE_LOADERS = import.meta.glob<Record<string, ComponentType>>(['./pages/components/**/*Page.tsx', './pages/foundations/*Page.tsx']);
 
 const PAGES = PAGE_ROUTES.map(([path, file]) => {

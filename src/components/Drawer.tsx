@@ -27,6 +27,9 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const prevFocus = useRef<Element | null>(null);
+  // Latest onClose without making the focus effect depend on its identity.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [rendered, setRendered] = useState(open);
   const [closing, setClosing] = useState(false);
 
@@ -52,7 +55,7 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
     panelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (e.key !== 'Tab' || !panelRef.current) return;
@@ -76,7 +79,7 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
       document.removeEventListener('keydown', onKey);
       (prevFocus.current as HTMLElement | null)?.focus?.();
     };
-  }, [rendered, onClose]);
+  }, [rendered]);
 
   if (!rendered) return null;
 

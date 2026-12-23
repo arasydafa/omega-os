@@ -64,7 +64,7 @@ export function TimelinePage() {
         'Timestamps stay muted mono.',
         'Tones pair with text titles, not color alone.',
       ]}
-      prev={{ to: '/components/tabs', label: 'Tabs' }}
+      prev={{ to: '/components/tag', label: 'Tag' }}
       next={{ to: '/components/timing-bar', label: 'TimingBar' }}
     />
   );
