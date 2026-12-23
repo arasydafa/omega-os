@@ -42,10 +42,17 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Foundations',
     icon: <Palette size={16} />,
     items: [
+      { label: 'Design principles', to: '/foundations/design-principles' },
       { label: 'Typography', to: '/foundations/typography' },
       { label: 'Colors', to: '/foundations/colors' },
+      { label: 'Spacing', to: '/foundations/spacing' },
       { label: 'Radius', to: '/foundations/radius' },
+      { label: 'Elevation', to: '/foundations/elevation' },
+      { label: 'Motion', to: '/foundations/motion' },
+      { label: 'Breakpoints', to: '/foundations/breakpoints' },
       { label: 'Icons', to: '/foundations/icons' },
+      { label: 'Dark mode', to: '/foundations/dark-mode' },
+      { label: 'Accessibility', to: '/foundations/accessibility' },
     ],
   },
   {

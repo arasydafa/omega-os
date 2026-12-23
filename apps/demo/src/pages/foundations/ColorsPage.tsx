@@ -92,7 +92,7 @@ export function ColorsPage() {
         'Surfaces come from tokens so dark mode works everywhere.',
       ]}
       prev={{ to: '/foundations/typography', label: 'Typography' }}
-      next={{ to: '/foundations/radius', label: 'Radius' }}
+      next={{ to: '/foundations/spacing', label: 'Spacing' }}
     />
   );
 }

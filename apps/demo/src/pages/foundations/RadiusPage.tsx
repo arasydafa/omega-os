@@ -70,8 +70,8 @@ export function RadiusPage() {
         'Pills and avatars always use full.',
         'Never use rounded-none.',
       ]}
-      prev={{ to: '/foundations/colors', label: 'Colors' }}
-      next={{ to: '/foundations/icons', label: 'Icons' }}
+      prev={{ to: '/foundations/spacing', label: 'Spacing' }}
+      next={{ to: '/foundations/elevation', label: 'Elevation' }}
     />
   );
 }
