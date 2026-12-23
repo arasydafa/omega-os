@@ -8,7 +8,7 @@ import {
   Kbd,
   Spinner,
   ToasterProvider,
-  toggleThemeReveal,
+  useTheme,
 } from '@omega-os/ui';
 import { Crown, Github, List, Moon, Search, Sun } from 'lucide-react';
 import { DocsNav } from './docs-nav.js';
@@ -24,7 +24,8 @@ export function PageLoading() {
 }
 
 export function DocsLayout() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const { theme, toggle } = useTheme();
+  const dark = theme === 'dark';
   const icon = dark ? 'sun' : 'moon';
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -39,18 +40,7 @@ export function DocsLayout() {
   }, []);
 
   const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const x = e.clientX || window.innerWidth - 60;
-    const y = e.clientY || 40;
-    toggleThemeReveal(x, y, () => {
-      const next = !dark;
-      setDark(next);
-      document.documentElement.classList.toggle('dark', next);
-      try {
-        localStorage.setItem('omega-theme', next ? 'dark' : 'light');
-      } catch {
-        /* storage unavailable: theme still applies for this session */
-      }
-    });
+    toggle({ x: e.clientX || window.innerWidth - 60, y: e.clientY || 40 });
   };
 
   const go = (to: string) => {
