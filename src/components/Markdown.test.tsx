@@ -3,7 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { Markdown } from './Markdown.js';
 
 describe('Markdown', () => {
-  it('renders headings, links, tables, and code in Omega styles', () => {
+  // Must run first: once the lazy chunk resolves it stays cached for the file.
+  it('shows the source as plain text while the renderer loads', () => {
+    render(<Markdown source="# Loading" />);
+    expect(screen.getByText('# Loading')).toHaveAttribute('aria-busy', 'true');
+  });
+
+  it('renders headings, links, tables, and code in Omega styles', async () => {
     render(
       <Markdown
         source={`# Title
@@ -21,7 +27,7 @@ const b = 2;
 `}
       />,
     );
-    expect(screen.getByRole('heading', { name: 'Title' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Title' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'guide' })).toHaveAttribute('href', 'https://example.com');
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getByText('npm test')).toBeInTheDocument();

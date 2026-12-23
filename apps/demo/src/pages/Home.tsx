@@ -33,9 +33,13 @@ const FEATURES = [
 
 export function Home() {
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className="mx-auto w-full max-w-5xl">
       <div className="overflow-hidden rounded-ot-lg border border-ot-border bg-ot-surface">
-        <div className="bg-navy p-6 text-white md:p-10">
+        <div className="relative isolate overflow-hidden bg-navy p-6 text-white md:p-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:radial-gradient(60%_80%_at_85%_0%,rgba(255,255,255,0.16),transparent_70%),linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:auto,32px_32px,32px_32px] [mask-image:linear-gradient(to_bottom,black,transparent_95%)]"
+          />
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="rounded-full bg-white/15 px-3 py-1">Docs</span>
             <span className="rounded-full bg-white/15 px-3 py-1">v{uiPkg.version}</span>
@@ -50,10 +54,12 @@ export function Home() {
           </p>
           <div className="mt-6 flex flex-wrap gap-2.5">
             <Link to="/components">
-              <Button icon={<BookOpen size={16} />}>Browse components</Button>
+              <Button variant="inverse" icon={<BookOpen size={16} />}>
+                Browse components
+              </Button>
             </Link>
             <Link to="/showcase">
-              <Button variant="secondary" icon={<ArrowRight size={16} />}>
+              <Button variant="inverse-outline" icon={<ArrowRight size={16} />}>
                 Open showcase
               </Button>
             </Link>

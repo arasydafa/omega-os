@@ -24,8 +24,8 @@ export function PageLoading() {
 }
 
 export function DocsLayout() {
-  const [dark, setDark] = useState(false);
-  const [icon, setIcon] = useState<'sun' | 'moon'>('moon');
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const icon = dark ? 'sun' : 'moon';
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const location = useLocation();
@@ -44,8 +44,12 @@ export function DocsLayout() {
     toggleThemeReveal(x, y, () => {
       const next = !dark;
       setDark(next);
-      setIcon(next ? 'sun' : 'moon');
       document.documentElement.classList.toggle('dark', next);
+      try {
+        localStorage.setItem('omega-theme', next ? 'dark' : 'light');
+      } catch {
+        /* storage unavailable: theme still applies for this session */
+      }
     });
   };
 
@@ -89,7 +93,9 @@ export function DocsLayout() {
               <span className="min-w-0">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="truncate text-lg font-extrabold tracking-tight">OmegaOS UI</span>
-                  <Badge tone="grey">v{uiPkg.version}</Badge>
+                  <span className="hidden sm:inline-flex">
+                    <Badge tone="grey">v{uiPkg.version}</Badge>
+                  </span>
                 </span>
                 <span className="hidden truncate text-xs text-ot-muted sm:block">
                   Design system docs. Navy and maroon, light and dark, lucide only
@@ -109,6 +115,14 @@ export function DocsLayout() {
                   <Kbd>K</Kbd>
                 </span>
               </button>
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                aria-label="Search docs"
+                className="grid h-10 w-10 place-items-center rounded-ot-md border border-ot-border bg-ot-surface text-ot-muted transition-colors hover:text-ot-text md:hidden"
+              >
+                <Search size={17} />
+              </button>
               <a
                 href="https://github.com/arasydafa/omega-os"
                 target="_blank"
@@ -121,10 +135,11 @@ export function DocsLayout() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-ot-border bg-ot-surface px-3.5 text-[13px] font-semibold transition-transform active:scale-90"
+                aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-ot-border bg-ot-surface px-3 text-[13px] sm:px-3.5 font-semibold transition-transform active:scale-90"
               >
                 {icon === 'moon' ? <Moon size={15} /> : <Sun size={15} />}
-                {dark ? 'Light' : 'Dark'}
+                <span className="hidden sm:inline">{dark ? 'Light' : 'Dark'}</span>
               </button>
             </div>
           </div>

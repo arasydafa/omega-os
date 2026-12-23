@@ -54,4 +54,15 @@ describe('Button', () => {
     await user.click(screen.getByRole('button', { name: 'Go' }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  it('renders the inverse variants for dark surfaces', () => {
+    render(
+      <>
+        <Button variant="inverse">Solid</Button>
+        <Button variant="inverse-outline">Outline</Button>
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Solid' })).toHaveClass('bg-white', 'text-navy');
+    expect(screen.getByRole('button', { name: 'Outline' })).toHaveClass('text-white', 'border-white/40');
+  });
 });

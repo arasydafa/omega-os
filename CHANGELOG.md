@@ -5,6 +5,38 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `Button` gained `inverse` and `inverse-outline` variants for navy and
+  other dark fills.
+
+- `npm run test:coverage` (v8) scoped to `src/`, run in CI. New tests cover
+  Drawer focus trap, restore and exit animation, Tabs and Accordion
+  keyboard navigation.
+
+- Release workflow: pushing a `v*` tag publishes to npm with provenance and
+  attaches the packed tarball to a GitHub release. `publishConfig` is public.
+
+### Changed
+
+- Demo: header has an icon-only search button and a compact theme toggle on
+  small screens, so search and the title fit on phones.
+- `Markdown` loads `react-markdown` and `remark-gfm` lazily. Both moved from
+  `dependencies` to optional `peerDependencies`; install them if you use
+  `Markdown`, otherwise it renders plain text. Apps that skip `Markdown` no
+  longer install or bundle them.
+
+- CI cancels superseded runs on the same ref.
+- Demo: docs routes are a single table backed by `import.meta.glob`
+  instead of about 120 hand-written lines.
+- Demo: theme persists in `localStorage`, follows the system preference
+  on first visit, and is applied before first paint (no flash).
+
+- Demo: Icons page loads a static icon map instead of the whole lucide
+  namespace (chunk 763 kB down to 29 kB).
+- Demo: home hero buttons are readable, hero has a subtle grid backdrop,
+  and the content column is wider.
+
 ## [1.1.1] - latin font subset, full docs site
 
 ### Added
