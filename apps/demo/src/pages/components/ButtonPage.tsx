@@ -102,7 +102,7 @@ import { Plus } from 'lucide-react';
         },
       ]}
       propsRows={[
-        { name: 'variant', type: "'primary' | 'secondary' | 'solid' | 'danger' | 'ghost'", defaultValue: "'primary'", desc: 'Visual weight. Danger is destructive-only.' },
+        { name: 'variant', type: "'primary' | 'secondary' | 'solid' | 'danger' | 'ghost' | 'inverse' | 'inverse-outline'", defaultValue: "'primary'", desc: 'Visual weight. Danger is destructive-only. Inverse variants are for navy or dark fills.' },
         { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", desc: 'Height, padding, and text size.' },
         { name: 'icon', type: 'ReactNode', defaultValue: '-', desc: 'Leading 16px icon. Use lucide-react, never emoji.' },
         { name: 'loading', type: 'boolean', defaultValue: 'false', desc: 'Shows a spinner and disables the button.' },
