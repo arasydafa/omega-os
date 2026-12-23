@@ -11,6 +11,7 @@ const Showcase = lazy(() => import('./pages/Showcase.js').then((m) => ({ default
 /** Route path -> page file (relative to ./pages, no extension). The page's named export matches the file name. */
 const PAGE_ROUTES: ReadonlyArray<readonly [string, string]> = [
   ['getting-started', 'guide/GettingStartedPage'],
+  ['playground', 'guide/PlaygroundPage'],
   ['api', 'guide/ApiReferencePage'],
   ['changelog', 'guide/ChangelogPage'],
   ['foundations/design-principles', 'foundations/DesignPrinciplesPage'],
