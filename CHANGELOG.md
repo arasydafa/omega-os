@@ -7,6 +7,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [1.3.0] - hooks, layout, light class, docs overhaul
 
+### Fixed
+
+- Install docs: the README and Getting started pointed to a GitHub release
+  tarball that never existed (404), and `npm install github:arasydafa/omega-os`
+  produced a package without `dist`. The package now has a `prepare` script
+  (replacing `prepack`), so installs from GitHub, `npm pack` and `npm publish`
+  all build it first. The docs describe the paths that actually work.
+
 ### Added
 
 - `useTheme`: light and dark in one hook. The `dark` class on `<html>` is the
