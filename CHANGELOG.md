@@ -10,7 +10,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `Button` gained `inverse` and `inverse-outline` variants for navy and
   other dark fills.
 
+- `npm run test:coverage` (v8) scoped to `src/`, run in CI. New tests cover
+  Drawer focus trap, restore and exit animation, Tabs and Accordion
+  keyboard navigation.
+
 ### Changed
+
+- CI cancels superseded runs on the same ref.
+- Demo: docs routes are a single table backed by `import.meta.glob`
+  instead of about 120 hand-written lines.
+- Demo: theme persists in `localStorage`, follows the system preference
+  on first visit, and is applied before first paint (no flash).
 
 - Demo: Icons page loads a static icon map instead of the whole lucide
   namespace (chunk 763 kB down to 29 kB).
