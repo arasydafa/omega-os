@@ -59,6 +59,8 @@ const PAGE_ROUTES: ReadonlyArray<readonly [string, string]> = [
   ['components/command-palette', 'components/CommandPalettePage'],
   ['components/copy-button', 'components/CopyButtonPage'],
   ['components/date-picker', 'components/DatePickerPage'],
+  ['components/date-range-picker', 'components/DateRangePickerPage'],
+  ['components/time-picker', 'components/TimePickerPage'],
   ['components/drawer', 'components/DrawerPage'],
   ['components/dropdown', 'components/DropdownPage'],
   ['components/empty-state', 'components/EmptyStatePage'],

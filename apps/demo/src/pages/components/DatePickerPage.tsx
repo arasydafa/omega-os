@@ -78,7 +78,7 @@ export function DatePickerPage() {
         'Value travels as ISO text for readers.',
       ]}
       prev={{ to: '/components/copy-button', label: 'CopyButton' }}
-      next={{ to: '/components/drawer', label: 'Drawer' }}
+      next={{ to: '/components/date-range-picker', label: 'DateRangePicker' }}
     />
   );
 }

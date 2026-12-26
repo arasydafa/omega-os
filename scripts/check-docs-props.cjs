@@ -61,6 +61,8 @@ const PAGE_MAP = {
   'components/CommandPalettePage.tsx': ['CommandPaletteProps'],
   'components/CopyButtonPage.tsx': ['CopyButtonProps'],
   'components/DatePickerPage.tsx': ['DatePickerProps'],
+  'components/DateRangePickerPage.tsx': ['DateRangePickerProps'],
+  'components/TimePickerPage.tsx': ['TimePickerProps'],
   'components/DrawerPage.tsx': ['DrawerProps'],
   'components/DropdownPage.tsx': ['DropdownProps'],
   'components/EmptyStatePage.tsx': ['EmptyStateProps'],
