@@ -1,6 +1,9 @@
+'use client';
+
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
+import { useEscapeLayer, useScrollLock } from '../overlay.js';
 import { X } from 'lucide-react';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -78,10 +81,6 @@ export function Modal({
     prevFocus.current = document.activeElement;
     (initialFocusRef?.current ?? panelRef.current)?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onCloseRef.current();
-        return;
-      }
       if (e.key !== 'Tab' || !panelRef.current) return;
       const items = focusables(panelRef.current);
       if (items.length === 0) {
@@ -105,7 +104,10 @@ export function Modal({
     };
   }, [rendered]);
 
-  if (!rendered) return null;
+  useEscapeLayer(rendered && !closing, () => onCloseRef.current());
+  useScrollLock(rendered);
+
+  if (!rendered || typeof document === 'undefined') return null;
 
   return createPortal(
     <div
@@ -122,7 +124,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`w-full ${MODAL_WIDTH[size]} overflow-hidden rounded-ot-lg border border-ot-border bg-ot-surface font-sans outline-none shadow-ot-lg ${
+        className={`w-full ${MODAL_WIDTH[size]} rounded-ot-lg border border-ot-border bg-ot-surface font-sans outline-none shadow-ot-lg ${
           closing ? 'ot-anim-pop-out' : 'ot-anim-pop-in'
         }`}
       >

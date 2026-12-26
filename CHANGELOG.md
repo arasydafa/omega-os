@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- Overlays stack: one Escape closes only the topmost layer (Modal, Drawer, ConfirmDialog, Popover, Dropdown, DatePicker).
+- Modal and Drawer lock page scroll while open (nested-safe, no layout shift).
+- Dropdown and other menus inside a Modal are no longer clipped by the dialog edge.
+- SSR: a Modal, Drawer or Popover that starts open no longer throws on the server.
+- Components carry the `'use client'` directive for Next.js App Router.
+
+### Fixed
 - `Slider` now updates itself when uncontrolled (`defaultValue`).
 - `Toast`: each toast keeps its own timer (a new toast no longer restarts the others), and `duration: 0` keeps a toast until it is closed.
 - `TreeView`: Up, Down, Home and End move between rows.
