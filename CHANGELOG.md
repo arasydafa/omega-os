@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- `Divider`, `VisuallyHidden`, `RadioGroup` and `SegmentedControl`, each with a docs page.
+- `Divider`, `VisuallyHidden`, `RadioGroup`, `SegmentedControl` and `NumberInput`, each with a docs page.
 - `Tabs` (`defaultValue`) and `Switch` (`defaultChecked`) can now be used uncontrolled; `value`/`checked` and `onChange` are optional.
 
 ### Changed

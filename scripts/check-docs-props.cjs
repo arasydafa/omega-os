@@ -29,6 +29,7 @@ const PAGE_MAP = {
   'foundations/RadiusPage.tsx': null,
   'foundations/IconsPage.tsx': null,
   'components/StackPage.tsx': ['StackProps'],
+  'components/NumberInputPage.tsx': ['NumberInputProps'],
   'components/DividerPage.tsx': ['DividerProps'],
   'components/VisuallyHiddenPage.tsx': ['VisuallyHiddenProps'],
   'components/RadioGroupPage.tsx': ['RadioGroupProps'],
