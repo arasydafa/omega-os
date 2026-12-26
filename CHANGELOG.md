@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `Button`, `Input`, `Textarea`, `Select`, `Checkbox` and `Radio` forward refs (works with react-hook-form `register` and focus management).
+- Repo: CI job on React 18, CI job that installs the packed tarball, Dependabot, SECURITY, CONTRIBUTING, issue and PR templates, `engines`.
+
+### Fixed
+- Input, Textarea, Select and Combobox link helper and error text with `aria-describedby`; Combobox exposes `aria-controls` and `aria-activedescendant`; Escape in a Combobox closes only the list.
+- Dropdown: trigger gets `aria-haspopup` and `aria-expanded`, focus moves into the menu, Up/Down/Home/End walk items, focus returns to the trigger.
+- Peer range for `lucide-react` is now `>=0.400.0 <2`; removed the `github` icon (brand icons are gone in lucide 1.x).
+- Release workflow creates the GitHub release first and publishes to npm only when `NPM_TOKEN` is set; it also runs docs, routes and coverage checks.
+
 ### Fixed
 - Overlays stack: one Escape closes only the topmost layer (Modal, Drawer, ConfirmDialog, Popover, Dropdown, DatePicker).
 - Modal and Drawer lock page scroll while open (nested-safe, no layout shift).

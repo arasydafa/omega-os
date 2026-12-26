@@ -71,7 +71,6 @@ export const OMEGA_ICONS = [
   'image',
   'link',
   'bookmark',
-  'github',
   'git-branch',
   'monitor',
   'cpu',

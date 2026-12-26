@@ -82,6 +82,8 @@ export function DropdownPage() {
         dontBody: 'Irreversible deletes belong in a Modal confirm.',
       }}
       a11y={[
+        'Focus moves into the menu on open. Up, Down, Home and End walk the items, Escape closes and returns focus.',
+        'The trigger gets aria-haspopup and aria-expanded.',
         'Menu items respond to Enter and Space.',
         'Hover opens flyouts. Touch uses tap.',
         'Danger rows read as text plus maroon, not color alone.',

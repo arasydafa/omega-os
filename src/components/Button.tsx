@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Spinner } from './Spinner.js';
 
@@ -30,19 +31,14 @@ const SIZES: Record<ButtonSize, string> = {
   lg: 'h-12 px-6 text-base rounded-ot-md',
 };
 
-export function Button({
-  variant = 'primary',
-  size = 'md',
-  icon,
-  loading = false,
-  disabled,
-  className = '',
-  children,
-  ...rest
-}: ButtonProps) {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  { variant = 'primary', size = 'md', icon, loading = false, disabled, className = '', children, ...rest },
+  ref,
+) {
   const isDisabled = disabled || loading;
   return (
     <button
+      ref={ref}
       type="button"
       disabled={isDisabled}
       className={`inline-flex items-center justify-center gap-2 border border-transparent font-sans font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
@@ -52,4 +48,4 @@ export function Button({
       {children}
     </button>
   );
-}
+});
