@@ -15,6 +15,11 @@ One icon = one meaning. Sizes: button 16px, heading 18px, badge 12px, row action
 | `command` | Commands |
 | `globe` | Public / website |
 | `book-open` | Docs |
+| `arrow-left` | Back |
+| `chevron-left` / `chevron-right` | Previous / next, collapsed branch |
+| `chevron-up` | Collapse upward |
+| `eye-off` | Hide secret / hidden |
+| `squircle` | Shape / radius sample |
 
 ## Actions
 
@@ -46,7 +51,6 @@ One icon = one meaning. Sizes: button 16px, heading 18px, badge 12px, row action
 
 | Icon | Use for |
 |---|---|
-| `text-cursor-input` | Text field |
 | `tag` | Tag / category |
 | `user` | User |
 | `mail` | Email |
@@ -87,13 +91,8 @@ One icon = one meaning. Sizes: button 16px, heading 18px, badge 12px, row action
 | `table` | Table |
 | `panel-top` | Navbar |
 | `panel-left` | Sidebar / collapse toggle |
-| `message-square` | Modal / popup |
 | `wrench` | Tools |
 | `hammer` | Build / fix |
-| `palette` | Colors |
-| `contrast` | Theme surfaces |
-| `type` | Typography |
-| `layout-grid` | Grid / overview |
 | `list` | List view |
 | `sliders-horizontal` | Advanced filter |
 | `sun` / `moon` | Light / dark toggle |

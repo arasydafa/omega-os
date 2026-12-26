@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 export interface SliderProps {
   label?: string;
   min?: number;
@@ -23,7 +25,8 @@ export function Slider({
   disabled = false,
   className = '',
 }: SliderProps) {
-  const current = value ?? defaultValue ?? min;
+  const [inner, setInner] = useState(defaultValue ?? min);
+  const current = value ?? inner;
   return (
     <div className={`font-sans ${className}`}>
       {label || showValue ? (
@@ -40,7 +43,11 @@ export function Slider({
         step={step}
         value={current}
         disabled={disabled}
-        onChange={(e) => onChange?.(Number(e.target.value))}
+        onChange={(e) => {
+          const next = Number(e.target.value);
+          if (value === undefined) setInner(next);
+          onChange?.(next);
+        }}
         className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-ot-surface-2 accent-navy disabled:cursor-not-allowed disabled:opacity-50"
       />
     </div>
