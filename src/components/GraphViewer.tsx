@@ -220,7 +220,11 @@ export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, 
         aria-label={`Graph with ${nodes.length} nodes and ${edges.length} edges`}
         className="block cursor-grab touch-none select-none active:cursor-grabbing"
         onPointerDown={(e) => {
-          (e.target as Element).setPointerCapture?.(e.pointerId);
+          try {
+            (e.target as Element).setPointerCapture?.(e.pointerId);
+          } catch {
+            // Capture is a nicety; synthetic or already-released pointers can throw.
+          }
           drag.current = { sx: e.clientX, sy: e.clientY, px: pan.x, py: pan.y };
         }}
         onPointerMove={(e) => {
