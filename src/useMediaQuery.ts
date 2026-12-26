@@ -1,3 +1,5 @@
+'use client';
+
 import { useSyncExternalStore } from 'react';
 
 /** Tailwind's default breakpoints, which the OmegaOS preset keeps. `base` is anything narrower than `sm`. */

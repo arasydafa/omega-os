@@ -1,6 +1,9 @@
+'use client';
+
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useEscapeLayer } from '../overlay.js';
 
 export interface DatePickerProps {
   /** ISO date YYYY-MM-DD. */
@@ -80,16 +83,13 @@ export function DatePicker({
     const onDown = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
     document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
     };
-  }, [open ]);
+  }, [open]);
+
+  useEscapeLayer(open, () => setOpen(false));
 
   const pick = (iso: string | null) => {
     if (value === undefined) setInner(iso);
