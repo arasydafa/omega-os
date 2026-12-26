@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- Dev tooling updated (Vitest 5, jsdom 29, Vite 8 for the docs app); `npm audit` reports 0 vulnerabilities at the root and in the docs app.
+- `ConfirmDialog`: a rejected `onConfirm` is logged and the dialog stays open instead of raising an unhandled rejection.
+- `WordCloud` and `GraphViewer` ignore pointer-capture errors.
+
 ### Added
 - `Button`, `Input`, `Textarea`, `Select`, `Checkbox` and `Radio` forward refs (works with react-hook-form `register` and focus management).
 - Repo: CI job on React 18, CI job that installs the packed tarball, Dependabot, SECURITY, CONTRIBUTING, issue and PR templates, `engines`.
