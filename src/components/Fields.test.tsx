@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -7,6 +7,12 @@ import { Input, Select, Textarea } from './Input.js';
 import { Checkbox, Radio } from './Choice.js';
 import { Combobox } from './Combobox.js';
 import { Modal } from './Modal.js';
+import { Divider } from './Divider.js';
+import { VisuallyHidden } from './VisuallyHidden.js';
+import { RadioGroup } from './RadioGroup.js';
+import { SegmentedControl } from './SegmentedControl.js';
+import { Tabs } from './Tabs.js';
+import { Switch } from './Choice.js';
 
 describe('refs', () => {
   it('forwards refs to the DOM elements', () => {
@@ -104,5 +110,84 @@ describe('Combobox ARIA', () => {
     expect(closed).toBe(0);
     await user.keyboard('{Escape}');
     expect(closed).toBe(1);
+  });
+});
+
+describe('new primitives', () => {
+  it('Divider: plain rule, labeled and vertical separators', () => {
+    const { container, rerender } = render(<Divider />);
+    expect(container.querySelector('hr')).toBeInTheDocument();
+    rerender(<Divider>or</Divider>);
+    expect(screen.getByRole('separator')).toHaveTextContent('or');
+    rerender(<Divider orientation="vertical" />);
+    expect(screen.getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical');
+  });
+
+  it('VisuallyHidden keeps text in the DOM with sr-only', () => {
+    render(<VisuallyHidden as="p">Hidden note</VisuallyHidden>);
+    expect(screen.getByText('Hidden note')).toHaveClass('sr-only');
+  });
+
+  it('RadioGroup: uncontrolled, controlled, disabled option and error wiring', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const options = [
+      { value: 'a', label: 'Alpha' },
+      { value: 'b', label: 'Beta' },
+      { value: 'c', label: 'Gamma', disabled: true },
+    ];
+    const { rerender } = render(<RadioGroup label="Letters" options={options} defaultValue="a" onChange={onChange} />);
+    expect(screen.getByRole('group', { name: 'Letters' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Alpha')).toBeChecked();
+    await user.click(screen.getByLabelText('Beta'));
+    expect(screen.getByLabelText('Beta')).toBeChecked();
+    expect(onChange).toHaveBeenCalledWith('b');
+    expect(screen.getByLabelText('Gamma')).toBeDisabled();
+    rerender(<RadioGroup label="Letters" options={options} value="a" onChange={onChange} error="Required." />);
+    await user.click(screen.getByLabelText('Beta'));
+    expect(screen.getByLabelText('Alpha')).toBeChecked();
+    const group = screen.getByRole('group', { name: 'Letters' });
+    expect(document.getElementById(group.getAttribute('aria-describedby')!)).toHaveTextContent('Required.');
+  });
+
+  it('SegmentedControl: click, arrows skip disabled, controlled stays put', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const options = [
+      { value: 'a', label: 'One' },
+      { value: 'b', label: 'Two', disabled: true },
+      { value: 'c', label: 'Three' },
+    ];
+    const { rerender } = render(<SegmentedControl label="Pick" options={options} onChange={onChange} />);
+    const one = screen.getByRole('radio', { name: 'One' });
+    expect(one).toHaveAttribute('aria-checked', 'true');
+    one.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('radio', { name: 'Three' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radio', { name: 'Three' })).toHaveFocus();
+    await user.keyboard('{Home}');
+    expect(one).toHaveFocus();
+    await user.keyboard('{End}');
+    expect(onChange).toHaveBeenLastCalledWith('c');
+    rerender(<SegmentedControl label="Pick" options={options} value="a" onChange={onChange} />);
+    await user.click(screen.getByRole('radio', { name: 'Three' }));
+    expect(screen.getByRole('radio', { name: 'One' })).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('Tabs and Switch work uncontrolled', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Tabs label="T" tabs={[{ id: 'x', label: 'X' }, { id: 'y', label: 'Y' }]} />
+        <Switch label="Notify" defaultChecked />
+      </>,
+    );
+    expect(screen.getByRole('tab', { name: 'X' })).toHaveAttribute('aria-selected', 'true');
+    await user.click(screen.getByRole('tab', { name: 'Y' }));
+    expect(screen.getByRole('tab', { name: 'Y' })).toHaveAttribute('aria-selected', 'true');
+    const sw = screen.getByRole('switch', { name: 'Notify' });
+    expect(sw).toHaveAttribute('aria-checked', 'true');
+    await user.click(sw);
+    expect(sw).toHaveAttribute('aria-checked', 'false');
   });
 });

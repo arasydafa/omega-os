@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `Divider`, `VisuallyHidden`, `RadioGroup` and `SegmentedControl`, each with a docs page.
+- `Tabs` (`defaultValue`) and `Switch` (`defaultChecked`) can now be used uncontrolled; `value`/`checked` and `onChange` are optional.
+
 ### Changed
 - Dev tooling updated (Vitest 5, jsdom 29, Vite 8 for the docs app); `npm audit` reports 0 vulnerabilities at the root and in the docs app.
 - `ConfirmDialog`: a rejected `onConfirm` is logged and the dialog stays open instead of raising an unhandled rejection.
