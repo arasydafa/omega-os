@@ -81,3 +81,36 @@ describe('overlay stacking', () => {
     expect(document.body.style.overflow).toBe('');
   });
 });
+
+describe('Dropdown keyboard and ARIA', () => {
+  it('focuses the first item, walks with arrows and exposes aria state', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dropdown
+        trigger={<button type="button">Menu</button>}
+        items={[
+          { label: 'One', onSelect: () => {} },
+          { label: 'Two', onSelect: () => {} },
+          { label: 'Three', onSelect: () => {} },
+        ]}
+      />,
+    );
+    const trigger = screen.getByRole('button', { name: 'Menu' });
+    expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const items = screen.getAllByRole('menuitem');
+    await waitFor(() => expect(items[0]).toHaveFocus());
+    await user.keyboard('{ArrowDown}');
+    expect(items[1]).toHaveFocus();
+    await user.keyboard('{End}');
+    expect(items[2]).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(items[0]).toHaveFocus();
+    await user.keyboard('{ArrowUp}');
+    expect(items[2]).toHaveFocus();
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+});

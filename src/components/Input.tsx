@@ -1,6 +1,6 @@
 'use client';
 
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import { ChevronDown } from 'lucide-react';
 
@@ -18,12 +18,13 @@ const CONTROL =
 
 function FieldShell({
   fieldId,
+  messageId,
   label,
   helper,
   error,
   className = '',
   children,
-}: FieldMeta & { fieldId: string; children: ReactNode }) {
+}: FieldMeta & { fieldId: string; messageId: string; children: ReactNode }) {
   return (
     <div className={className}>
       {label ? (
@@ -33,11 +34,13 @@ function FieldShell({
       ) : null}
       {children}
       {error ? (
-        <p role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
+        <p id={messageId} role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
           {error}
         </p>
       ) : helper ? (
-        <p className="mt-1.5 font-sans text-[13px] text-ot-muted">{helper}</p>
+        <p id={messageId} className="mt-1.5 font-sans text-[13px] text-ot-muted">
+          {helper}
+        </p>
       ) : null}
     </div>
   );
@@ -48,11 +51,19 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement>, Field
   icon?: ReactNode;
 }
 
-export function Input({ label, helper, error, icon, className = '', id, ...rest }: InputProps) {
+function describedBy(existing: string | undefined, messageId: string, has: boolean) {
+  return [existing, has ? messageId : undefined].filter(Boolean).join(' ') || undefined;
+}
+
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+  { label, helper, error, icon, className = '', id, ...rest },
+  ref,
+) {
   const fieldId = useId();
+  const messageId = `${fieldId}-msg`;
   const controlId = id ?? fieldId;
   return (
-    <FieldShell fieldId={controlId} label={label} helper={helper} error={error} className={className}>
+    <FieldShell fieldId={controlId} messageId={messageId} label={label} helper={helper} error={error} className={className}>
       <div className="relative">
         {icon ? (
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ot-muted [&>svg]:block">
@@ -60,26 +71,33 @@ export function Input({ label, helper, error, icon, className = '', id, ...rest 
           </span>
         ) : null}
         <input
+          ref={ref}
           id={controlId}
           className={`${CONTROL} ${icon ? 'pl-9' : ''} ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border focus:border-navy'
           } disabled:cursor-not-allowed disabled:opacity-50`}
           aria-invalid={error ? true : undefined}
           {...rest}
+          aria-describedby={describedBy(rest['aria-describedby'], messageId, !!(error || helper))}
         />
       </div>
     </FieldShell>
   );
-}
+});
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement>, FieldMeta {}
 
-export function Textarea({ label, helper, error, className = '', id, ...rest }: TextareaProps) {
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
+  { label, helper, error, className = '', id, ...rest },
+  ref,
+) {
   const fieldId = useId();
+  const messageId = `${fieldId}-msg`;
   const controlId = id ?? fieldId;
   return (
-    <FieldShell fieldId={controlId} label={label} helper={helper} error={error} className={className}>
+    <FieldShell fieldId={controlId} messageId={messageId} label={label} helper={helper} error={error} className={className}>
       <textarea
+        ref={ref}
         id={controlId}
         rows={3}
         className={`min-h-[72px] w-full resize-y rounded-ot-md border bg-ot-bg px-3 py-2.5 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:shadow-ot-ring ${
@@ -87,26 +105,33 @@ export function Textarea({ label, helper, error, className = '', id, ...rest }: 
         } disabled:cursor-not-allowed disabled:opacity-50`}
         aria-invalid={error ? true : undefined}
         {...rest}
+        aria-describedby={describedBy(rest['aria-describedby'], messageId, !!(error || helper))}
       />
     </FieldShell>
   );
-}
+});
 
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement>, FieldMeta {}
 
-export function Select({ label, helper, error, className = '', children, id, ...rest }: SelectProps) {
+export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
+  { label, helper, error, className = '', children, id, ...rest },
+  ref,
+) {
   const fieldId = useId();
+  const messageId = `${fieldId}-msg`;
   const controlId = id ?? fieldId;
   return (
-    <FieldShell fieldId={controlId} label={label} helper={helper} error={error} className={className}>
+    <FieldShell fieldId={controlId} messageId={messageId} label={label} helper={helper} error={error} className={className}>
       <div className="relative">
         <select
+          ref={ref}
           id={controlId}
           className={`${CONTROL} appearance-none pr-9 ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border focus:border-navy'
           } disabled:cursor-not-allowed disabled:opacity-50`}
           aria-invalid={error ? true : undefined}
           {...rest}
+          aria-describedby={describedBy(rest['aria-describedby'], messageId, !!(error || helper))}
         >
           {children}
         </select>
@@ -118,4 +143,4 @@ export function Select({ label, helper, error, className = '', children, id, ...
       </div>
     </FieldShell>
   );
-}
+});

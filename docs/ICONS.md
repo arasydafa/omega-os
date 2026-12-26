@@ -81,7 +81,6 @@ One icon = one meaning. Sizes: button 16px, heading 18px, badge 12px, row action
 | `image` | Image |
 | `link` | Link |
 | `bookmark` | Saved |
-| `github` | GitHub link |
 | `monitor` | Preview / device |
 
 ## Layout

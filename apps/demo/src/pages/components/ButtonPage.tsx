@@ -124,7 +124,7 @@ import { Plus } from 'lucide-react';
         dontBody: 'Reserve danger plus trash-2 for destructive confirms only.',
       }}
       a11y={[
-        'Native button element with focus ring and disabled state.',
+        'Native button element with focus ring and disabled state. Forwards its ref.',
         'Loading sets disabled so double submits never happen.',
         'Icon plus text label. Icon-only buttons need an aria-label.',
       ]}

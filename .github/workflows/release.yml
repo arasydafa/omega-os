@@ -1,7 +1,7 @@
 name: Release
 
-# Push a tag like v1.2.0 (matching package.json) to publish to npm and attach
-# an installable tarball to the GitHub release.
+# Push a tag like v1.2.0 (matching package.json): attaches an installable tarball to a
+# GitHub release, and publishes to npm only when the NPM_TOKEN secret is set.
 on:
   push:
     tags: ['v*']
@@ -13,6 +13,8 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,15 +25,16 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Tag must match package.json version
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
-      - run: npm run check && npm run lint && npm test
+      - run: npm run check && npm run lint && npm run check:docs && npm run check:routes && npm run test:coverage
       - run: npm run build && npm run verify
       - name: Pack tarball
         run: npm pack
-      - name: Publish to npm
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: GitHub release with tarball
         run: gh release create "${GITHUB_REF_NAME}" ./*.tgz --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Publish to npm
+        if: ${{ env.NPM_TOKEN != '' }}
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
 
 interface LabeledControlProps {
@@ -25,31 +26,39 @@ function ControlShell({
 
 export interface RadioProps extends InputHTMLAttributes<HTMLInputElement>, LabeledControlProps {}
 
-export function Radio({ label, description, className = '', ...rest }: RadioProps) {
+export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
+  { label, description, className = '', ...rest },
+  ref,
+) {
   return (
     <ControlShell label={label} description={description} className={className}>
       <input
+        ref={ref}
         type="radio"
         className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-navy disabled:cursor-not-allowed disabled:opacity-50"
         {...rest}
       />
     </ControlShell>
   );
-}
+});
 
 export interface CheckboxProps extends InputHTMLAttributes<HTMLInputElement>, LabeledControlProps {}
 
-export function Checkbox({ label, description, className = '', ...rest }: CheckboxProps) {
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
+  { label, description, className = '', ...rest },
+  ref,
+) {
   return (
     <ControlShell label={label} description={description} className={className}>
       <input
+        ref={ref}
         type="checkbox"
         className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-navy disabled:cursor-not-allowed disabled:opacity-50"
         {...rest}
       />
     </ControlShell>
   );
-}
+});
 
 export interface SwitchProps {
   checked: boolean;

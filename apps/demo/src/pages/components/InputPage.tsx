@@ -73,6 +73,7 @@ export function InputPage() {
         'Label links to the control through htmlFor.',
         'Errors use role alert with maroon border plus text, not color alone.',
         'Helper hides when error shows so readers hear one message.',
+        'Helper and error text are tied to the control with aria-describedby. Input, Textarea and Select forward refs.',
       ]}
       prev={{ to: '/components/image', label: 'Image' }}
       next={{ to: '/components/select', label: 'Select' }}

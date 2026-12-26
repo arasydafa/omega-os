@@ -35,6 +35,9 @@ export function Combobox({
   className = '',
 }: ComboboxProps) {
   const fieldId = useId();
+  const listId = `${fieldId}-list`;
+  const messageId = `${fieldId}-msg`;
+  const optionId = (i: number) => `${fieldId}-opt-${i}`;
   const [inner, setInner] = useState<string | null>(defaultValue);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -63,7 +66,12 @@ export function Combobox({
       return;
     }
     if (e.key === 'Escape') {
-      close();
+      if (open) {
+        // Closes the list only; an enclosing Modal stays open.
+        e.stopPropagation();
+        e.nativeEvent.stopImmediatePropagation?.();
+        close();
+      }
       return;
     }
     if (!open || filtered.length === 0) return;
@@ -98,6 +106,9 @@ export function Combobox({
           role="combobox"
           aria-expanded={open}
           aria-autocomplete="list"
+          aria-controls={open && !disabled ? listId : undefined}
+          aria-activedescendant={open && !disabled && filtered.length > 0 ? optionId(highlight) : undefined}
+          aria-describedby={error || helper ? messageId : undefined}
           autoComplete="off"
           value={open ? query : (selected?.label ?? '')}
           placeholder={placeholder}
@@ -123,6 +134,7 @@ export function Combobox({
         />
         {open && !disabled ? (
           <ul
+            id={listId}
             role="listbox"
             aria-label={typeof label === 'string' ? label : 'Options'}
             className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown grid max-h-56 gap-0.5 overflow-y-auto rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md"
@@ -133,7 +145,9 @@ export function Combobox({
               filtered.map((o, i) => (
                 <li key={o.value}>
                   <button
+                    id={optionId(i)}
                     type="button"
+                    tabIndex={-1}
                     role="option"
                     aria-selected={current === o.value}
                     onMouseEnter={() => setHighlight(i)}
@@ -152,11 +166,13 @@ export function Combobox({
         ) : null}
       </div>
       {error ? (
-        <p role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
+        <p id={messageId} role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
           {error}
         </p>
       ) : helper ? (
-        <p className="mt-1.5 font-sans text-[13px] text-ot-muted">{helper}</p>
+        <p id={messageId} className="mt-1.5 font-sans text-[13px] text-ot-muted">
+          {helper}
+        </p>
       ) : null}
     </div>
   );
