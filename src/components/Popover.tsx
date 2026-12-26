@@ -1,6 +1,9 @@
+'use client';
+
 import { cloneElement, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { MouseEvent, ReactElement, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useEscapeLayer } from '../overlay.js';
 
 export type PopoverPosition = 'top' | 'bottom' | 'left' | 'right';
 
@@ -97,20 +100,16 @@ export function Popover({
       const t = e.target as Node;
       if (!rootRef.current?.contains(t) && !panelRef.current?.contains(t)) setRef.current(false);
     };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      // Capture phase plus stopPropagation: inside a Modal or Drawer, ESC closes only the popover.
-      e.stopPropagation();
-      setRef.current(false);
-      rootRef.current?.querySelector<HTMLElement>('[data-popover-trigger]')?.focus();
-    };
     document.addEventListener('mousedown', onDown);
-    window.addEventListener('keydown', onKey, true);
     return () => {
       document.removeEventListener('mousedown', onDown);
-      window.removeEventListener('keydown', onKey, true);
     };
   }, [open]);
+
+  useEscapeLayer(open, () => {
+    setRef.current(false);
+    rootRef.current?.querySelector<HTMLElement>('[data-popover-trigger]')?.focus();
+  });
 
   const triggerProps = trigger.props;
   const wired = cloneElement(trigger, {
@@ -127,7 +126,7 @@ export function Popover({
   return (
     <span ref={rootRef} className="relative inline-flex">
       {wired}
-      {open
+      {open && typeof document !== 'undefined'
         ? createPortal(
             <div
               ref={panelRef}

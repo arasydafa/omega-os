@@ -1,3 +1,5 @@
+'use client';
+
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Trash2, TriangleAlert } from 'lucide-react';

@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 import { EmptyState } from './EmptyState.js';
 import { useTweenedNumber } from './useTweenedNumber.js';

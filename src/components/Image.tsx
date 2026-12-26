@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import type { ImgHTMLAttributes, ReactNode } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
