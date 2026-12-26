@@ -12,6 +12,7 @@ import { VisuallyHidden } from './VisuallyHidden.js';
 import { RadioGroup } from './RadioGroup.js';
 import { SegmentedControl } from './SegmentedControl.js';
 import { Tabs } from './Tabs.js';
+import { NumberInput } from './NumberInput.js';
 import { Switch } from './Choice.js';
 
 describe('refs', () => {
@@ -189,5 +190,44 @@ describe('new primitives', () => {
     expect(sw).toHaveAttribute('aria-checked', 'true');
     await user.click(sw);
     expect(sw).toHaveAttribute('aria-checked', 'false');
+  });
+});
+
+describe('NumberInput', () => {
+  it('steps with buttons and arrows, clamps on blur and reports null when emptied', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<NumberInput label="Qty" defaultValue={5} min={0} max={10} step={2} onChange={onChange} />);
+    const input = screen.getByRole('spinbutton', { name: 'Qty' });
+    await user.click(screen.getByRole('button', { name: 'Increase' }));
+    expect(onChange).toHaveBeenLastCalledWith(7);
+    input.focus();
+    await user.keyboard('{ArrowUp}{ArrowUp}');
+    expect(input).toHaveValue('10');
+    expect(screen.getByRole('button', { name: 'Increase' })).toBeDisabled();
+    await user.clear(input);
+    await user.type(input, '99');
+    await user.tab();
+    expect(input).toHaveValue('10');
+    await user.clear(input);
+    await user.tab();
+    expect(onChange).toHaveBeenLastCalledWith(null);
+    await user.click(screen.getByRole('button', { name: 'Decrease' }));
+    expect(onChange).toHaveBeenLastCalledWith(0);
+  });
+
+  it('ignores junk text, stays controlled and links helper text', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<NumberInput label="N" value={3} onChange={onChange} helper="Whole units." />);
+    const input = screen.getByRole('spinbutton', { name: 'N' });
+    await user.clear(input);
+    await user.type(input, 'abc');
+    await user.tab();
+    expect(input).toHaveValue('3');
+    await user.click(screen.getByRole('button', { name: 'Increase' }));
+    expect(onChange).toHaveBeenLastCalledWith(4);
+    expect(input).toHaveValue('3');
+    expect(document.getElementById(input.getAttribute('aria-describedby')!)).toHaveTextContent('Whole units.');
   });
 });

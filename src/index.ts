@@ -162,6 +162,8 @@ export type { Theme, UseTheme, UseThemeOptions } from './useTheme.js';
 export { BREAKPOINTS, useBreakpoint, useMediaQuery } from './useMediaQuery.js';
 export type { Breakpoint } from './useMediaQuery.js';
 
+export { NumberInput } from './components/NumberInput.js';
+export type { NumberInputProps } from './components/NumberInput.js';
 export { Divider } from './components/Divider.js';
 export type { DividerProps } from './components/Divider.js';
 export { VisuallyHidden } from './components/VisuallyHidden.js';
