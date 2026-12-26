@@ -56,6 +56,8 @@ const PAGE_MAP = {
   'components/charts/WordCloudPage.tsx': ['WordCloudProps'],
   'components/CodeBlockPage.tsx': ['CodeBlockProps'],
   'components/ComboboxPage.tsx': ['ComboboxProps'],
+  'components/MultiSelectPage.tsx': ['MultiSelectProps'],
+  'components/ContextMenuPage.tsx': ['ContextMenuProps'],
   'components/CommandPalettePage.tsx': ['CommandPaletteProps'],
   'components/CopyButtonPage.tsx': ['CopyButtonProps'],
   'components/DatePickerPage.tsx': ['DatePickerProps'],

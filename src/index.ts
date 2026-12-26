@@ -164,6 +164,10 @@ export type { Breakpoint } from './useMediaQuery.js';
 
 export { NumberInput } from './components/NumberInput.js';
 export type { NumberInputProps } from './components/NumberInput.js';
+export { MultiSelect } from './components/MultiSelect.js';
+export type { MultiSelectOption, MultiSelectProps } from './components/MultiSelect.js';
+export { ContextMenu } from './components/ContextMenu.js';
+export type { ContextMenuItem, ContextMenuProps } from './components/ContextMenu.js';
 export { Divider } from './components/Divider.js';
 export type { DividerProps } from './components/Divider.js';
 export { VisuallyHidden } from './components/VisuallyHidden.js';
