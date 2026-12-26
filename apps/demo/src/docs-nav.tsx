@@ -102,6 +102,8 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Textarea', to: '/components/textarea' },
       { label: 'Checkbox', to: '/components/checkbox' },
       { label: 'Radio', to: '/components/radio' },
+      { label: 'RadioGroup', to: '/components/radio-group' },
+      { label: 'SegmentedControl', to: '/components/segmented-control' },
       { label: 'Switch', to: '/components/switch' },
       { label: 'Combobox', to: '/components/combobox' },
       { label: 'Slider', to: '/components/slider' },
@@ -128,6 +130,8 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Stack', to: '/components/stack' },
       { label: 'Container', to: '/components/container' },
+      { label: 'Divider', to: '/components/divider' },
+      { label: 'VisuallyHidden', to: '/components/visually-hidden' },
     ],
   },
   {

@@ -61,7 +61,8 @@ const [tab, setTab] = useState('overview');
       ]}
       propsRows={[
         { name: 'tabs', type: 'TabDef[]', defaultValue: '-', desc: 'Tabs: id, label, optional icon and disabled.' },
-        { name: 'value', type: 'string', defaultValue: '-', desc: 'Active tab id. Tabs are always controlled.' },
+        { name: 'value', type: 'string', defaultValue: '-', desc: 'Active tab id for controlled use. Omit it to let Tabs keep its own state.' },
+        { name: 'defaultValue', type: 'string', defaultValue: 'first enabled tab', desc: 'Initial tab when uncontrolled.' },
         { name: 'onChange', type: '(id) => void', defaultValue: '-', desc: 'Fires with the next tab id.' },
         { name: 'label', type: 'string', defaultValue: "'Tabs'", desc: 'Accessible name for the list.' },
         { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the list.' },

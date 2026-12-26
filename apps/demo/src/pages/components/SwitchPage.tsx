@@ -11,7 +11,7 @@ export function SwitchPage() {
       badges={
         <>
           <Badge tone="navy">instant apply</Badge>
-          <Badge tone="grey">controlled</Badge>
+          <Badge tone="grey">controlled or uncontrolled</Badge>
         </>
       }
       importCode={`import { Switch } from '@omega-os/ui';
@@ -37,7 +37,8 @@ const [notify, setNotify] = useState(false);
         },
       ]}
       propsRows={[
-        { name: 'checked', type: 'boolean', defaultValue: '-', desc: 'On or off. Switch is always controlled.' },
+        { name: 'checked', type: 'boolean', defaultValue: '-', desc: 'On or off for controlled use. Omit it to let Switch keep its own state.' },
+        { name: 'defaultChecked', type: 'boolean', defaultValue: 'false', desc: 'Initial state when uncontrolled.' },
         { name: 'onChange', type: '(checked) => void', defaultValue: '-', desc: 'Fires with the next state.' },
         { name: 'label', type: 'ReactNode', defaultValue: '-', desc: 'Setting name beside the switch.' },
         { name: 'disabled', type: 'boolean', defaultValue: 'false', desc: 'Locked state.' },
