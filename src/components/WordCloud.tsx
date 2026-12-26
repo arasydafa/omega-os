@@ -95,7 +95,11 @@ export function WordCloud({ words, onSelect, label, className = '' }: WordCloudP
       const o = offsets[text] ?? { x: 0, y: 0 };
       dragRef.current = { text, sx: e.clientX ?? 0, sy: e.clientY ?? 0, ox: o.x, oy: o.y };
       setDragging(text);
-      (e.target as Element).setPointerCapture?.(e.pointerId);
+      try {
+        (e.target as Element).setPointerCapture?.(e.pointerId);
+      } catch {
+        // Capture is a nicety; synthetic or already-released pointers can throw.
+      }
     },
   });
   const move = (e: ReactPointerEvent) => {
