@@ -30,6 +30,7 @@ export function Carousel({ children, autoplay, label = 'Carousel', className = '
 
   return (
     <div
+      role="region"
       aria-roledescription="carousel"
       aria-label={label}
       onMouseEnter={() => setPaused(true)}
