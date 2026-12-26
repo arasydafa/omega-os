@@ -75,11 +75,11 @@ export function TreeViewPage() {
       rules={[
         'Labels name files and folders plainly. Icons stay 15px.',
         'Selected nodes tint navy-bg. Expanded chevrons rotate.',
-        'Arrow keys walk the tree. Right opens, Left closes.',
+        'Up, Down, Home and End move between rows. Right opens a branch, Left closes it (on the chevron).',
       ]}
       a11y={[
         'Tree roles with expanded and selected states.',
-        'Arrow keys walk and toggle nodes.',
+        'Up, Down, Home and End move focus. Right and Left open and close branches.',
         'Labels name files plainly.',
       ]}
       prev={{ to: '/components/tooltip', label: 'Tooltip' }}

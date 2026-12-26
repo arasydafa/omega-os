@@ -73,7 +73,7 @@ export function DatePickerPage() {
         'Drill-down goes day to month to year and back.',
       ]}
       a11y={[
-        'Calendar grid with full keyboard model.',
+        'Calendar grid: arrow keys move by day and week, Escape closes.',
         'Bounds disable days instead of hiding them.',
         'Value travels as ISO text for readers.',
       ]}

@@ -15,7 +15,7 @@ export type ToastKind = AlertTone;
 
 export interface ToastOptions {
   title?: ReactNode;
-  /** Auto-dismiss delay in ms. Defaults to 4000. */
+  /** Auto-dismiss delay in ms. Defaults to 4000. Use 0 to keep the toast until dismissed. */
   duration?: number;
 }
 
@@ -48,15 +48,23 @@ export function ToasterProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);
   const idRef = useRef(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const autoTimers = useRef(new Map<number, ReturnType<typeof setTimeout>>());
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    const auto = autoTimers.current;
+    return () => {
       timers.current.forEach(clearTimeout);
-    },
-    [],
-  );
+      auto.forEach(clearTimeout);
+      auto.clear();
+    };
+  }, []);
 
   const dismiss = useCallback((id: number) => {
+    const pending = autoTimers.current.get(id);
+    if (pending !== undefined) {
+      clearTimeout(pending);
+      autoTimers.current.delete(id);
+    }
     setItems((prev) => prev.map((t) => (t.id === id ? { ...t, leaving: true } : t)));
     const timer = setTimeout(() => {
       setItems((prev) => prev.filter((t) => t.id !== id));
@@ -67,20 +75,20 @@ export function ToasterProvider({ children }: { children: ReactNode }) {
   const show = useCallback<ToastApi['show']>((kind, message, opts) => {
     idRef.current += 1;
     const id = idRef.current;
+    const duration = opts?.duration ?? DEFAULT_DURATION;
     setItems((prev) => [
       ...prev.slice(-MAX_VISIBLE + 1),
-      { id, kind, message, title: opts?.title, duration: opts?.duration ?? DEFAULT_DURATION },
+      { id, kind, message, title: opts?.title, duration },
     ]);
+    // One timer per toast, started once, so later toasts never restart it.
+    if (duration > 0) {
+      autoTimers.current.set(
+        id,
+        setTimeout(() => dismiss(id), duration),
+      );
+    }
     return id;
-  }, []);
-
-  useEffect(() => {
-    if (items.length === 0) return;
-    const timers = items.map((t) => setTimeout(() => dismiss(t.id), t.duration));
-    return () => {
-      timers.forEach(clearTimeout);
-    };
-  }, [items, dismiss]);
+  }, [dismiss]);
 
   const api = useMemo(() => ({ show, dismiss }), [show, dismiss]);
 
