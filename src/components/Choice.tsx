@@ -1,4 +1,6 @@
-import { forwardRef } from 'react';
+'use client';
+
+import { forwardRef, useState } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
 
 interface LabeledControlProps {
@@ -61,14 +63,25 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
 });
 
 export interface SwitchProps {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
+  /** Controlled value. Omit it (and use `defaultChecked`) for an uncontrolled switch. */
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onChange?: (checked: boolean) => void;
   label?: ReactNode;
   disabled?: boolean;
   className?: string;
 }
 
-export function Switch({ checked, onChange, label, disabled = false, className = '' }: SwitchProps) {
+export function Switch({
+  checked: checkedProp,
+  defaultChecked = false,
+  onChange,
+  label,
+  disabled = false,
+  className = '',
+}: SwitchProps) {
+  const [inner, setInner] = useState(defaultChecked);
+  const checked = checkedProp ?? inner;
   return (
     <label className={`inline-flex cursor-pointer items-center gap-2.5 font-sans ${className}`}>
       <button
@@ -77,7 +90,10 @@ export function Switch({ checked, onChange, label, disabled = false, className =
         aria-checked={checked}
         aria-label={typeof label === 'string' ? label : undefined}
         disabled={disabled}
-        onClick={() => onChange(!checked)}
+        onClick={() => {
+          if (checkedProp === undefined) setInner(!checked);
+          onChange?.(!checked);
+        }}
         className={`flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
           checked ? 'bg-navy' : 'bg-ot-surface-2'
         }`}

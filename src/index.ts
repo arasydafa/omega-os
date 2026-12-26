@@ -162,6 +162,14 @@ export type { Theme, UseTheme, UseThemeOptions } from './useTheme.js';
 export { BREAKPOINTS, useBreakpoint, useMediaQuery } from './useMediaQuery.js';
 export type { Breakpoint } from './useMediaQuery.js';
 
+export { Divider } from './components/Divider.js';
+export type { DividerProps } from './components/Divider.js';
+export { VisuallyHidden } from './components/VisuallyHidden.js';
+export type { VisuallyHiddenProps } from './components/VisuallyHidden.js';
+export { RadioGroup } from './components/RadioGroup.js';
+export type { RadioGroupOption, RadioGroupProps } from './components/RadioGroup.js';
+export { SegmentedControl } from './components/SegmentedControl.js';
+export type { SegmentOption, SegmentedControlProps } from './components/SegmentedControl.js';
 export { Container, Stack } from './components/Layout.js';
 export type { ContainerProps, ContainerSize, StackAlign, StackDirection, StackGap, StackJustify, StackProps } from './components/Layout.js';
 

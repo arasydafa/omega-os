@@ -13,13 +13,21 @@ export interface TabDef {
 
 export interface TabsProps {
   tabs: TabDef[];
-  value: string;
-  onChange: (id: string) => void;
+  /** Controlled value. Omit it (and use `defaultValue`) for an uncontrolled tab list. */
+  value?: string;
+  defaultValue?: string;
+  onChange?: (id: string) => void;
   label?: string;
   className?: string;
 }
 
-export function Tabs({ tabs, value, onChange, label = 'Tabs', className = '' }: TabsProps) {
+export function Tabs({ tabs, value: valueProp, defaultValue, onChange: onChangeProp, label = 'Tabs', className = '' }: TabsProps) {
+  const [inner, setInner] = useState(defaultValue ?? tabs.find((t) => !t.disabled)?.id ?? '');
+  const value = valueProp ?? inner;
+  const onChange = (id: string) => {
+    if (valueProp === undefined) setInner(id);
+    onChangeProp?.(id);
+  };
   const listRef = useRef<HTMLDivElement>(null);
   const [bar, setBar] = useState({ left: 0, width: 0 });
 
