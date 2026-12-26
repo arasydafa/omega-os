@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from 'react';
+import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
 
@@ -91,6 +91,30 @@ export function Dropdown({ trigger, items, label }: DropdownProps) {
   const [closing, setClosing] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+
+  const topItems = () =>
+    Array.from(menuRef.current?.querySelectorAll<HTMLElement>(':scope > div > [role="menuitem"]') ?? []);
+
+  // Move focus into the menu when it opens.
+  useEffect(() => {
+    if (open && rendered) topItems()[0]?.focus();
+  }, [open, rendered]);
+
+  const onMenuKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    const list = topItems();
+    if (list.length === 0) return;
+    const at = list.indexOf(document.activeElement as HTMLElement);
+    let next = at;
+    if (e.key === 'ArrowDown') next = (at + 1) % list.length;
+    else if (e.key === 'ArrowUp') next = (at - 1 + list.length) % list.length;
+    else if (e.key === 'Home') next = 0;
+    else next = list.length - 1;
+    e.preventDefault();
+    list[next]?.focus();
+  };
 
   // Delayed unmount so the exit animation can play.
   useEffect(() => {
@@ -136,12 +160,21 @@ export function Dropdown({ trigger, items, label }: DropdownProps) {
           }
         }}
       >
-        {trigger}
+        {isValidElement(trigger)
+          ? cloneElement(trigger as ReactElement<Record<string, unknown>>, {
+              'aria-haspopup': 'menu',
+              'aria-expanded': open,
+              'aria-controls': rendered ? menuId : undefined,
+            })
+          : trigger}
       </div>
       {rendered ? (
         <div
+          ref={menuRef}
+          id={menuId}
           role="menu"
           aria-label={label ?? 'Menu'}
+          onKeyDown={onMenuKeyDown}
           className={`absolute left-0 top-[calc(100%+8px)] z-ot-dropdown grid min-w-[220px] gap-0.5 rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md ${
             closing ? 'ot-anim-pop-out' : 'ot-anim-pop-in'
           }`}
@@ -152,6 +185,7 @@ export function Dropdown({ trigger, items, label }: DropdownProps) {
               item={item}
               onPick={(picked) => {
                 setOpen(false);
+                (triggerRef.current?.firstElementChild as HTMLElement | null)?.focus?.();
                 picked.onSelect?.();
               }}
             />
