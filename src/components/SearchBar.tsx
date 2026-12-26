@@ -1,3 +1,5 @@
+'use client';
+
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Search, X } from 'lucide-react';

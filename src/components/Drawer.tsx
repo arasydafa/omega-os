@@ -1,6 +1,9 @@
+'use client';
+
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useEscapeLayer, useScrollLock } from '../overlay.js';
 import { X } from 'lucide-react';
 
 export type DrawerSide = 'left' | 'right';
@@ -54,10 +57,6 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
     prevFocus.current = document.activeElement;
     panelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onCloseRef.current();
-        return;
-      }
       if (e.key !== 'Tab' || !panelRef.current) return;
       const items = focusables(panelRef.current);
       if (items.length === 0) {
@@ -81,7 +80,10 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
     };
   }, [rendered]);
 
-  if (!rendered) return null;
+  useEscapeLayer(rendered && !closing, () => onCloseRef.current());
+  useScrollLock(rendered);
+
+  if (!rendered || typeof document === 'undefined') return null;
 
   const slideIn = side === 'right' ? 'ot-drawer-in-right' : 'ot-drawer-in-left';
   const slideOut = side === 'right' ? 'ot-drawer-out-right' : 'ot-drawer-out-left';

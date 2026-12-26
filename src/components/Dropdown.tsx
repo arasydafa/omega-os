@@ -1,6 +1,9 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
+import { useEscapeLayer } from '../overlay.js';
 
 export interface DropdownItemDef {
   label: ReactNode;
@@ -110,19 +113,16 @@ export function Dropdown({ trigger, items, label }: DropdownProps) {
     const onDown = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        (triggerRef.current?.firstElementChild as HTMLElement | null)?.focus?.();
-      }
-    };
     document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
     };
-  }, [open ]);
+  }, [open]);
+
+  useEscapeLayer(open, () => {
+    setOpen(false);
+    (triggerRef.current?.firstElementChild as HTMLElement | null)?.focus?.();
+  });
 
   return (
     <div ref={rootRef} className="relative inline-block">
