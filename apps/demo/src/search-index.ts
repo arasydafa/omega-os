@@ -60,6 +60,8 @@ export const PAGE_INDEX: PageIndexEntry[] = [
   { id: 'combobox', label: 'Combobox', group: 'Forms', to: '/components/combobox', keywords: 'picker searchable filter keyboard options value helper error' },
   { id: 'command-palette', label: 'CommandPalette', group: 'Overlays', to: '/components/command-palette', keywords: 'command ctrl k fuzzy group keyboard enter escape' },
   { id: 'copy-button', label: 'CopyButton', group: 'Actions', to: '/components/copy-button', keywords: 'clipboard copy check confirm size callback' },
+  { id: 'date-range-picker', label: 'DateRangePicker', group: 'Forms', to: '/components/date-range-picker', keywords: 'range from to period start end calendar dates' },
+  { id: 'time-picker', label: 'TimePicker', group: 'Forms', to: '/components/time-picker', keywords: 'clock hour minute hh:mm 24 hour time' },
   { id: 'date-picker', label: 'DatePicker', group: 'Forms', to: '/components/date-picker', keywords: 'calendar date iso min max locale drill month year keyboard' },
   { id: 'drawer', label: 'Drawer', group: 'Overlays', to: '/components/drawer', keywords: 'panel side left right focus trap escape overlay footer' },
   { id: 'context-menu', label: 'ContextMenu', group: 'Overlays', to: '/components/context-menu', keywords: 'right click menu shortcut actions danger item' },

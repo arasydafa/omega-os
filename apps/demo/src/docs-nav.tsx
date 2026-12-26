@@ -111,6 +111,8 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'MultiSelect', to: '/components/multi-select' },
       { label: 'Slider', to: '/components/slider' },
       { label: 'DatePicker', to: '/components/date-picker' },
+      { label: 'DateRangePicker', to: '/components/date-range-picker' },
+      { label: 'TimePicker', to: '/components/time-picker' },
       { label: 'FileUpload', to: '/components/file-upload' },
     ],
   },
