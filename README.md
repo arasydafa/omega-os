@@ -12,7 +12,7 @@ default with dark via `class="dark"`, rounded everything, lucide icons only.
 
 ## Features
 
-- 40+ components, 145 tests: layout (Navbar, Sidebar), overlays (Modal,
+- 40+ components, 225 tests: layout (Navbar, Sidebar), overlays (Modal,
   Drawer, Toast), data display (Table, Pagination, custom SVG Charts,
   GraphViewer), forms, navigation, and viewers (FileViewer, CodeBlock).
 - Theme tokens as CSS variables (`--ot-*`) + Tailwind preset with semantic
@@ -29,8 +29,8 @@ itself during install, so the first install takes a few seconds:
 npm install github:arasydafa/omega-os lucide-react
 ```
 
-Pin a commit or tag for a reproducible install, for example
-`github:arasydafa/omega-os#<commit>`.
+Pin a commit for a reproducible install, for example
+`github:arasydafa/omega-os#<commit>`. Older tags (v1.1.x) do not build on install, so do not pin them.
 
 Other ways, before the first npm release:
 
@@ -131,7 +131,7 @@ function Page() {
 Interactive React showcase of every component:
 
 ```
-cd apps/demo && npm.cmd install && npm.cmd run dev   # http://localhost:5173
+cd apps/demo && npm install && npm run dev   # http://localhost:5173
 ```
 
 The static `preview.html` in the repo root shows tokens and core patterns
@@ -143,15 +143,15 @@ Two installs are required (root holds the shared toolchain, the demo has its own
 
 ```
 # from the repo root
-npm.cmd install
-npm.cmd run check   # typecheck
-npm.cmd run lint    # eslint, incl. no-emoji rule
-npm.cmd test        # vitest
-npm.cmd run build   # dist build (types + JS + tokens)
+npm install
+npm run check   # typecheck
+npm run lint    # eslint, incl. no-emoji rule
+npm test        # vitest
+npm run build   # dist build (types + JS + tokens)
 
 cd apps/demo
-npm.cmd install
-npm.cmd run build   # typecheck + production build
+npm install
+npm run build   # typecheck + production build
 ```
 
 Work happens on `dev` (or `feat/*`), releases merge to `main` with a version
@@ -159,7 +159,7 @@ bump + changelog + tag. See `docs/VERSIONING.md`.
 
 ## Status
 
-v1.1.0 — LogViewer success tone, Modal sizes, TimingBar. 145 tests green. See `CHANGELOG.md`.
+v1.3.0 — hooks, layout primitives, docs overhaul. 225 tests green. See `CHANGELOG.md`.
 
 ## License
 

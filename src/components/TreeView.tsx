@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 
@@ -21,6 +21,22 @@ export interface TreeViewProps {
 
 export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, label = 'Tree', className = '' }: TreeViewProps) {
   const [expanded, setExpanded] = useState<string[]>(defaultExpanded);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Up/Down/Home/End move focus between the visible rows.
+  const onRootKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    const rows = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[data-tree-row]') ?? []);
+    if (rows.length === 0) return;
+    const current = rows.indexOf(document.activeElement as HTMLElement);
+    let next = current;
+    if (e.key === 'ArrowDown') next = Math.min(rows.length - 1, current + 1);
+    else if (e.key === 'ArrowUp') next = Math.max(0, current - 1);
+    else if (e.key === 'Home') next = 0;
+    else next = rows.length - 1;
+    e.preventDefault();
+    rows[next]?.focus();
+  };
 
   const toggle = (id: string) =>
     setExpanded((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -62,6 +78,7 @@ export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, la
               )}
               <button
                 type="button"
+                data-tree-row
                 onClick={() => onSelect?.(node.id)}
                 className={`flex min-w-0 flex-1 items-center gap-2 rounded-ot-sm px-1.5 py-1.5 text-left text-sm ${
                   selected ? 'font-semibold text-navy-text' : 'text-ot-text'
@@ -78,5 +95,9 @@ export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, la
     </ul>
   );
 
-  return <div className={`font-sans ${className}`}>{renderNodes(nodes, 0)}</div>;
+  return (
+    <div ref={rootRef} onKeyDown={onRootKeyDown} className={`font-sans ${className}`}>
+      {renderNodes(nodes, 0)}
+    </div>
+  );
 }

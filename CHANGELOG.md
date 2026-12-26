@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- `Slider` now updates itself when uncontrolled (`defaultValue`).
+- `Toast`: each toast keeps its own timer (a new toast no longer restarts the others), and `duration: 0` keeps a toast until it is closed.
+- `TreeView`: Up, Down, Home and End move between rows.
+- `Carousel` exposes `role="region"`.
+- Docs: Toast, TreeView and DatePicker pages no longer overstate behavior; `docs/ICONS.md` matches `OMEGA_ICONS`; README test count, version and `npm.cmd` commands corrected.
+
 ## [1.3.0] - hooks, layout, light class, docs overhaul
 
 ### Fixed
