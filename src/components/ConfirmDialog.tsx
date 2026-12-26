@@ -47,6 +47,9 @@ export function ConfirmDialog({
       setLoading(true);
       try {
         await result;
+      } catch (err) {
+        // Keep the dialog open so the user can retry or cancel. Handle your own errors inside onConfirm to show them.
+        console.error(err);
       } finally {
         setLoading(false);
       }

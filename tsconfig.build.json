@@ -16,5 +16,5 @@
     "noEmit": false
   },
   "include": ["src"],
-  "exclude": ["**/*.test.*", "src/test-matchers.d.ts", "src/raw.d.ts"]
+  "exclude": ["**/*.test.*", "src/test-matchers.d.ts", "src/raw.d.ts", "src/vitest-matchers.d.ts"]
 }
