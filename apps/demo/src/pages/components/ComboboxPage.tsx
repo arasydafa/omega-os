@@ -73,7 +73,7 @@ export function ComboboxPage() {
       }}
       a11y={[
         'Type to filter. Arrows move, Enter picks, Escape closes.',
-        'Label links to the field.',
+        'Label links to the field. The list is tied with aria-controls and the highlighted option with aria-activedescendant.',
         'Error swaps helper so one message reads.',
       ]}
       prev={{ to: '/components/code-block', label: 'CodeBlock' }}

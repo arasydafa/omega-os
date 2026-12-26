@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main, dev]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -29,6 +32,38 @@ jobs:
       - run: npm run build
       - run: npm run verify
       - run: npm pack --dry-run
+
+  react18:
+    name: ui (React 18)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm i --no-save --no-audit --no-fund react@18 react-dom@18
+      - run: npx vitest run --dir src
+
+  tarball:
+    name: packed install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Install the tarball into a clean project and import it
+        run: |
+          mkdir "$RUNNER_TEMP/consumer" && cd "$RUNNER_TEMP/consumer"
+          npm init -y >/dev/null
+          npm i --no-audit --no-fund "$RUNNER_TEMP"/omega-os-ui-*.tgz react react-dom lucide-react tailwindcss@3
+          node --input-type=module -e "const m = await import('@omega-os/ui'); for (const n of ['Button','Modal','Stack','useTheme']) if (!m[n]) throw new Error('missing export ' + n); console.log(Object.keys(m).length + ' exports')"
+          node -e "require.resolve('@omega-os/ui/tokens.css'); require.resolve('@omega-os/ui/tailwind.preset.js'); console.log('css and preset resolve')"
 
   demo:
     runs-on: ubuntu-latest
