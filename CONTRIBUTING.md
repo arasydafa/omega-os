@@ -13,3 +13,9 @@ maroon for danger only. Releases are tagged by the maintainer; do not tag or pub
 ## Accessibility tests
 
 `npm test` runs axe-core on open overlays and pickers in jsdom (jsdom cannot compute colour contrast). `npm run test:e2e` runs axe in Chromium on every docs route in light and dark, with reduced motion so colours are final. Build first: `npm run build && (cd apps/demo && npx vite build)`, and install the browser once with `npx playwright install chromium`.
+
+## Visual snapshots
+
+`e2e/visual.spec.ts` compares screenshots of 16 docs pages (light and dark) with baselines in `e2e/visual.spec.ts-snapshots`. They are Linux Chromium renders from CI, so the spec only runs on Linux; on macOS and Windows it is skipped. Baselines made anywhere else (even the official Playwright Docker image) differ by about 1% of pixels, so do not generate them locally.
+
+When a change is meant to look different, CI fails and uploads the rendered images as the `visual-actual` artifact. Run `sh scripts/adopt-visual.sh <run-id>`, look at the changed images in the diff, and commit them with the change.
