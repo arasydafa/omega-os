@@ -31,6 +31,8 @@ jobs:
       - run: npm run test:coverage
       - run: npm run build
       - run: npm run verify
+      # Gzip budgets for one component and for the whole library (also proves tree-shaking).
+      - run: npm run check:size
       - run: npm pack --dry-run
 
   react18:
@@ -63,7 +65,7 @@ jobs:
           npm init -y >/dev/null
           npm i --no-audit --no-fund "$RUNNER_TEMP"/omega-os-ui-*.tgz react react-dom lucide-react tailwindcss@3
           node --input-type=module -e "const m = await import('@omega-os/ui'); for (const n of ['Button','Modal','Stack','useTheme']) if (!m[n]) throw new Error('missing export ' + n); console.log(Object.keys(m).length + ' exports')"
-          node -e "require.resolve('@omega-os/ui/tokens.css'); require.resolve('@omega-os/ui/tailwind.preset.js'); require.resolve('@omega-os/ui/tailwind.css'); console.log('css, preset and tailwind.css resolve')"
+          node -e "require.resolve('@omega-os/ui/tokens.css'); require.resolve('@omega-os/ui/tailwind.preset.js'); require.resolve('@omega-os/ui/tailwind.css'); const t = require('@omega-os/ui/tokens.json'); if (!t.light['--ot-bg'] || !t.dark['--ot-bg']) throw new Error('tokens.json is empty'); console.log('css, preset, tailwind.css and tokens.json resolve')"
 
   tailwind4:
     name: tailwind 4

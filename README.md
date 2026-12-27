@@ -68,7 +68,7 @@ import '@omega-os/ui/tokens.css';
 import './index.css';
 ```
 
-2. Wire up Tailwind.
+2. Wire up Tailwind. (Design tokens are also available as JSON, for design tools and native apps: `import tokens from '@omega-os/ui/tokens.json'` gives `{ light, dark }` maps of the `--ot-*` values.)
 
    **Tailwind 3**: register the preset in `tailwind.config.js` (include the UI
    dist so library classes are generated):
