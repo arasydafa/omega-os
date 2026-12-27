@@ -181,11 +181,11 @@ export function ComponentsIndex() {
                   key={entry.name}
                   type="button"
                   onClick={() => navigate(entry.to!)}
-                  className="rounded-ot-md border border-ot-border bg-ot-bg p-4 text-left transition-colors hover:border-navy"
+                  className="rounded-ot-md border border-ot-border bg-ot-bg p-4 text-start transition-colors hover:border-navy"
                 >
                   <p className="flex items-center gap-2 text-sm font-bold">
                     {entry.name}
-                    <ArrowRight size={14} className="ml-auto text-ot-muted" />
+                    <ArrowRight size={14} className="ms-auto text-ot-muted" />
                   </p>
                   <p className="mt-0.5 text-[13px] text-ot-muted">{entry.desc}</p>
                 </button>
@@ -194,12 +194,12 @@ export function ComponentsIndex() {
                   key={entry.name}
                   type="button"
                   onClick={() => goAnchor(entry.anchor!)}
-                  className="rounded-ot-md border border-dashed border-ot-border bg-ot-bg p-4 text-left transition-colors hover:border-navy"
+                  className="rounded-ot-md border border-dashed border-ot-border bg-ot-bg p-4 text-start transition-colors hover:border-navy"
                 >
                   <p className="flex items-center gap-2 text-sm font-bold">
                     {entry.name}
                     <Badge tone="grey">showcase</Badge>
-                    <ArrowRight size={14} className="ml-auto text-ot-muted" />
+                    <ArrowRight size={14} className="ms-auto text-ot-muted" />
                   </p>
                   <p className="mt-0.5 text-[13px] text-ot-muted">{entry.desc}</p>
                 </button>

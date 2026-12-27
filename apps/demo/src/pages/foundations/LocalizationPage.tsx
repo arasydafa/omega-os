@@ -9,7 +9,7 @@ const KEYS = Object.entries(defaultMessages).map(([key, value]) => ({
 function KeyTable() {
   return (
     <div tabIndex={0} role="region" aria-label="Message keys" className="max-h-72 w-full overflow-auto rounded-ot-md border border-ot-border">
-      <table className="w-full text-left font-mono text-xs">
+      <table className="w-full text-start font-mono text-xs">
         <thead className="sticky top-0 bg-ot-surface-2 text-ot-muted">
           <tr>
             <th className="px-3 py-2 font-semibold">key</th>
@@ -79,7 +79,7 @@ export function LocalizationPage() {
       propsNote="Strings you can already pass as props (label, placeholder, title, empty-state text) are not in the provider. DatePicker month and weekday names follow its locale prop."
       rules={[
         'Wrap the app once, near the root. Keep the messages object stable (module scope or useMemo) so the context does not change every render.',
-        'Right-to-left: set dir="rtl" on <html> (or any ancestor). Spacing, icons, arrow keys, the carousel, the switch and the resizable handles mirror. Charts, code and log viewers and the OTP digits stay left-to-right on purpose. The side props (Drawer side, Tooltip and Popover position, Table align) keep their physical meaning.',
+        'Right-to-left: set dir="rtl" on <html> (or any ancestor). Spacing, icons, arrow keys, the carousel, the switch and the resizable handles mirror. Charts, code and log viewers and the OTP digits stay start-to-right on purpose. The side props (Drawer side, Tooltip and Popover position, Table align) keep their physical meaning.',
         'Direction is read from the nearest dir attribute when a key is pressed, so there is no provider to set up.',
         'Chart empty states and some chart legend labels are still English only.',
       ]}

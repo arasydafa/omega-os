@@ -286,7 +286,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
               onClick={() => toggle(group.label)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="group flex w-full items-center gap-2.5 rounded-ot-sm px-3 py-2 text-left font-bold text-ot-text transition-colors hover:bg-ot-surface"
+              className="group flex w-full items-center gap-2.5 rounded-ot-sm px-3 py-2 text-start font-bold text-ot-text transition-colors hover:bg-ot-surface"
             >
               <span className={hasActive ? 'text-navy-text' : 'text-ot-muted'}>{group.icon}</span>
               <span className="flex-1">{group.label}</span>
@@ -296,7 +296,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
                 className={`text-ot-muted transition-transform duration-150 ${isOpen ? '' : '-rotate-90'}`}
               />
             </button>
-            <div id={panelId} hidden={!isOpen} className={`ml-[1.4rem] gap-0.5 border-l border-ot-border pl-2 ${isOpen ? 'grid' : 'hidden'}`}>
+            <div id={panelId} hidden={!isOpen} className={`ms-[1.4rem] gap-0.5 border-s border-ot-border ps-2 ${isOpen ? 'grid' : 'hidden'}`}>
               {group.items.map((item) => {
                 const active = pathname === item.to;
                 return (
@@ -305,7 +305,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
                     type="button"
                     onClick={() => go(item.to)}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex w-full items-center rounded-ot-sm px-3 py-1.5 text-left transition-colors ${
+                    className={`flex w-full items-center rounded-ot-sm px-3 py-1.5 text-start transition-colors ${
                       active
                         ? 'bg-navy-bg font-semibold text-navy-text'
                         : 'text-ot-muted hover:bg-ot-surface hover:text-ot-text'

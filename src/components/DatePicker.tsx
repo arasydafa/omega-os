@@ -196,7 +196,7 @@ export function DatePicker({
           }}
           aria-invalid={error ? true : undefined}
           aria-haspopup="dialog"
-          className={`h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
+          className={`[unicode-bidi:plaintext] h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border'
           } disabled:cursor-not-allowed disabled:opacity-50`}
         />

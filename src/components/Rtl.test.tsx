@@ -148,6 +148,13 @@ describe('Carousel', () => {
   });
 });
 
+describe('picker inputs', () => {
+  it('order their text by its own script, so a Latin date is not scrambled in rtl', () => {
+    rtl(<DatePicker label="Due" locale="en-GB" defaultValue="2026-05-15" />);
+    expect(screen.getByRole('textbox', { name: 'Due' }).className).toContain('[unicode-bidi:plaintext]');
+  });
+});
+
 describe('axe in rtl', () => {
   it('has no violations for Tabs, Rating and DatePicker', async () => {
     const { container } = rtl(

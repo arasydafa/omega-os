@@ -92,14 +92,14 @@ export function DocsLayout() {
                 </span>
               </span>
             </Link>
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ms-auto flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
                 className="hidden h-10 min-w-0 items-center gap-2.5 rounded-ot-md border border-ot-border bg-ot-bg px-3 text-sm text-ot-muted transition-colors hover:text-ot-text md:inline-flex md:w-64"
               >
                 <Search size={15} aria-hidden className="shrink-0" />
-                <span className="flex-1 truncate text-left">Search docs…</span>
+                <span className="flex-1 truncate text-start">Search docs…</span>
                 <span className="flex shrink-0 items-center gap-1">
                   <Kbd>Ctrl</Kbd>
                   <Kbd>K</Kbd>
@@ -182,7 +182,7 @@ export function DocsLayout() {
               <b className="text-ot-text">OmegaOS UI</b> v{uiPkg.version} · MIT. Tokens, Tailwind preset, lucide
               only.
             </span>
-            <span className="ml-auto flex flex-wrap gap-2">
+            <span className="ms-auto flex flex-wrap gap-2">
               <a className="underline" href="https://github.com/arasydafa/omega-os" target="_blank" rel="noreferrer">
                 GitHub
               </a>
@@ -207,7 +207,7 @@ export function DocsLayout() {
         {mobileNavOpen ? (
           <div className="fixed inset-0 z-ot-modal lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} aria-hidden />
-            <div className="absolute inset-y-0 left-0 w-80 max-w-[85vw] overflow-y-auto border-r border-ot-border bg-ot-bg p-4">
+            <div className="absolute inset-y-0 start-0 w-80 max-w-[85vw] overflow-y-auto border-e border-ot-border bg-ot-bg p-4">
               <div className="mb-3 flex items-center justify-between">
                 <b className="text-sm">Docs pages</b>
                 <Button size="sm" variant="secondary" onClick={() => setMobileNavOpen(false)}>
