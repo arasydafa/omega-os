@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `e2e/mobile.spec.ts`: every docs route on a 375 px touch viewport must not scroll sideways (98 checks, in the existing `e2e` CI job).
+- `examples/next-tailwind4` (Next.js 16 App Router + Tailwind 4) and `npm run check:next`, a CI job that builds it against the packed tarball, starts it, and checks the server-rendered HTML and the generated CSS.
 - `SortableBoard`: cards in several columns, moved inside a column or to another by dragging or with the keyboard (Space to grab, Up/Down within a column, Left/Right between columns following the reading direction, Escape to cancel), with live announcements. New `MessagesProvider` keys: `boardGrabbed`, `boardMoved`, `boardDropped`, `boardEmpty`.
 - Visual regression snapshots (`e2e/visual.spec.ts`): 16 docs pages in light and dark, compared in CI with Linux baselines. Intended changes are adopted from the images CI renders (`scripts/adopt-visual.sh`).
 - `SortableList`: reorder a vertical list by dragging a handle or with the keyboard (Space to grab, arrows to move, Escape to cancel), with live-region announcements that can be translated through `MessagesProvider` (new keys `reorder`, `sortGrabbed`, `sortMoved`, `sortDropped`, `sortCancelled`).
@@ -14,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `VirtualList`: renders only the rows in view (fixed row height) with `aria-posinset`/`aria-setsize`, so very long lists stay fast and announced correctly.
 
 ### Changed
+- `Alert`, `Breadcrumbs` and `Pagination` are marked `'use client'`. Since the localization provider they call `useMessages()`, and a Next.js server page that rendered them failed to build. `npm run check:use-client` (in CI) fails when a component that calls hooks lacks the directive.
 - `SortableList` restores keyboard focus right after React moves a row (layout effect instead of the next frame), so fast key repeat no longer drops keys.
 - `VirtualList` supports rows of different heights: `itemHeight` can be a function, and `measure` measures rows as they render (ResizeObserver). Equal heights work as before.
 - Date, range and time inputs use `unicode-bidi: plaintext`, so a formatted date reads correctly under `dir="rtl"` whatever the locale. The docs shell uses logical classes too (the "On this page" panel no longer overlaps the sidebar in RTL).

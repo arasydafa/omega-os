@@ -137,6 +137,12 @@ export function Hello() {
   );
 }`}
           />
+          <Alert tone="info" title="Next.js App Router.">
+            Every component can be imported from a server component and is server-rendered. A component that takes a function (a{' '}
+            <code className="font-mono">Table</code> <code className="font-mono">keyOf</code>, an <code className="font-mono">onClick</code>)
+            must be rendered from your own <code className="font-mono">'use client'</code> file, as Next.js requires. A working Next.js 16 +
+            Tailwind 4 app lives in <code className="font-mono">examples/next-tailwind4</code>, built in CI against the packed package.
+          </Alert>
         </Step>
 
         <Step n={5} title="Turn on dark mode" last>

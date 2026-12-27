@@ -1,3 +1,5 @@
+'use client';
+
 import { Fragment } from 'react';
 import { useMessages } from '../messages.js';
 import type { ReactNode } from 'react';
