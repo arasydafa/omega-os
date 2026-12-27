@@ -135,9 +135,9 @@ export function MultiSelect({
             ref={inputRef}
             id={fieldId}
             role="combobox"
-            aria-expanded={open}
+            aria-expanded={open && !disabled && filtered.length > 0}
             aria-autocomplete="list"
-            aria-controls={open && !disabled ? listId : undefined}
+            aria-controls={open && !disabled && filtered.length > 0 ? listId : undefined}
             aria-activedescendant={open && !disabled && filtered.length > 0 ? optionId(highlight) : undefined}
             aria-describedby={error || helper ? messageId : undefined}
             aria-invalid={error ? true : undefined}
@@ -162,7 +162,15 @@ export function MultiSelect({
           aria-hidden
           className="pointer-events-none absolute right-3 top-5 -translate-y-1/2 text-ot-muted"
         />
-        {open && !disabled ? (
+        {open && !disabled && filtered.length === 0 ? (
+          <div
+            role="status"
+            className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown rounded-ot-md border border-ot-border bg-ot-surface px-4 py-3 font-sans text-sm text-ot-muted shadow-ot-md"
+          >
+            No matches.
+          </div>
+        ) : null}
+        {open && !disabled && filtered.length > 0 ? (
           <ul
             id={listId}
             role="listbox"
@@ -170,33 +178,29 @@ export function MultiSelect({
             aria-label={typeof label === 'string' ? label : 'Options'}
             className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown grid max-h-56 gap-0.5 overflow-y-auto rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md"
           >
-            {filtered.length === 0 ? (
-              <li className="px-2.5 py-2 font-sans text-sm text-ot-muted">No matches.</li>
-            ) : (
-              filtered.map((o, i) => {
-                const on = current.includes(o.value);
-                return (
-                  <li key={o.value}>
-                    <button
-                      id={optionId(i)}
-                      type="button"
-                      tabIndex={-1}
-                      role="option"
-                      aria-selected={on}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onMouseEnter={() => setHighlight(i)}
-                      onClick={() => toggle(o.value)}
-                      className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-left font-sans text-sm transition-colors ${
-                        i === highlight ? 'bg-ot-surface-2 text-ot-text' : 'text-ot-muted'
-                      } ${on ? 'font-semibold text-navy-text' : ''}`}
-                    >
-                      <span className="min-w-0 flex-1 truncate">{o.label}</span>
-                      {on ? <Check size={14} aria-hidden className="shrink-0" /> : null}
-                    </button>
-                  </li>
-                );
-              })
-            )}
+            {filtered.map((o, i) => {
+              const on = current.includes(o.value);
+              return (
+                <li key={o.value} role="presentation">
+                  <button
+                    id={optionId(i)}
+                    type="button"
+                    tabIndex={-1}
+                    role="option"
+                    aria-selected={on}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onMouseEnter={() => setHighlight(i)}
+                    onClick={() => toggle(o.value)}
+                    className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-left font-sans text-sm transition-colors ${
+                      i === highlight ? 'bg-ot-surface-2 text-ot-text' : 'text-ot-muted'
+                    } ${on ? 'font-semibold text-navy-text' : ''}`}
+                  >
+                    <span className="min-w-0 flex-1 truncate">{o.label}</span>
+                    {on ? <Check size={14} aria-hidden className="shrink-0" /> : null}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         ) : null}
       </div>

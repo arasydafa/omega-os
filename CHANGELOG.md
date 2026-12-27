@@ -19,6 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Repo: CI job on React 18, CI job that installs the packed tarball, Dependabot, SECURITY, CONTRIBUTING, issue and PR templates, `engines`.
 
 ### Fixed
+- Accessibility (found by new axe tests on open overlays and pickers): the DatePicker and DateRangePicker day grid now has `row` elements and the month and year views are groups; Combobox and MultiSelect list items no longer break the listbox structure, an empty result shows a status message instead of an empty listbox, and the date, range and time inputs no longer carry an invalid `aria-expanded`.
 - Input, Textarea, Select and Combobox link helper and error text with `aria-describedby`; Combobox exposes `aria-controls` and `aria-activedescendant`; Escape in a Combobox closes only the list.
 - Dropdown: trigger gets `aria-haspopup` and `aria-expanded`, focus moves into the menu, Up/Down/Home/End walk items, focus returns to the trigger.
 - Peer range for `lucide-react` is now `>=0.400.0 <2`; removed the `github` icon (brand icons are gone in lucide 1.x).
