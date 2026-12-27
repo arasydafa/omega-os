@@ -133,6 +133,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Tabs', to: '/components/tabs' },
       { label: 'ResizablePanels', to: '/components/resizable-panels' },
       { label: 'SortableList', to: '/components/sortable-list' },
+      { label: 'SortableBoard', to: '/components/sortable-board' },
       { label: 'SearchBar', to: '/components/search-bar' },
       { label: 'SubmenuBar', to: '/components/submenu-bar' },
       { label: 'Stepper', to: '/components/stepper' },

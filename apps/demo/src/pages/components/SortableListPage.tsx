@@ -53,7 +53,7 @@ const [items, setItems] = useState([
         doTitle: 'Order that matters',
         doBody: 'Priorities, steps, rankings: places where the user decides the sequence.',
         dontTitle: 'Moving between lists',
-        dontBody: 'Only reordering inside one vertical list is supported. Boards with several columns are not.',
+        dontBody: 'This is one vertical list. To move items between lists, use SortableBoard.',
       }}
       a11y={[
         'Each handle is a button. Space or Enter picks the row up, the arrow keys move it, Space or Enter drops it and Escape puts it back.',

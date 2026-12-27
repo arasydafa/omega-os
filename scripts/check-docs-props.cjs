@@ -107,6 +107,7 @@ const PAGE_MAP = {
   'components/VirtualListPage.tsx': ['VirtualListProps'],
   'components/ResizablePanelsPage.tsx': ['ResizablePanelsProps'],
   'components/SortableListPage.tsx': ['SortableListProps'],
+  'components/SortableBoardPage.tsx': ['SortableBoardProps'],
   'components/TagPage.tsx': ['TagProps', 'TagInputProps'],
   'components/TreeViewPage.tsx': ['TreeViewProps'],
 };
