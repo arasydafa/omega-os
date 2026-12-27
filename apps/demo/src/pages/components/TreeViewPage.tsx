@@ -68,7 +68,7 @@ export function TreeViewPage() {
         { name: 'nodes', type: 'TreeNodeDef[]', defaultValue: '-', desc: 'Nodes: id, label, optional icon and children.' },
         { name: 'selectedId', type: 'string | null', defaultValue: '-', desc: 'Highlighted node.' },
         { name: 'defaultExpanded', type: 'string[]', defaultValue: '[]', desc: 'Ids that start open.' },
-        { name: 'onSelect', type: '(id) => void', defaultValue: '-', desc: 'Fires on node pick.' },
+        { name: 'onSelect', type: '(id, node) => void', defaultValue: '-', desc: 'Fires on node pick, with the node.' },
         { name: 'label', type: 'string', defaultValue: "'Tree'", desc: 'Accessible name for the tree.' },
         { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the tree.' },
       ]}

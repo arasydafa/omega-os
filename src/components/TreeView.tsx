@@ -18,7 +18,8 @@ export interface TreeViewProps {
   nodes: TreeNodeDef[];
   selectedId?: string | null;
   defaultExpanded?: string[];
-  onSelect?: (id: string) => void;
+  /** Called with the id and the node that was chosen. */
+  onSelect?: (id: string, node: TreeNodeDef) => void;
   label?: string;
   className?: string;
 }
@@ -85,7 +86,7 @@ export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, la
               <button
                 type="button"
                 data-tree-row
-                onClick={() => onSelect?.(node.id)}
+                onClick={() => onSelect?.(node.id, node)}
                 className={`flex min-w-0 flex-1 items-center gap-2 rounded-ot-sm px-1.5 py-1.5 text-start text-sm ${
                   selected ? 'font-semibold text-navy-text' : 'text-ot-text'
                 }`}

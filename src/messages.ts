@@ -17,6 +17,7 @@ export interface Messages {
   options: string;
   remove: (name: string) => string;
   clearSearch: string;
+  clearSelection: string;
   matches: string;
   nothingFoundFor: (query: string) => string;
   decrease: string;
@@ -97,6 +98,7 @@ export const defaultMessages: Messages = {
   options: 'Options',
   remove: (name) => `Remove ${name}`,
   clearSearch: 'Clear search',
+  clearSelection: 'Clear selection',
   matches: 'Matches',
   nothingFoundFor: (query) => `Nothing found for “${query}”.`,
   decrease: 'Decrease',

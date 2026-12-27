@@ -2,7 +2,7 @@
 
 import { useMessages } from '../messages.js';
 import { useId, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { Check, ChevronDown, X } from 'lucide-react';
 import { FormValue } from './FormValue.js';
 import { controlProps, splitControlAttrs } from '../native.js';
@@ -20,7 +20,7 @@ export interface MultiSelectProps extends RootAttrs {
   value?: string[];
   defaultValue?: string[];
   onChange?: (value: string[]) => void;
-  label?: string;
+  label?: ReactNode;
   placeholder?: string;
   helper?: string;
   error?: string;

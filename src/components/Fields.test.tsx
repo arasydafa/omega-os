@@ -332,30 +332,24 @@ describe('vocabulary additions', () => {
     expect(open('B')).toBe('true');
   });
 
-  it('Table calls onSortChange and onFilterChange as well as the deprecated names', async () => {
+  it('Table reports sorting and filtering through onSortChange and onFilterChange', async () => {
     const user = userEvent.setup();
-    const a = vi.fn();
-    const b = vi.fn();
-    const f1 = vi.fn();
-    const f2 = vi.fn();
+    const sort = vi.fn();
+    const filter = vi.fn();
     render(
       <Table
         columns={[{ key: 'name', header: 'Name', sortable: true }]}
         rows={[{ id: '1', name: 'x' }]}
         keyOf={(r) => r.id}
         filterable
-        onSort={a}
-        onSortChange={b}
-        onFilter={f1}
-        onFilterChange={f2}
+        onSortChange={sort}
+        onFilterChange={filter}
       />,
     );
     await user.click(screen.getByRole('button', { name: /Name/ }));
-    expect(a).toHaveBeenCalledWith('name', 'asc');
-    expect(b).toHaveBeenCalledWith('name', 'asc');
+    expect(sort).toHaveBeenCalledWith('name', 'asc');
     await user.type(screen.getByRole('searchbox'), 'q');
-    expect(f1).toHaveBeenLastCalledWith('q');
-    expect(f2).toHaveBeenLastCalledWith('q');
+    expect(filter).toHaveBeenLastCalledWith('q');
   });
 
   it('Drawer takes a size, a role and an initial focus target', () => {
@@ -561,5 +555,32 @@ describe('composite controls: name and state go to the focusable element', () =>
   it('works inside Field: the label reaches the control', () => {
     render(<Field label="Due date">{(p) => <DatePicker label="Due" {...p} />}</Field>);
     expect(screen.getAllByLabelText('Due date', { selector: 'input' })).toHaveLength(1);
+  });
+});
+
+describe('Combobox clearing and label types', () => {
+  it('clearable reports null and the clear button disappears', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Combobox label="Fruit" clearable options={[{ value: 'a', label: 'Apple' }]} defaultValue="a" onChange={onChange} />);
+    await user.click(screen.getByRole('button', { name: 'Clear selection' }));
+    expect(onChange).toHaveBeenLastCalledWith(null);
+    expect(screen.queryByRole('button', { name: 'Clear selection' })).toBeNull();
+    expect(screen.getByLabelText('Fruit', { selector: 'input' })).toHaveValue('');
+  });
+
+  it('not clearable by default, and a ReactNode label names the control', () => {
+    render(
+      <>
+        <Combobox label="Plain" options={[]} defaultValue={null} />
+        <DatePicker label={<span>Due <em>date</em></span>} />
+        <Slider label={<span>Vol <b>ume</b></span>} />
+        <OtpInput label={<span>Your <b>code</b></span>} length={4} />
+      </>,
+    );
+    expect(screen.queryByRole('button', { name: 'Clear selection' })).toBeNull();
+    expect(screen.getByRole('textbox', { name: 'Due date' })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: 'Vol ume' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Your code' })).toBeInTheDocument();
   });
 });

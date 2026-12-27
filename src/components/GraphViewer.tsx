@@ -18,7 +18,8 @@ export interface GraphViewerProps {
   nodes: GraphNode[];
   edges: GraphEdge[];
   selectedId?: string | null;
-  onSelect?: (id: string) => void;
+  /** Called with the id and the node that was chosen. */
+  onSelect?: (id: string, node: GraphNode) => void;
   /** Viewport height in px. Defaults to 320. */
   height?: number;
   className?: string;
@@ -275,11 +276,11 @@ export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, 
                 aria-label={n.sub ? `${n.label} ${n.sub}` : n.label}
                 aria-pressed={selected}
                 tabIndex={0}
-                onClick={() => onSelect?.(n.id)}
+                onClick={() => onSelect?.(n.id, n)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    onSelect?.(n.id);
+                    onSelect?.(n.id, n);
                   }
                 }}
                 className={`cursor-pointer outline-none ${leaving ? 'ot-chart-fade-out' : 'ot-chart-fade'}`}

@@ -5,6 +5,7 @@ import axe from 'axe-core';
 import { Navbar } from './Navbar.js';
 import { Sidebar } from './Sidebar.js';
 import { SubmenuBar } from './SubmenuBar.js';
+import { TreeView } from './TreeView.js';
 
 const clean = async (c: Element) =>
   (await axe.run(c, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } })).violations.map((v) => v.id);
@@ -49,7 +50,7 @@ describe('navigation items can be real links', () => {
     );
     await user.click(screen.getByRole('link', { name: 'Overview' }));
     expect(onClick).toHaveBeenCalled();
-    expect(onSelect).toHaveBeenCalledWith('a');
+    expect(onSelect).toHaveBeenCalledWith('a', expect.objectContaining({ id: 'a' }));
     expect(screen.getByRole('button', { name: 'Settings' })).toBeInTheDocument();
     expect(await clean(container)).toEqual([]);
   });
@@ -78,7 +79,29 @@ describe('navigation items can be real links', () => {
     expect(screen.getByRole('link', { name: 'Start' })).toHaveAttribute('href', '/start');
     expect(screen.getByRole('button', { name: 'API' })).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: 'Start' }));
-    expect(onSelect).toHaveBeenCalledWith('start');
+    expect(onSelect).toHaveBeenCalledWith('start', expect.objectContaining({ id: 'start' }));
     expect(await clean(container)).toEqual([]);
+  });
+});
+
+describe('onSelect also receives the item', () => {
+  it('Sidebar, SubmenuBar and TreeView pass the chosen item as the second argument', async () => {
+    const user = userEvent.setup();
+    const side = vi.fn();
+    const sub = vi.fn();
+    const tree = vi.fn();
+    render(
+      <>
+        <Sidebar onSelect={side} items={[{ id: 'home', label: 'Home' }]} />
+        <SubmenuBar onSelect={sub} links={[{ id: 'a', label: 'Overview' }]} />
+        <TreeView onSelect={tree} nodes={[{ id: 'n', label: 'Node' }]} />
+      </>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Home' }));
+    await user.click(screen.getByRole('button', { name: 'Overview' }));
+    await user.click(screen.getByRole('button', { name: 'Node' }));
+    expect(side).toHaveBeenCalledWith('home', expect.objectContaining({ id: 'home', label: 'Home' }));
+    expect(sub).toHaveBeenCalledWith('a', expect.objectContaining({ id: 'a' }));
+    expect(tree).toHaveBeenCalledWith('n', expect.objectContaining({ id: 'n' }));
   });
 });

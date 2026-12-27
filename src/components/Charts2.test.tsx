@@ -67,7 +67,7 @@ describe('Treemap', () => {
       />,
     );
     await user.click(screen.getByRole('button', { name: 'Tools' }));
-    expect(onSelect).toHaveBeenCalledWith('Tools');
+    expect(onSelect).toHaveBeenCalledWith('Tools', expect.anything());
   });
 });
 

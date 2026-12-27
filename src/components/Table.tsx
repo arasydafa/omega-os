@@ -52,15 +52,11 @@ export interface TableProps<T> {
   sortKey?: string | null;
   sortDir?: SortDir | null;
   onSortChange?: (key: string | null, dir: SortDir | null) => void;
-  /** @deprecated Use `onSortChange`. Still called, so nothing breaks. */
-  onSort?: (key: string | null, dir: SortDir | null) => void;
   /** Renders a filter box above the table. */
   filterable?: boolean;
   /** Controlled filter text. Omit for uncontrolled. */
   filter?: string;
   onFilterChange?: (query: string) => void;
-  /** @deprecated Use `onFilterChange`. Still called, so nothing breaks. */
-  onFilter?: (query: string) => void;
   filterPlaceholder?: string;
   className?: string;
 }
@@ -89,11 +85,9 @@ export function Table<T>({
   emptyAction,
   sortKey: controlledKey,
   sortDir: controlledDir,
-  onSort,
   onSortChange,
   filterable = false,
   filter: controlledFilter,
-  onFilter,
   onFilterChange,
   filterPlaceholder = 'Filter rows…',
   className = '',
@@ -123,13 +117,11 @@ export function Table<T>({
       setInnerDir(nextDir);
     }
     onSortChange?.(nextKey, nextDir);
-    onSort?.(nextKey, nextDir);
   };
 
   const setQuery = (next: string) => {
     if (controlledFilter === undefined) setInnerFilter(next);
     onFilterChange?.(next);
-    onFilter?.(next);
   };
 
   const filtered = useMemo(() => {

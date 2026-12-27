@@ -42,7 +42,7 @@ export function TreemapPage() {
       propsRows={[
         { name: 'data', type: 'TreemapDatum[]', defaultValue: '-', desc: 'Blocks: label, value, optional CSS color.' },
         { name: 'width / height', type: 'number', defaultValue: '-', desc: 'Viewport size in px.' },
-        { name: 'onSelect', type: '(label) => void', defaultValue: '-', desc: 'Fires on block click.' },
+        { name: 'onSelect', type: '(label, datum) => void', defaultValue: '-', desc: 'Fires on block click, with the data item.' },
         { name: 'label', type: 'string', defaultValue: '-', desc: 'Accessible name for the chart.' },
         { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the figure.' },
       ]}

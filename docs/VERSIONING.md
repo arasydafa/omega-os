@@ -54,6 +54,8 @@ ships in a `MAJOR` release. Before that:
 4. **Remove it.** Add it under `### Removed` with a one-line migration
    (`old` → `new`).
 
+One recorded exception: `Table`'s `onSort` and `onFilter` were deprecated and removed within the same unreleased stretch (the deprecation shipped after 1.4.0, the removal is in 2.0.0, with no 1.x release in between). The package had not been published to npm, so nobody could depend on the old names, and the 2.0 migration guide lists the change. Once the package is public this shortcut is not available.
+
 Exceptions: a security problem or an accessibility bug may change behaviour in a
 `PATCH` or `MINOR` release. Say so plainly in the changelog.
 

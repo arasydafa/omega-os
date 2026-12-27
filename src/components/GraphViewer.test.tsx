@@ -26,7 +26,7 @@ describe('GraphViewer', () => {
     const onSelect = vi.fn();
     render(<GraphViewer nodes={NODES} edges={EDGES} onSelect={onSelect} />);
     await user.click(screen.getByRole('button', { name: /^Auth/ }));
-    expect(onSelect).toHaveBeenCalledWith('auth');
+    expect(onSelect).toHaveBeenCalledWith('auth', expect.anything());
   });
 
   it('zooms in steps, traps wheel scroll, and resets', async () => {    const user = userEvent.setup();
