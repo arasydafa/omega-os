@@ -133,6 +133,13 @@ export function DatePicker({
     ...Array.from({ length: daysInMonth }, (_, i) => new Date(view.year, view.month, i + 1)),
   ];
 
+  const weeks: (Date | null)[][] = [];
+  for (let i = 0; i < cells.length; i += 7) {
+    const row = cells.slice(i, i + 7);
+    while (row.length < 7) row.push(null);
+    weeks.push(row);
+  }
+
   const moveMonth = (dir: 1 | -1) => {
     const d = new Date(view.year, view.month + dir, 1);
     setView({ year: d.getFullYear(), month: d.getMonth() });
@@ -186,7 +193,6 @@ export function DatePicker({
           }}
           aria-invalid={error ? true : undefined}
           aria-haspopup="dialog"
-          aria-expanded={open}
           className={`h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg pl-3 pr-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border'
           } disabled:cursor-not-allowed disabled:opacity-50`}
@@ -299,9 +305,11 @@ export function DatePicker({
                   {w}
                 </span>
               ))}
-              {cells.map((d, i) =>
+              {weeks.map((week, wi) => (
+                <div key={wi} role="row" className="contents">
+                  {week.map((d, i) =>
                 d === null ? (
-                  <span key={`gap-${i}`} />
+                  <span key={`gap-${i}`} role="gridcell" aria-hidden="true" />
                 ) : (
                   <button
                     key={toISO(d)}
@@ -325,10 +333,12 @@ export function DatePicker({
                     {d.getDate()}
                   </button>
                 ),
-              )}
+                  )}
+                </div>
+              ))}
             </div>
             ) : mode === 'month' ? (
-            <div role="grid" aria-label={`Months of ${view.year}`} className="grid grid-cols-3 gap-1">
+            <div role="group" aria-label={`Months of ${view.year}`} className="grid grid-cols-3 gap-1">
               {monthNames.map((name, m) => {
                 const current = m === view.month;
                 return (
@@ -351,7 +361,7 @@ export function DatePicker({
               })}
             </div>
             ) : (
-            <div role="grid" aria-label={`Years ${yearBase} to ${yearBase + 11}`} className="grid grid-cols-3 gap-1">
+            <div role="group" aria-label={`Years ${yearBase} to ${yearBase + 11}`} className="grid grid-cols-3 gap-1">
               {Array.from({ length: 12 }, (_, i) => yearBase + i).map((y) => (
                 <button
                   key={y}

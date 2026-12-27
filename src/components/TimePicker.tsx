@@ -156,7 +156,6 @@ export function TimePicker({
           onClick={() => !disabled && setOpen(true)}
           aria-invalid={error ? true : undefined}
           aria-haspopup="dialog"
-          aria-expanded={open}
           className={`h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg pl-3 pr-16 font-mono text-sm text-ot-text outline-none transition-shadow placeholder:font-sans placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border'
           } disabled:cursor-not-allowed disabled:opacity-50`}
