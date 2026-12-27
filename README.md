@@ -176,7 +176,7 @@ bump + changelog + tag. See `docs/VERSIONING.md`.
 
 ## Status
 
-v1.3.0 — hooks, layout primitives, docs overhaul. 250+ tests green. See `CHANGELOG.md`.
+v1.4.0 — Tailwind 4, localization, Field, Table selection, 13 new components, axe in a real browser. 320+ tests green. See `CHANGELOG.md`.
 
 ## License
 

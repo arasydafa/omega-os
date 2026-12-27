@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.4.0] - Tailwind 4, i18n, a11y in a real browser, 13 new components
+
 ### Added
 - `npm run test:e2e` and a CI job (`e2e (axe)`): axe-core in a real browser on every docs route in light and dark (187 checks), which also fails on a blank production build.
 - `@omega-os/ui/tokens.json`: the design tokens as `{ light, dark }` maps (generated from `tokens.css` at build time and checked by `verify`).
