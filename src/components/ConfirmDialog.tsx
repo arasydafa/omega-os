@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { Trash2, TriangleAlert } from 'lucide-react';
 import { Button } from './Button.js';
 import { Modal } from './Modal.js';
+import { useMessages } from '../messages.js';
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -33,11 +34,12 @@ export function ConfirmDialog({
   onConfirm,
   title,
   children,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel,
+  cancelLabel,
   tone = 'primary',
   icon,
 }: ConfirmDialogProps) {
+  const m = useMessages();
   const cancelRef = useRef<HTMLButtonElement>(null);
   const [loading, setLoading] = useState(false);
 
@@ -75,10 +77,10 @@ export function ConfirmDialog({
             onClick={onClose}
             className="inline-flex h-10 items-center justify-center rounded-ot-md border border-ot-border bg-transparent px-4 font-sans text-sm font-semibold text-ot-text transition-colors hover:bg-ot-surface-2 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {cancelLabel}
+            {cancelLabel ?? m.cancel}
           </button>
           <Button variant={danger ? 'danger' : 'primary'} loading={loading} onClick={confirm}>
-            {confirmLabel}
+            {confirmLabel ?? m.confirm}
           </Button>
         </>
       }

@@ -40,6 +40,7 @@ export function CheckboxPage() {
       propsRows={[
         { name: 'label', type: 'ReactNode', defaultValue: '-', desc: 'Choice label. Clicking it toggles the box.' },
         { name: 'description', type: 'ReactNode', defaultValue: '-', desc: 'Helper line under the label.' },
+        { name: 'onCheckedChange', type: '(checked: boolean) => void', defaultValue: '-', desc: 'Receives the new state, the same shape as Switch onChange. onChange still gets the event.' },
         { name: 'checked / defaultChecked', type: 'boolean', defaultValue: '-', desc: 'Controlled or uncontrolled state.' },
         { name: 'onChange', type: '(e) => void', defaultValue: '-', desc: 'Native checkbox change event.' },
         { name: 'disabled', type: 'boolean', defaultValue: '-', desc: 'Native disabled state.' },

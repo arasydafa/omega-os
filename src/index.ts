@@ -83,7 +83,7 @@ export { Input, Select, Textarea } from './components/Input.js';
 export type { InputProps, SelectProps, TextareaProps } from './components/Input.js';
 
 export { Line } from './components/Line.js';
-export type { LinePoint, LineProps } from './components/Line.js';
+export type { LinePoint, LineProps, LineSeries } from './components/Line.js';
 
 export { Kbd } from './components/Kbd.js';
 export type { KbdProps } from './components/Kbd.js';
@@ -150,7 +150,7 @@ export { SubmenuBar } from './components/SubmenuBar.js';
 export type { SubmenuBarProps, SubmenuLink } from './components/SubmenuBar.js';
 
 export { Table } from './components/Table.js';
-export type { TableAlign, TableColumn, TableProps } from './components/Table.js';
+export type { SortDir, TableAlign, TableColumn, TableProps } from './components/Table.js';
 
 export { Tabs } from './components/Tabs.js';
 export type { TabDef, TabsProps } from './components/Tabs.js';

@@ -6,6 +6,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `Checkbox` and `Radio`: `onCheckedChange(checked)`, the same shape as `Switch`'s `onChange` (`onChange` still gets the event).
+- `Switch`: forwards its ref and native button attributes (`id`, `aria-*`, `data-*`), and with `name` (and `value`) submits through a plain form. `Slider` forwards its ref and input attributes (`name`, `id`, `aria-*`).
+- `Modal` and `Drawer`: `className` for the panel and `onOpenChange(false)`, the shape `Popover` and `Collapsible` already use.
+- `Navbar`: `navLabel`. `SortDir` and `LineSeries` types are exported.
+- `docs/API-REVIEW.md`: the open items of an independent API review, with a suggested path for each (several are breaking and need a decision).
 - `e2e/mobile.spec.ts`: every docs route on a 375 px touch viewport must not scroll sideways (98 checks, in the existing `e2e` CI job).
 - `examples/next-tailwind4` (Next.js 16 App Router + Tailwind 4) and `npm run check:next`, a CI job that builds it against the packed tarball, starts it, and checks the server-rendered HTML and the generated CSS.
 - `SortableBoard`: cards in several columns, moved inside a column or to another by dragging or with the keyboard (Space to grab, Up/Down within a column, Left/Right between columns following the reading direction, Escape to cancel), with live announcements. New `MessagesProvider` keys: `boardGrabbed`, `boardMoved`, `boardDropped`, `boardEmpty`.
@@ -16,6 +21,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `VirtualList`: renders only the rows in view (fixed row height) with `aria-posinset`/`aria-setsize`, so very long lists stay fast and announced correctly.
 
 ### Changed
+- Default accessible names go through `MessagesProvider`: new keys `tabs`, `rating`, `slider`, `copy`, `copied`, `confirm`, `cancel`, `removeTag`, `addTag`, `prev`, `next`. English output is unchanged. (`Spinner` and `Progress` stay server components, so translate their `label` with the prop.)
+- AGENTS.md describes the radius and theme conventions the code actually uses.
 - `Alert`, `Breadcrumbs` and `Pagination` are marked `'use client'`. Since the localization provider they call `useMessages()`, and a Next.js server page that rendered them failed to build. `npm run check:use-client` (in CI) fails when a component that calls hooks lacks the directive.
 - `SortableList` restores keyboard focus right after React moves a row (layout effect instead of the next frame), so fast key repeat no longer drops keys.
 - `VirtualList` supports rows of different heights: `itemHeight` can be a function, and `measure` measures rows as they render (ResizeObserver). Equal heights work as before.

@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { isRtl } from '../direction.js';
+import { useMessages } from '../messages.js';
 
 export interface TabDef {
   id: string;
@@ -22,7 +23,8 @@ export interface TabsProps {
   className?: string;
 }
 
-export function Tabs({ tabs, value: valueProp, defaultValue, onChange: onChangeProp, label = 'Tabs', className = '' }: TabsProps) {
+export function Tabs({ tabs, value: valueProp, defaultValue, onChange: onChangeProp, label, className = '' }: TabsProps) {
+  const m = useMessages();
   const [inner, setInner] = useState(defaultValue ?? tabs.find((t) => !t.disabled)?.id ?? '');
   const value = valueProp ?? inner;
   const onChange = (id: string) => {
@@ -82,7 +84,7 @@ export function Tabs({ tabs, value: valueProp, defaultValue, onChange: onChangeP
   };
 
   return (
-    <div ref={listRef} role="tablist" aria-label={label} className={`relative flex gap-1 font-sans ${className}`}>
+    <div ref={listRef} role="tablist" aria-label={label ?? m.tabs} className={`relative flex gap-1 font-sans ${className}`}>
       {tabs.map((tab) => {
         const active = tab.id === value;
         return (

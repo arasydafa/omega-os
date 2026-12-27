@@ -14,6 +14,10 @@ import { SegmentedControl } from './SegmentedControl.js';
 import { Tabs } from './Tabs.js';
 import { NumberInput } from './NumberInput.js';
 import { Switch } from './Choice.js';
+import { MessagesProvider } from '../messages.js';
+import { Pagination } from './Pagination.js';
+import { Rating } from './Rating.js';
+import { Slider } from './Slider.js';
 
 describe('refs', () => {
   it('forwards refs to the DOM elements', () => {
@@ -229,5 +233,67 @@ describe('NumberInput', () => {
     expect(onChange).toHaveBeenLastCalledWith(4);
     expect(input).toHaveValue('3');
     expect(document.getElementById(input.getAttribute('aria-describedby')!)).toHaveTextContent('Whole units.');
+  });
+});
+
+describe('API consistency additions', () => {
+  it('Checkbox and Radio report the new state through onCheckedChange', async () => {
+    const user = userEvent.setup();
+    const onChecked = vi.fn();
+    const onChange = vi.fn();
+    render(
+      <>
+        <Checkbox label="Agree" onCheckedChange={onChecked} onChange={onChange} />
+        <Radio label="Pick" name="r" onCheckedChange={onChecked} />
+      </>,
+    );
+    await user.click(screen.getByRole('checkbox', { name: 'Agree' }));
+    expect(onChecked).toHaveBeenLastCalledWith(true);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByRole('checkbox', { name: 'Agree' }));
+    expect(onChecked).toHaveBeenLastCalledWith(false);
+    await user.click(screen.getByRole('radio', { name: 'Pick' }));
+    expect(onChecked).toHaveBeenLastCalledWith(true);
+  });
+
+  it('Switch forwards its ref, attributes and aria-label, and posts through a hidden input', async () => {
+    const user = userEvent.setup();
+    const ref = { current: null as HTMLButtonElement | null };
+    const { container } = render(
+      <form>
+        <Switch ref={ref} name="alerts" value="yes" aria-label="Alerts" data-testid="sw" id="alerts-switch" />
+      </form>,
+    );
+    const sw = screen.getByRole('switch', { name: 'Alerts' });
+    expect(ref.current).toBe(sw);
+    expect(sw).toHaveAttribute('data-testid', 'sw');
+    expect(sw).toHaveAttribute('id', 'alerts-switch');
+    expect(new FormData(container.querySelector('form') as HTMLFormElement).get('alerts')).toBeNull();
+    await user.click(sw);
+    expect(new FormData(container.querySelector('form') as HTMLFormElement).get('alerts')).toBe('yes');
+  });
+
+  it('Slider forwards its ref and input attributes', () => {
+    const ref = { current: null as HTMLInputElement | null };
+    render(<Slider ref={ref} label="Volume" name="vol" data-testid="sl" />);
+    expect(ref.current).toBe(screen.getByRole('slider', { name: 'Volume' }));
+    expect(ref.current).toHaveAttribute('name', 'vol');
+    expect(ref.current).toHaveAttribute('data-testid', 'sl');
+  });
+
+  it('default accessible names come from the messages provider', () => {
+    render(
+      <MessagesProvider messages={{ slider: 'Volumen', tabs: 'Pestañas', rating: 'Valoración', prev: 'Ant.', next: 'Sig.' }}>
+        <Slider />
+        <Tabs tabs={[{ id: 'a', label: 'A' }]} defaultValue="a" />
+        <Rating />
+        <Pagination page={2} totalPages={5} onChange={() => undefined} />
+      </MessagesProvider>,
+    );
+    expect(screen.getByRole('slider', { name: 'Volumen' })).toBeInTheDocument();
+    expect(screen.getByRole('tablist', { name: 'Pestañas' })).toBeInTheDocument();
+    expect(screen.getByRole('radiogroup', { name: 'Valoración' })).toBeInTheDocument();
+    expect(screen.getByText('Ant.')).toBeInTheDocument();
+    expect(screen.getByText('Sig.')).toBeInTheDocument();
   });
 });

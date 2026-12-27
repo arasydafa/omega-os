@@ -75,6 +75,18 @@ export interface Messages {
   boardMoved: (name: string, column: string, pos: number, count: number) => string;
   boardDropped: (name: string, column: string, pos: number, count: number) => string;
   boardEmpty: string;
+  // Default names of controls whose label prop is optional
+  tabs: string;
+  rating: string;
+  slider: string;
+  copy: string;
+  copied: string;
+  confirm: string;
+  cancel: string;
+  removeTag: (name: string) => string;
+  addTag: string;
+  prev: string;
+  next: string;
 }
 
 export const defaultMessages: Messages = {
@@ -139,6 +151,17 @@ export const defaultMessages: Messages = {
   boardMoved: (name, column, pos, count) => `${name} moved to ${column}, position ${pos} of ${count}`,
   boardDropped: (name, column, pos, count) => `${name} dropped in ${column} at position ${pos} of ${count}`,
   boardEmpty: 'No items',
+  tabs: 'Tabs',
+  rating: 'Rating',
+  slider: 'Slider',
+  copy: 'Copy',
+  copied: 'Copied',
+  confirm: 'Confirm',
+  cancel: 'Cancel',
+  removeTag: (name) => `Remove ${name}`,
+  addTag: 'Add a tag',
+  prev: 'Prev',
+  next: 'Next',
 };
 
 const MessagesContext = createContext<Messages>(defaultMessages);

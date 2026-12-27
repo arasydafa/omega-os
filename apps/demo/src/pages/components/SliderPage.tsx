@@ -50,6 +50,7 @@ const [volume, setVolume] = useState(30);
       ]}
       propsRows={[
         { name: 'label', type: 'string', defaultValue: '-', desc: 'Field label plus accessible name.' },
+        { name: 'ref and input props', type: 'ref, name, id, aria-*, data-*', defaultValue: '-', desc: 'Forwarded to the range input, so it posts in a plain form and can be described by other elements.' },
         { name: 'min', type: 'number', defaultValue: '0', desc: 'Range start.' },
         { name: 'max', type: 'number', defaultValue: '100', desc: 'Range end.' },
         { name: 'step', type: 'number', defaultValue: '1', desc: 'Snap increment.' },

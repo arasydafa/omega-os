@@ -1,12 +1,14 @@
 'use client';
 
 import { forwardRef, useState } from 'react';
-import type { InputHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react';
 
 interface LabeledControlProps {
   label: ReactNode;
   description?: ReactNode;
   className?: string;
+  /** Receives the new checked state, the same shape as Switch's onChange. `onChange` still gets the event. */
+  onCheckedChange?: (checked: boolean) => void;
 }
 
 function ControlShell({
@@ -14,7 +16,7 @@ function ControlShell({
   description,
   className = '',
   children,
-}: LabeledControlProps & { children: ReactNode }) {
+}: Omit<LabeledControlProps, 'onCheckedChange'> & { children: ReactNode }) {
   return (
     <label className={`flex cursor-pointer items-start gap-2.5 font-sans ${className}`}>
       {children}
@@ -29,7 +31,7 @@ function ControlShell({
 export interface RadioProps extends InputHTMLAttributes<HTMLInputElement>, LabeledControlProps {}
 
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
-  { label, description, className = '', ...rest },
+  { label, description, className = '', onChange, onCheckedChange, ...rest },
   ref,
 ) {
   return (
@@ -38,6 +40,10 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         ref={ref}
         type="radio"
         className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-navy disabled:cursor-not-allowed disabled:opacity-50"
+        onChange={(e) => {
+          onChange?.(e);
+          onCheckedChange?.(e.target.checked);
+        }}
         {...rest}
       />
     </ControlShell>
@@ -47,7 +53,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
 export interface CheckboxProps extends InputHTMLAttributes<HTMLInputElement>, LabeledControlProps {}
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
-  { label, description, className = '', ...rest },
+  { label, description, className = '', onChange, onCheckedChange, ...rest },
   ref,
 ) {
   return (
@@ -56,39 +62,56 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         ref={ref}
         type="checkbox"
         className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-navy disabled:cursor-not-allowed disabled:opacity-50"
+        onChange={(e) => {
+          onChange?.(e);
+          onCheckedChange?.(e.target.checked);
+        }}
         {...rest}
       />
     </ControlShell>
   );
 });
 
-export interface SwitchProps {
+export interface SwitchProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onChange' | 'onClick' | 'value' | 'defaultValue' | 'role' | 'type' | 'children'> {
   /** Controlled value. Omit it (and use `defaultChecked`) for an uncontrolled switch. */
   checked?: boolean;
   defaultChecked?: boolean;
+  /** Receives the new state. (Checkbox and Radio offer the same through `onCheckedChange`.) */
   onChange?: (checked: boolean) => void;
   label?: ReactNode;
   disabled?: boolean;
   className?: string;
+  /** With `name`, a hidden input is submitted with a plain form while the switch is on. Defaults to "on". */
+  value?: string;
 }
 
-export function Switch({
-  checked: checkedProp,
-  defaultChecked = false,
-  onChange,
-  label,
-  disabled = false,
-  className = '',
-}: SwitchProps) {
+export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch(
+  {
+    checked: checkedProp,
+    defaultChecked = false,
+    onChange,
+    label,
+    disabled = false,
+    className = '',
+    name,
+    value = 'on',
+    'aria-label': ariaLabel,
+    ...rest
+  },
+  ref,
+) {
   const [inner, setInner] = useState(defaultChecked);
   const checked = checkedProp ?? inner;
   return (
     <label className={`inline-flex cursor-pointer items-center gap-2.5 font-sans ${className}`}>
       <button
+        {...rest}
+        ref={ref}
         type="button"
         role="switch"
         aria-checked={checked}
-        aria-label={typeof label === 'string' ? label : undefined}
+        aria-label={ariaLabel ?? (typeof label === 'string' ? label : undefined)}
         disabled={disabled}
         onClick={() => {
           if (checkedProp === undefined) setInner(!checked);
@@ -105,7 +128,8 @@ export function Switch({
           }`}
         />
       </button>
+      {name && checked ? <input type="hidden" name={name} value={value} /> : null}
       {label ? <span className="text-sm font-medium text-ot-text">{label}</span> : null}
     </label>
   );
-}
+});

@@ -18,11 +18,12 @@ https://arasydafa.github.io/omega-os/.
 - Colors come from tokens, never hex: `bg-ot-bg`, `bg-ot-surface`,
   `border-ot-border`, `text-ot-text`, `text-ot-muted`, `bg-navy`.
 - Navy is the primary color. Maroon is for danger only.
-- Radius by element: `rounded-ot-sm` inputs, `rounded-ot-md` buttons,
-  `rounded-ot-lg` cards and modals.
+- Radius by element: `rounded-ot-md` for inputs and standard (md) buttons,
+  `rounded-ot-sm` for small controls (sm buttons, chips, icon buttons), `rounded-ot-lg` cards and modals.
 - Icons: `lucide-react` only. No emoji in the UI.
 - Dark mode is the `dark` class on `<html>`. Do not branch on theme in
-  components.
+  components (no `useTheme()` conditionals); prefer tokens, which already switch. A
+  `dark:` class is allowed only where a token cannot express the colour.
 - Prefer a library component over hand-built markup (Button, Modal, Popover,
   ConfirmDialog, Tag/TagInput, Table, Tabs).
 - Destructive actions use `ConfirmDialog` with `tone="danger"`.

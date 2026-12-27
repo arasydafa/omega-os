@@ -61,6 +61,8 @@ const [open, setOpen] = useState(false);
       propsRows={[
         { name: 'open', type: 'boolean', defaultValue: '-', desc: 'Controls visibility with exit animation.' },
         { name: 'onClose', type: '() => void', defaultValue: '-', desc: 'Fires on ESC, overlay click, and close.' },
+        { name: 'onOpenChange', type: '(open: boolean) => void', defaultValue: '-', desc: 'Also called with false when it asks to close.' },
+        { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the panel.' },
         { name: 'title', type: 'ReactNode', defaultValue: '-', desc: 'Panel heading.' },
         { name: 'children', type: 'ReactNode', defaultValue: '-', desc: 'Panel body.' },
         { name: 'footer', type: 'ReactNode', defaultValue: '-', desc: 'Sticky action row.' },
