@@ -54,6 +54,7 @@ export function ComboboxPage() {
         { name: 'value / defaultValue', type: 'string | null', defaultValue: 'null', desc: 'Controlled or uncontrolled selection.' },
         { name: 'onChange', type: '(value) => void', defaultValue: '-', desc: 'Fires with the picked value.' },
         { name: 'label', type: 'string', defaultValue: '-', desc: 'Field label.' },
+        { name: 'name', type: 'string', defaultValue: '-', desc: 'Submits the selected value through a plain form (hidden input).' },
         { name: 'placeholder', type: 'string', defaultValue: "'Select…'", desc: 'Empty state text.' },
         { name: 'helper', type: 'string', defaultValue: '-', desc: 'Helper text. Hidden when error is set.' },
         { name: 'error', type: 'string', defaultValue: '-', desc: 'Error text with maroon border.' },

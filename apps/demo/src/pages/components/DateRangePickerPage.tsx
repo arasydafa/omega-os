@@ -44,6 +44,7 @@ export function DateRangePickerPage() {
         { name: 'defaultValue', type: 'DateRange', defaultValue: '{ start: null, end: null }', desc: 'Initial range when uncontrolled.' },
         { name: 'onChange', type: '(range: DateRange) => void', defaultValue: '-', desc: 'Called on each pick. After the first click the end is null.' },
         { name: 'label', type: 'string', defaultValue: '-', desc: 'Label above the field.' },
+        { name: 'name', type: 'string', defaultValue: '-', desc: 'Submits <name>-start and <name>-end through a plain form.' },
         { name: 'helper', type: 'string', defaultValue: '-', desc: 'Muted text below the field.' },
         { name: 'error', type: 'string', defaultValue: '-', desc: 'Error text. Replaces the helper.' },
         { name: 'min', type: 'string', defaultValue: '-', desc: 'Earliest allowed ISO date.' },

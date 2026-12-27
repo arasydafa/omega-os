@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import { Inbox } from 'lucide-react';
 
-export interface EmptyStateProps {
+export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** 32px icon in a muted tile. Defaults to Inbox. Use lucide-react, never emoji. */
   icon?: ReactNode;
   title: ReactNode;
@@ -10,9 +10,9 @@ export interface EmptyStateProps {
   className?: string;
 }
 
-export function EmptyState({ icon, title, description, action, className = '' }: EmptyStateProps) {
+export function EmptyState({ icon, title, description, action, className = '', ...rest }: EmptyStateProps) {
   return (
-    <div className={`px-4 py-10 text-center font-sans ${className}`}>
+    <div {...rest} className={`px-4 py-10 text-center font-sans ${className}`}>
       <div className="mx-auto grid h-12 w-12 place-items-center rounded-ot-lg bg-ot-surface-2 text-ot-muted [&>svg]:block">
         {icon ?? <Inbox size={24} aria-hidden />}
       </div>

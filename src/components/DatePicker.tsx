@@ -6,8 +6,11 @@ import type { KeyboardEvent } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
 import { isRtl } from '../direction.js';
+import { FormValue } from './FormValue.js';
 
 export interface DatePickerProps {
+  /** Submits the ISO date through a plain form. */
+  name?: string;
   /** ISO date YYYY-MM-DD. */
   value?: string | null;
   defaultValue?: string | null;
@@ -48,6 +51,7 @@ function sameDay(a: Date, b: Date): boolean {
 }
 
 export function DatePicker({
+  name,
   value,
   defaultValue = null,
   onChange,
@@ -167,235 +171,238 @@ export function DatePicker({
     : '';
 
   return (
-    <div ref={rootRef} className={className}>
-      {label ? (
-        <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
-          {label}
-        </label>
-      ) : null}
-      <div className="relative">
-        <input
-          id={fieldId}
-          readOnly
-          value={display}
-          placeholder={placeholder}
-          disabled={disabled}
-          onFocus={() => {
-            if (!disabled) {
-              setFocusDay(selected);
-              setMode('day');
-              setOpen(true);
-            }
-          }}
-          onClick={() => {
-            // Focus already opens; keep idempotent so focus+click never toggles shut.
-            if (!disabled) {
-              setMode('day');
-              setOpen(true);
-            }
-          }}
-          aria-invalid={error ? true : undefined}
-          aria-haspopup="dialog"
-          className={`[unicode-bidi:plaintext] h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
-            error ? 'border-danger focus:border-danger' : 'border-ot-border'
-          } disabled:cursor-not-allowed disabled:opacity-50`}
-        />
-        <span className="pointer-events-none absolute end-10 top-1/2 -translate-y-1/2 text-ot-muted">
-          <CalendarDays size={16} aria-hidden />
-        </span>
-        {current && !disabled ? (
-          <button
-            type="button"
-            aria-label={m.clearDate}
-            onClick={() => pick(null)}
-            className="absolute end-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
-          >
-            <X size={15} aria-hidden />
-          </button>
+    <>
+      <div ref={rootRef} className={className}>
+        {label ? (
+          <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
+            {label}
+          </label>
         ) : null}
-        {open && !disabled ? (
-          <div
-            role="dialog"
-            aria-label={label ?? m.chooseDate}
-            className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown rounded-ot-md border border-ot-border bg-ot-surface p-3 shadow-ot-md"
-          >
-            <div className="mb-2 flex items-center justify-between">
-              {mode === 'day' ? (
-                <>
-                  <button
-                    type="button"
-                    aria-label={m.previousMonth}
-                    onClick={() => moveMonth(-1)}
-                    className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
-                  >
-                    <ChevronLeft size={16} aria-hidden className="rtl:-scale-x-100" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={m.chooseMonth}
-                    onClick={() => setMode('month')}
-                    className="rounded-ot-sm px-2 py-1 font-sans text-sm font-semibold capitalize text-ot-text transition-colors hover:bg-ot-surface-2"
-                  >
-                    {monthLabel}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={m.nextMonth}
-                    onClick={() => moveMonth(1)}
-                    className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
-                  >
-                    <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
-                  </button>
-                </>
-              ) : mode === 'month' ? (
-                <>
-                  <button
-                    type="button"
-                    aria-label={m.previousYear}
-                    onClick={() => setView((v) => ({ ...v, year: v.year - 1 }))}
-                    className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
-                  >
-                    <ChevronLeft size={16} aria-hidden className="rtl:-scale-x-100" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={m.chooseYear}
-                    onClick={() => {
-                      setYearBase(view.year - (view.year % 12));
-                      setMode('year');
-                    }}
-                    className="rounded-ot-sm px-2 py-1 font-sans text-sm font-semibold text-ot-text transition-colors hover:bg-ot-surface-2"
-                  >
-                    {view.year}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={m.nextYear}
-                    onClick={() => setView((v) => ({ ...v, year: v.year + 1 }))}
-                    className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
-                  >
-                    <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    aria-label={m.previousYears}
-                    onClick={() => setYearBase((b) => b - 12)}
-                    className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
-                  >
-                    <ChevronLeft size={16} aria-hidden className="rtl:-scale-x-100" />
-                  </button>
-                  <p className="font-sans text-sm font-semibold text-ot-text">
-                    {yearBase} – {yearBase + 11}
-                  </p>
-                  <button
-                    type="button"
-                    aria-label={m.nextYears}
-                    onClick={() => setYearBase((b) => b + 12)}
-                    className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
-                  >
-                    <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
-                  </button>
-                </>
-              )}
-            </div>
-            {mode === 'day' ? (
-            <div role="grid" aria-label={monthLabel} className="grid grid-cols-7 gap-0.5">
-              {weekdays.map((w, i) => (
-                <span key={i} className="py-1 text-center font-sans text-xs text-ot-muted" aria-hidden>
-                  {w}
-                </span>
-              ))}
-              {weeks.map((week, wi) => (
-                <div key={wi} role="row" className="contents">
-                  {week.map((d, i) =>
-                d === null ? (
-                  <span key={`gap-${i}`} role="gridcell" aria-hidden="true" />
+        <div className="relative">
+          <input
+            id={fieldId}
+            readOnly
+            value={display}
+            placeholder={placeholder}
+            disabled={disabled}
+            onFocus={() => {
+              if (!disabled) {
+                setFocusDay(selected);
+                setMode('day');
+                setOpen(true);
+              }
+            }}
+            onClick={() => {
+              // Focus already opens; keep idempotent so focus+click never toggles shut.
+              if (!disabled) {
+                setMode('day');
+                setOpen(true);
+              }
+            }}
+            aria-invalid={error ? true : undefined}
+            aria-haspopup="dialog"
+            className={`[unicode-bidi:plaintext] h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
+              error ? 'border-danger focus:border-danger' : 'border-ot-border'
+            } disabled:cursor-not-allowed disabled:opacity-50`}
+          />
+          <span className="pointer-events-none absolute end-10 top-1/2 -translate-y-1/2 text-ot-muted">
+            <CalendarDays size={16} aria-hidden />
+          </span>
+          {current && !disabled ? (
+            <button
+              type="button"
+              aria-label={m.clearDate}
+              onClick={() => pick(null)}
+              className="absolute end-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+            >
+              <X size={15} aria-hidden />
+            </button>
+          ) : null}
+          {open && !disabled ? (
+            <div
+              role="dialog"
+              aria-label={label ?? m.chooseDate}
+              className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown rounded-ot-md border border-ot-border bg-ot-surface p-3 shadow-ot-md"
+            >
+              <div className="mb-2 flex items-center justify-between">
+                {mode === 'day' ? (
+                  <>
+                    <button
+                      type="button"
+                      aria-label={m.previousMonth}
+                      onClick={() => moveMonth(-1)}
+                      className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+                    >
+                      <ChevronLeft size={16} aria-hidden className="rtl:-scale-x-100" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={m.chooseMonth}
+                      onClick={() => setMode('month')}
+                      className="rounded-ot-sm px-2 py-1 font-sans text-sm font-semibold capitalize text-ot-text transition-colors hover:bg-ot-surface-2"
+                    >
+                      {monthLabel}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={m.nextMonth}
+                      onClick={() => moveMonth(1)}
+                      className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+                    >
+                      <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
+                    </button>
+                  </>
+                ) : mode === 'month' ? (
+                  <>
+                    <button
+                      type="button"
+                      aria-label={m.previousYear}
+                      onClick={() => setView((v) => ({ ...v, year: v.year - 1 }))}
+                      className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+                    >
+                      <ChevronLeft size={16} aria-hidden className="rtl:-scale-x-100" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={m.chooseYear}
+                      onClick={() => {
+                        setYearBase(view.year - (view.year % 12));
+                        setMode('year');
+                      }}
+                      className="rounded-ot-sm px-2 py-1 font-sans text-sm font-semibold text-ot-text transition-colors hover:bg-ot-surface-2"
+                    >
+                      {view.year}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={m.nextYear}
+                      onClick={() => setView((v) => ({ ...v, year: v.year + 1 }))}
+                      className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+                    >
+                      <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
+                    </button>
+                  </>
                 ) : (
+                  <>
+                    <button
+                      type="button"
+                      aria-label={m.previousYears}
+                      onClick={() => setYearBase((b) => b - 12)}
+                      className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+                    >
+                      <ChevronLeft size={16} aria-hidden className="rtl:-scale-x-100" />
+                    </button>
+                    <p className="font-sans text-sm font-semibold text-ot-text">
+                      {yearBase} – {yearBase + 11}
+                    </p>
+                    <button
+                      type="button"
+                      aria-label={m.nextYears}
+                      onClick={() => setYearBase((b) => b + 12)}
+                      className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+                    >
+                      <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
+                    </button>
+                  </>
+                )}
+              </div>
+              {mode === 'day' ? (
+              <div role="grid" aria-label={monthLabel} className="grid grid-cols-7 gap-0.5">
+                {weekdays.map((w, i) => (
+                  <span key={i} className="py-1 text-center font-sans text-xs text-ot-muted" aria-hidden>
+                    {w}
+                  </span>
+                ))}
+                {weeks.map((week, wi) => (
+                  <div key={wi} role="row" className="contents">
+                    {week.map((d, i) =>
+                  d === null ? (
+                    <span key={`gap-${i}`} role="gridcell" aria-hidden="true" />
+                  ) : (
+                    <button
+                      key={toISO(d)}
+                      type="button"
+                      role="gridcell"
+                      data-day={toISO(d)}
+                      aria-label={d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}
+                      aria-selected={selected ? sameDay(d, selected) : false}
+                      aria-current={sameDay(d, today) ? 'date' : undefined}
+                      autoFocus={focusDay ? sameDay(d, focusDay) : false}
+                      disabled={!inRange(d)}
+                      onClick={() => pick(toISO(d))}
+                      onKeyDown={(e) => moveFocus(e, d)}
+                      onMouseEnter={() => setFocusDay(d)}
+                      className={`grid h-9 place-items-center rounded-ot-sm font-sans text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
+                        selected && sameDay(d, selected)
+                          ? 'bg-navy font-semibold text-white'
+                          : 'text-ot-text hover:bg-ot-surface-2'
+                      } ${sameDay(d, today) && !(selected && sameDay(d, selected)) ? 'underline underline-offset-4' : ''}`}
+                    >
+                      {d.getDate()}
+                    </button>
+                  ),
+                    )}
+                  </div>
+                ))}
+              </div>
+              ) : mode === 'month' ? (
+              <div role="group" aria-label={m.monthsOf(view.year)} className="grid grid-cols-3 gap-1">
+                {monthNames.map((name, m) => {
+                  const current = m === view.month;
+                  return (
+                    <button
+                      key={m}
+                      type="button"
+                      disabled={!monthInRange(view.year, m)}
+                      onClick={() => {
+                        setView((v) => ({ ...v, month: m }));
+                        setMode('day');
+                      }}
+                      aria-label={`${new Intl.DateTimeFormat(locale, { month: 'long' }).format(new Date(view.year, m, 1))} ${view.year}`}
+                      className={`h-10 rounded-ot-sm font-sans text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
+                        current ? 'bg-navy font-semibold text-white' : 'text-ot-text hover:bg-ot-surface-2'
+                      }`}
+                    >
+                      {name}
+                    </button>
+                  );
+                })}
+              </div>
+              ) : (
+              <div role="group" aria-label={m.yearsRange(yearBase, yearBase + 11)} className="grid grid-cols-3 gap-1">
+                {Array.from({ length: 12 }, (_, i) => yearBase + i).map((y) => (
                   <button
-                    key={toISO(d)}
+                    key={y}
                     type="button"
-                    role="gridcell"
-                    data-day={toISO(d)}
-                    aria-label={d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}
-                    aria-selected={selected ? sameDay(d, selected) : false}
-                    aria-current={sameDay(d, today) ? 'date' : undefined}
-                    autoFocus={focusDay ? sameDay(d, focusDay) : false}
-                    disabled={!inRange(d)}
-                    onClick={() => pick(toISO(d))}
-                    onKeyDown={(e) => moveFocus(e, d)}
-                    onMouseEnter={() => setFocusDay(d)}
-                    className={`grid h-9 place-items-center rounded-ot-sm font-sans text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
-                      selected && sameDay(d, selected)
-                        ? 'bg-navy font-semibold text-white'
-                        : 'text-ot-text hover:bg-ot-surface-2'
-                    } ${sameDay(d, today) && !(selected && sameDay(d, selected)) ? 'underline underline-offset-4' : ''}`}
-                  >
-                    {d.getDate()}
-                  </button>
-                ),
-                  )}
-                </div>
-              ))}
-            </div>
-            ) : mode === 'month' ? (
-            <div role="group" aria-label={m.monthsOf(view.year)} className="grid grid-cols-3 gap-1">
-              {monthNames.map((name, m) => {
-                const current = m === view.month;
-                return (
-                  <button
-                    key={m}
-                    type="button"
-                    disabled={!monthInRange(view.year, m)}
+                    disabled={!yearInRange(y)}
                     onClick={() => {
-                      setView((v) => ({ ...v, month: m }));
-                      setMode('day');
+                      setView((v) => ({ ...v, year: y }));
+                      setMode('month');
                     }}
-                    aria-label={`${new Intl.DateTimeFormat(locale, { month: 'long' }).format(new Date(view.year, m, 1))} ${view.year}`}
+                    aria-label={m.yearLabel(y)}
+                    aria-current={y === today.getFullYear() ? 'date' : undefined}
                     className={`h-10 rounded-ot-sm font-sans text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
-                      current ? 'bg-navy font-semibold text-white' : 'text-ot-text hover:bg-ot-surface-2'
+                      y === view.year ? 'bg-navy font-semibold text-white' : 'text-ot-text hover:bg-ot-surface-2'
                     }`}
                   >
-                    {name}
+                    {y}
                   </button>
-                );
-              })}
+                ))}
+              </div>
+              )}
             </div>
-            ) : (
-            <div role="group" aria-label={m.yearsRange(yearBase, yearBase + 11)} className="grid grid-cols-3 gap-1">
-              {Array.from({ length: 12 }, (_, i) => yearBase + i).map((y) => (
-                <button
-                  key={y}
-                  type="button"
-                  disabled={!yearInRange(y)}
-                  onClick={() => {
-                    setView((v) => ({ ...v, year: y }));
-                    setMode('month');
-                  }}
-                  aria-label={m.yearLabel(y)}
-                  aria-current={y === today.getFullYear() ? 'date' : undefined}
-                  className={`h-10 rounded-ot-sm font-sans text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
-                    y === view.year ? 'bg-navy font-semibold text-white' : 'text-ot-text hover:bg-ot-surface-2'
-                  }`}
-                >
-                  {y}
-                </button>
-              ))}
-            </div>
-            )}
-          </div>
+          ) : null}
+        </div>
+        {error ? (
+          <p role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
+            {error}
+          </p>
+        ) : helper ? (
+          <p className="mt-1.5 font-sans text-[13px] text-ot-muted">{helper}</p>
         ) : null}
       </div>
-      {error ? (
-        <p role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
-          {error}
-        </p>
-      ) : helper ? (
-        <p className="mt-1.5 font-sans text-[13px] text-ot-muted">{helper}</p>
-      ) : null}
-    </div>
+      <FormValue name={name} value={current} />
+    </>
   );
 }
 

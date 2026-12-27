@@ -56,6 +56,7 @@ export function RatingPage() {
         { name: 'onChange', type: '(value: number) => void', defaultValue: '-', desc: 'Called with the new rating, or 0 when cleared.' },
         { name: 'max', type: 'number', defaultValue: '5', desc: 'Number of stars.' },
         { name: 'label', type: 'string', defaultValue: "'Rating'", desc: 'Accessible name of the group.' },
+        { name: 'name', type: 'string', defaultValue: '-', desc: 'Submits the rating through a plain form. Nothing is sent while it is 0.' },
         { name: 'readOnly', type: 'boolean', defaultValue: 'false', desc: 'Show a score without letting people change it.' },
         { name: 'disabled', type: 'boolean', defaultValue: 'false', desc: 'Disable the stars.' },
         { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the group.' },

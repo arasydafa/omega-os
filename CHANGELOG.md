@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `name` on `Combobox`, `MultiSelect`, `NumberInput`, `Rating`, `OtpInput`, `DatePicker`, `TimePicker` and `DateRangePicker` (`<name>-start` and `<name>-end`): the value goes into a plain `<form>` through hidden inputs, like a native control. Nothing is submitted without a name or for an empty value.
+- `Card`, `Badge`, `Alert`, `EmptyState` and `Progress` forward native attributes (`id`, `data-*`, `aria-*`, handlers) to their root. `Alert` and `Progress` keep their own `role`. `Dropdown` and `Tooltip` take a `className`.
 - `Navbar`, `Sidebar` and `SubmenuBar` items accept `href` and render a real link (middle-click, open in new tab, `aria-current`, router-friendly), and `onClick` now receives the click event so a client router can `preventDefault()`. Items without `href`, and parents with children, stay buttons.
 - `Accordion`: `value` / `defaultValue` (open ids) for controlled and uncontrolled use.
 - `Table`: `onSortChange` and `onFilterChange`; `onSort` and `onFilter` still work and are marked deprecated. `TableColumn.key` autocompletes the row's fields.

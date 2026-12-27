@@ -5,8 +5,11 @@ import type { KeyboardEvent } from 'react';
 import { useMessages } from '../messages.js';
 import { Star } from 'lucide-react';
 import { isRtl } from '../direction.js';
+import { FormValue } from './FormValue.js';
 
 export interface RatingProps {
+  /** Submits the rating through a plain form (nothing while 0). */
+  name?: string;
   /** 0 means no rating. */
   value?: number;
   defaultValue?: number;
@@ -20,6 +23,7 @@ export interface RatingProps {
 }
 
 export function Rating({
+  name,
   value,
   defaultValue = 0,
   onChange,
@@ -74,39 +78,42 @@ export function Rating({
   const tabStop = current > 0 ? current : 1;
 
   return (
-    <div
-      ref={rootRef}
-      role="radiogroup"
-      aria-label={label ?? m.rating}
-      aria-readonly={readOnly || undefined}
-      aria-disabled={disabled || undefined}
-      onMouseLeave={() => setHover(null)}
-      className={`inline-flex gap-0.5 ${className}`}
-    >
-      {Array.from({ length: max }, (_, i) => i + 1).map((n) => {
-        const filled = n <= shown;
-        return (
-          <button
-            key={n}
-            id={`${id}-${n}`}
-            type="button"
-            role="radio"
-            data-star={n}
-            aria-checked={current === n}
-            aria-label={m.ratingValue(n, max)}
-            tabIndex={n === tabStop ? 0 : -1}
-            disabled={disabled}
-            onClick={() => set(n)}
-            onKeyDown={(e) => onKeyDown(e, n)}
-            onMouseEnter={() => !inactive && setHover(n)}
-            className={`grid h-7 w-7 place-items-center rounded-ot-sm outline-none transition-colors focus-visible:shadow-ot-ring disabled:cursor-not-allowed disabled:opacity-50 ${
-              filled ? 'text-warning' : 'text-ot-muted'
-            } ${inactive ? 'cursor-default' : ''}`}
-          >
-            <Star size={20} aria-hidden fill={filled ? 'currentColor' : 'none'} />
-          </button>
-        );
-      })}
-    </div>
+    <>
+      <div
+        ref={rootRef}
+        role="radiogroup"
+        aria-label={label ?? m.rating}
+        aria-readonly={readOnly || undefined}
+        aria-disabled={disabled || undefined}
+        onMouseLeave={() => setHover(null)}
+        className={`inline-flex gap-0.5 ${className}`}
+      >
+        {Array.from({ length: max }, (_, i) => i + 1).map((n) => {
+          const filled = n <= shown;
+          return (
+            <button
+              key={n}
+              id={`${id}-${n}`}
+              type="button"
+              role="radio"
+              data-star={n}
+              aria-checked={current === n}
+              aria-label={m.ratingValue(n, max)}
+              tabIndex={n === tabStop ? 0 : -1}
+              disabled={disabled}
+              onClick={() => set(n)}
+              onKeyDown={(e) => onKeyDown(e, n)}
+              onMouseEnter={() => !inactive && setHover(n)}
+              className={`grid h-7 w-7 place-items-center rounded-ot-sm outline-none transition-colors focus-visible:shadow-ot-ring disabled:cursor-not-allowed disabled:opacity-50 ${
+                filled ? 'text-warning' : 'text-ot-muted'
+              } ${inactive ? 'cursor-default' : ''}`}
+            >
+              <Star size={20} aria-hidden fill={filled ? 'currentColor' : 'none'} />
+            </button>
+          );
+        })}
+      </div>
+      <FormValue name={name} value={current > 0 ? String(current) : null} />
+    </>
   );
 }

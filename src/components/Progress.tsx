@@ -1,6 +1,7 @@
+import type { HTMLAttributes } from 'react';
 export type ProgressTone = 'navy' | 'info' | 'success' | 'warning' | 'danger';
 
-export interface ProgressProps {
+export interface ProgressProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'role'> {
   value: number;
   max?: number;
   tone?: ProgressTone;
@@ -18,10 +19,10 @@ const TONES: Record<ProgressTone, string> = {
   danger: 'var(--ot-danger)',
 };
 
-export function Progress({ value, max = 100, tone = 'navy', indeterminate = false, label, className = '' }: ProgressProps) {
+export function Progress({ value, max = 100, tone = 'navy', indeterminate = false, label, className = '', ...rest }: ProgressProps) {
   const pct = Math.min(Math.max(value / (max || 1), 0), 1) * 100;
   return (
-    <div className={`font-sans ${className}`}>
+    <div {...rest} className={`font-sans ${className}`}>
       {label ? (
         <div className="mb-1.5 flex items-center justify-between text-[13px]">
           <span className="font-medium text-ot-text">{label}</span>

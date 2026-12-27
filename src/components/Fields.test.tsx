@@ -21,6 +21,18 @@ import { Slider } from './Slider.js';
 import { Accordion } from './Accordion.js';
 import { Drawer } from './Drawer.js';
 import { Table } from './Table.js';
+import { TimePicker } from './TimePicker.js';
+import { DateRangePicker } from './DateRangePicker.js';
+import { DatePicker } from './DatePicker.js';
+import { OtpInput } from './OtpInput.js';
+import { MultiSelect } from './MultiSelect.js';
+import { Alert } from './Alert.js';
+import { Badge } from './Badge.js';
+import { Card } from './Card.js';
+import { Dropdown } from './Dropdown.js';
+import { EmptyState } from './EmptyState.js';
+import { Progress } from './Progress.js';
+import { Tooltip } from './Tooltip.js';
 
 describe('refs', () => {
   it('forwards refs to the DOM elements', () => {
@@ -356,5 +368,97 @@ describe('vocabulary additions', () => {
     const dialog = screen.getByRole('alertdialog');
     expect(dialog.className).toContain('max-w-lg');
     expect(screen.getByRole('button', { name: 'Safe' })).toHaveFocus();
+  });
+});
+
+describe('display components forward native attributes', () => {
+  it('Card, Badge, Alert, EmptyState and Progress keep their own role and pass the rest through', async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(
+      <>
+        <Card id="c" data-testid="card" onClick={onClick}>
+          Body
+        </Card>
+        <Badge aria-label="Beta feature" data-testid="badge">
+          Beta
+        </Badge>
+        <Alert tone="info" id="a" data-testid="alert">
+          Note
+        </Alert>
+        <EmptyState title="Nothing" id="e" data-testid="empty" />
+        <Progress value={30} id="p" aria-describedby="hint" data-testid="progress" />
+      </>,
+    );
+    await user.click(screen.getByTestId('card'));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('card')).toHaveAttribute('id', 'c');
+    expect(screen.getByLabelText('Beta feature')).toBe(screen.getByTestId('badge'));
+    // The components keep their own role: it is not an accepted prop, so it cannot be broken by accident.
+    expect(screen.getByTestId('alert')).toHaveAttribute('role', 'alert');
+    expect(screen.getByTestId('alert')).toHaveAttribute('id', 'a');
+    expect(screen.getByTestId('empty')).toHaveAttribute('id', 'e');
+    expect(screen.getByTestId('progress')).toHaveAttribute('id', 'p');
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+  });
+
+  it('Dropdown and Tooltip take a className for their panel', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Dropdown trigger={<button type="button">Open</button>} items={[{ label: 'One', onSelect: () => undefined }]} className="my-menu" />
+        <Tooltip content="Hint" delay={0} className="my-tip">
+          <button type="button">Hover</button>
+        </Tooltip>
+      </>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    expect(screen.getByRole('menu')).toHaveClass('my-menu');
+    await user.hover(screen.getByRole('button', { name: 'Hover' }));
+    expect(await screen.findByRole('tooltip')).toHaveClass('my-tip');
+  });
+});
+
+describe('custom controls post through a plain form', () => {
+  const values = (form: HTMLFormElement) => Array.from(new FormData(form).entries()).map(([k, v]) => `${k}=${String(v)}`);
+
+  it('submits Combobox, MultiSelect, NumberInput, Rating, OtpInput and the pickers by name', () => {
+    const { container } = render(
+      <form>
+        <Combobox label="Fruit" name="fruit" options={[{ value: 'a', label: 'Apple' }]} defaultValue="a" />
+        <MultiSelect label="Tags" name="tags" options={[{ value: 'x', label: 'X' }, { value: 'y', label: 'Y' }]} defaultValue={['x', 'y']} />
+        <NumberInput label="Qty" name="qty" defaultValue={3} />
+        <Rating name="stars" defaultValue={4} />
+        <OtpInput label="Code" name="code" length={4} defaultValue="12" />
+        <DatePicker label="Day" name="day" defaultValue="2026-05-15" />
+        <DateRangePicker label="Range" name="range" defaultValue={{ start: '2026-05-01', end: '2026-05-09' }} />
+        <TimePicker label="At" name="at" defaultValue="14:30" />
+      </form>,
+    );
+    expect(values(container.querySelector('form') as HTMLFormElement)).toEqual([
+      'fruit=a',
+      'tags=x',
+      'tags=y',
+      'qty=3',
+      'stars=4',
+      'code=12',
+      'day=2026-05-15',
+      'range-start=2026-05-01',
+      'range-end=2026-05-09',
+      'at=14:30',
+    ]);
+  });
+
+  it('submits nothing for empty values and nothing without a name', () => {
+    const { container } = render(
+      <form>
+        <Combobox label="Fruit" name="fruit" options={[{ value: 'a', label: 'Apple' }]} />
+        <Rating name="stars" />
+        <DatePicker label="Day" name="day" />
+        <NumberInput label="Qty" />
+        <Rating defaultValue={2} />
+      </form>,
+    );
+    expect(values(container.querySelector('form') as HTMLFormElement)).toEqual([]);
   });
 });

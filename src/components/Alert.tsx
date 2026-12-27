@@ -1,12 +1,12 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import { useMessages } from '../messages.js';
 import { CircleCheck, Info, OctagonX, TriangleAlert, X } from 'lucide-react';
 
 export type AlertTone = 'info' | 'warning' | 'success' | 'danger';
 
-export interface AlertProps {
+export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'role'> {
   tone: AlertTone;
   /** Bold lead-in, e.g. "Warning." */
   title?: ReactNode;
@@ -25,11 +25,12 @@ const TONES: Record<AlertTone, { classes: string; icon: ReactNode }> = {
   danger: { classes: 'bg-danger-bg text-danger', icon: <OctagonX size={18} aria-hidden /> },
 };
 
-export function Alert({ tone, title, children, onClose, icon, className = '' }: AlertProps) {
+export function Alert({ tone, title, children, onClose, icon, className = '', ...rest }: AlertProps) {
   const m = useMessages();
   const t = TONES[tone];
   return (
     <div
+      {...rest}
       role="alert"
       className={`flex items-start gap-2.5 rounded-ot-md px-3.5 py-3 text-sm font-sans ${t.classes} ${className}`}
     >
