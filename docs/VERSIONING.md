@@ -40,6 +40,26 @@ those apply only if the package is ever published for public use.
    - `docs:` docs only
    - `chore(release):` version bump + changelog
 
+## Deprecation policy
+
+Removing or renaming something public is a breaking change, so it only
+ships in a `MAJOR` release. Before that:
+
+1. **Mark it.** Keep the old name working and add a `@deprecated` JSDoc line that
+   says what to use instead. Editors then strike it through.
+2. **Say so.** List it under `### Deprecated` in the changelog, in the release
+   that introduces the replacement.
+3. **Wait at least one `MINOR` release** (and, once the package is public, at
+   least 3 months) before removing it in the next `MAJOR`.
+4. **Remove it.** Add it under `### Removed` with a one-line migration
+   (`old` → `new`).
+
+Exceptions: a security problem or an accessibility bug may change behaviour in a
+`PATCH` or `MINOR` release. Say so plainly in the changelog.
+
+Not public API (free to change in any release): anything not exported from the
+package root, internal class names that are not a token, and the docs app.
+
 ## Examples
 
 - Toast + Modal + Dropdown finished → `0.3.0`.

@@ -14,6 +14,7 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./tailwind.css": "./dist/tailwind.css",
+    "./tokens.json": "./dist/tokens.json",
     "./tailwind.preset.js": "./tailwind.preset.js",
     "./package.json": "./package.json"
   },
@@ -34,6 +35,7 @@
     "check:preview": "node scripts/check-preview.cjs",
     "check:routes": "node scripts/check-routes.cjs",
     "check:tailwind": "node scripts/check-tailwind.cjs",
+    "check:size": "node scripts/check-size.cjs",
     "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "tsc -p tsconfig.build.json && node scripts/copy-assets.cjs",
     "verify": "node scripts/verify-dist.cjs",

@@ -5,6 +5,8 @@ const path = require('path');
 const root = __dirname + '/..';
 const files = ['src/tokens.css', 'src/tailwind.css'];
 
+require('./tokens-json.cjs').writeTokensJson(root);
+
 for (const file of files) {
   const src = path.join(root, file);
   const dest = path.join(root, 'dist', path.basename(file));

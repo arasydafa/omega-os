@@ -6,6 +6,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `@omega-os/ui/tokens.json`: the design tokens as `{ light, dark }` maps (generated from `tokens.css` at build time and checked by `verify`).
+- `npm run check:size` and a CI step: gzip budgets for one component, three components and the whole library (about 0.7 kB, 3.1 kB and 36 kB today), which also proves tree-shaking.
+- A deprecation policy in `docs/VERSIONING.md`.
 - `Collapsible`, `ToggleGroup`, `Rating` and `OtpInput`, each with a docs page.
 - `Field`: label, helper, error and `required` for any control, through a render prop; docs show it with react-hook-form and zod.
 - `Table`: row selection (`selectable`, `selectedKeys`, `defaultSelectedKeys`, `onSelectionChange`, `rowLabel`) with a select-all box that follows the filter.
