@@ -1,14 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 export interface SidebarChild {
   id: string;
   label: ReactNode;
   active?: boolean;
-  onClick?: () => void;
+  /** Renders a real link when the item has no children. */
+  href?: string;
+  onClick?: (event: MouseEvent<HTMLElement>) => void;
   /** One deeper level (max three nesting levels total). */
   children?: SidebarChild[];
 }
@@ -19,7 +21,10 @@ export interface SidebarItemDef {
   /** Leading icon (16px). Use lucide-react, never emoji. */
   icon?: ReactNode;
   active?: boolean;
-  onClick?: () => void;
+  /** Renders a real link when the item has no children (middle-click, open in new tab, router-friendly). */
+  href?: string;
+  /** Receives the click event, so a client router can call `preventDefault()` on a link. */
+  onClick?: (event: MouseEvent<HTMLElement>) => void;
   children?: SidebarChild[];
 }
 
@@ -44,8 +49,8 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
   const toggle = (id: string) =>
     setExpanded((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
-  const pick = (id: string, cb?: () => void) => {
-    cb?.();
+  const pick = (id: string, cb?: (e: MouseEvent<HTMLElement>) => void, e?: MouseEvent<HTMLElement>) => {
+    if (e) cb?.(e);
     onSelect?.(id);
   };
 
@@ -61,14 +66,16 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
           {kids.map((child) => {
             const hasGrandkids = !!child.children?.length;
             const childOpen = expanded.includes(child.id);
+            const ChildTag = (child.href && !hasGrandkids ? 'a' : 'button') as 'button';
             return (
               <div key={child.id}>
-                <button
-                  type="button"
+                <ChildTag
+                  {...(child.href && !hasGrandkids ? { href: child.href } : { type: 'button' as const })}
                   aria-expanded={hasGrandkids ? childOpen : undefined}
-                  onClick={() => {
+                  aria-current={child.href && child.active ? 'page' : undefined}
+                  onClick={(e: MouseEvent<HTMLElement>) => {
                     if (hasGrandkids) toggle(child.id);
-                    else pick(child.id, child.onClick);
+                    else pick(child.id, child.onClick, e);
                   }}
                   className={`flex w-full items-center gap-1.5 rounded-ot-sm px-2.5 py-2 text-start text-[13px] transition-colors ${
                     child.active
@@ -86,7 +93,7 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
                       }`}
                     />
                   ) : null}
-                </button>
+                </ChildTag>
                 {hasGrandkids
                   ? renderChildren(child.children!, childOpen, `submenu-${child.id}`, depth + 1)
                   : null}
@@ -108,14 +115,16 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
       {items.map((item) => {
         const hasKids = !!item.children?.length;
         const isOpen = expanded.includes(item.id);
+        const Tag = (item.href && !(hasKids && !collapsed) ? 'a' : 'button') as 'button';
         return (
           <div key={item.id}>
-            <button
-              type="button"
+            <Tag
+              {...(item.href && !(hasKids && !collapsed) ? { href: item.href } : { type: 'button' as const })}
               aria-expanded={hasKids && !collapsed ? isOpen : undefined}
-              onClick={() => {
+              aria-current={item.href && item.active ? 'page' : undefined}
+              onClick={(e: MouseEvent<HTMLElement>) => {
                 if (hasKids && !collapsed) toggle(item.id);
-                else pick(item.id, item.onClick);
+                else pick(item.id, item.onClick, e);
               }}
               title={collapsed ? String(item.label) : undefined}
               className={`flex w-full items-center rounded-ot-md py-2.5 ot-transition-slow ${
@@ -145,7 +154,7 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
                   />
                 ) : null}
               </span>
-            </button>
+            </Tag>
             {hasKids && !collapsed ? renderChildren(item.children!, isOpen, `submenu-${item.id}`, 0) : null}
           </div>
         );

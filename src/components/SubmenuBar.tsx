@@ -1,7 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 
 export interface SubmenuLink {
   id: string;
@@ -11,7 +11,10 @@ export interface SubmenuLink {
   active?: boolean;
   /** Small count pill, e.g. open issues. */
   count?: number | string;
-  onClick?: () => void;
+  /** Renders a real link (middle-click, open in new tab, router-friendly). */
+  href?: string;
+  /** Receives the click event, so a client router can call `preventDefault()` on a link. */
+  onClick?: (event: MouseEvent<HTMLElement>) => void;
 }
 
 export interface SubmenuBarProps {
@@ -42,14 +45,16 @@ export function SubmenuBar({ links, onSelect, label = 'Section', className = '' 
   return (
     <nav aria-label={label} className={`border-b border-ot-border font-sans ${className}`}>
       <div ref={stripRef} className="relative flex items-center gap-1 overflow-x-auto">
-        {links.map((link) => (
-          <button
+        {links.map((link) => {
+          const Tag = (link.href ? 'a' : 'button') as 'button';
+          return (
+          <Tag
             key={link.id}
-            type="button"
+            {...(link.href ? { href: link.href } : { type: 'button' as const })}
             data-link={link.id}
             aria-current={link.active ? 'page' : undefined}
-            onClick={() => {
-              link.onClick?.();
+            onClick={(e: MouseEvent<HTMLElement>) => {
+              link.onClick?.(e);
               onSelect?.(link.id);
             }}
             className={`relative flex shrink-0 items-center gap-2 px-3.5 py-2.5 text-sm outline-none transition-colors ${
@@ -67,8 +72,9 @@ export function SubmenuBar({ links, onSelect, label = 'Section', className = '' 
                 {link.count}
               </span>
             ) : null}
-          </button>
-        ))}
+          </Tag>
+          );
+        })}
         <span
           aria-hidden
           data-testid="submenu-slide-bar"
