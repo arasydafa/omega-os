@@ -105,6 +105,7 @@ const PAGE_MAP = {
   'components/PopoverPage.tsx': ['PopoverProps'],
   'components/HoverCardPage.tsx': ['HoverCardProps'],
   'components/VirtualListPage.tsx': ['VirtualListProps'],
+  'components/ResizablePanelsPage.tsx': ['ResizablePanelsProps'],
   'components/TagPage.tsx': ['TagProps', 'TagInputProps'],
   'components/TreeViewPage.tsx': ['TreeViewProps'],
 };
