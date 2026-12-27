@@ -45,7 +45,7 @@ export function SegmentedControl({
   const onKeyDown = (e: KeyboardEvent, v: string) => {
     const enabled = options.filter((o) => !o.disabled);
     const i = enabled.findIndex((o) => o.value === v);
-    let next = i;
+    let next: number;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % enabled.length;
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + enabled.length) % enabled.length;
     else if (e.key === 'Home') next = 0;

@@ -31,7 +31,7 @@ export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, la
     const rows = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[data-tree-row]') ?? []);
     if (rows.length === 0) return;
     const current = rows.indexOf(document.activeElement as HTMLElement);
-    let next = current;
+    let next: number;
     if (e.key === 'ArrowDown') next = Math.min(rows.length - 1, current + 1);
     else if (e.key === 'ArrowUp') next = Math.max(0, current - 1);
     else if (e.key === 'Home') next = 0;

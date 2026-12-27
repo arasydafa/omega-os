@@ -10,7 +10,7 @@ import {
   ToasterProvider,
   useTheme,
 } from '@omega-os/ui';
-import { Crown, Github, List, Moon, Search, Sun } from 'lucide-react';
+import { Crown, GitBranch, List, Moon, Search, Sun } from 'lucide-react';
 import { DocsNav } from './docs-nav.js';
 import { PAGE_INDEX } from './search-index.js';
 
@@ -120,7 +120,7 @@ export function DocsLayout() {
                 aria-label="Open GitHub repository"
                 className="grid h-10 w-10 place-items-center rounded-ot-md border border-ot-border bg-ot-surface text-ot-muted transition-colors hover:text-ot-text"
               >
-                <Github size={17} />
+                <GitBranch size={17} />
               </a>
               <button
                 type="button"

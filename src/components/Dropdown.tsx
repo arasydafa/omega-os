@@ -107,7 +107,7 @@ export function Dropdown({ trigger, items, label }: DropdownProps) {
     const list = topItems();
     if (list.length === 0) return;
     const at = list.indexOf(document.activeElement as HTMLElement);
-    let next = at;
+    let next: number;
     if (e.key === 'ArrowDown') next = (at + 1) % list.length;
     else if (e.key === 'ArrowUp') next = (at - 1 + list.length) % list.length;
     else if (e.key === 'Home') next = 0;
