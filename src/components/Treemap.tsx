@@ -114,6 +114,7 @@ export function Treemap({ data, width = 320, height = 220, onSelect, label, clas
   return (
     <figure className={`font-sans ${className}`}>
       <svg
+        style={{ direction: 'ltr' }}
         width="100%"
         viewBox={`0 0 ${width} ${height}`}
         role="group"

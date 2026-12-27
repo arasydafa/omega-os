@@ -12,6 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `VirtualList`: renders only the rows in view (fixed row height) with `aria-posinset`/`aria-setsize`, so very long lists stay fast and announced correctly.
 
 ### Changed
+- Right-to-left support: under `dir="rtl"` (on `<html>` or any ancestor) layouts mirror, prev/next and disclosure chevrons flip, the Switch knob and Carousel move the right way, and the arrow keys of Tabs, SegmentedControl, Rating, TreeView, ResizablePanels and the date pickers follow the reading direction. Charts, code, file and log viewers and OTP digits stay left-to-right on purpose. Side props (Drawer `side`, Tooltip/Popover `position`, Table `align`) keep their physical meaning. Direction is read from the DOM when a key is pressed, so no provider is needed.
 - Layout classes are now direction-aware (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `border-s`, `text-start` instead of left/right), the first step of right-to-left support. Left-to-right output is unchanged. `npm run check:rtl` (also in CI) fails on new physical direction classes. `Table` columns without `align` now use `text-start`.
 
 ## [1.4.0] - Tailwind 4, i18n, a11y in a real browser, 13 new components

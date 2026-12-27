@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
+import { isRtl } from '../direction.js';
 
 export interface SegmentOption {
   value: string;
@@ -46,8 +47,11 @@ export function SegmentedControl({
     const enabled = options.filter((o) => !o.disabled);
     const i = enabled.findIndex((o) => o.value === v);
     let next: number;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % enabled.length;
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + enabled.length) % enabled.length;
+    const rtl = isRtl(e.currentTarget as Element);
+    const fwd = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key === fwd || e.key === 'ArrowDown') next = (i + 1) % enabled.length;
+    else if (e.key === back || e.key === 'ArrowUp') next = (i - 1 + enabled.length) % enabled.length;
     else if (e.key === 'Home') next = 0;
     else if (e.key === 'End') next = enabled.length - 1;
     else return;

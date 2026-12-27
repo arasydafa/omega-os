@@ -2,7 +2,7 @@
 
 import { useMessages } from '../messages.js';
 import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface CarouselProps {
@@ -45,8 +45,8 @@ export function Carousel({ children, autoplay, label = 'Carousel', className = '
     >
       <div className="overflow-hidden rounded-ot-lg border border-ot-border">
         <div
-          className="flex ot-transition-slow"
-          style={{ transform: `translateX(-${index * 100}%)` }}
+          className="flex translate-x-[calc(var(--ot-slide)*-100%)] ot-transition-slow rtl:translate-x-[calc(var(--ot-slide)*100%)]"
+          style={{ '--ot-slide': index } as CSSProperties}
         >
           {slides.map((slide, i) => (
             <div
@@ -69,7 +69,7 @@ export function Carousel({ children, autoplay, label = 'Carousel', className = '
             onClick={() => go(index - 1)}
             className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface hover:text-ot-text"
           >
-            <ChevronLeft size={16} aria-hidden />
+            <ChevronLeft size={16} aria-hidden className="rtl:-scale-x-100" />
           </button>
           {slides.map((_, i) => (
             <button
@@ -87,7 +87,7 @@ export function Carousel({ children, autoplay, label = 'Carousel', className = '
             onClick={() => go(index + 1)}
             className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface hover:text-ot-text"
           >
-            <ChevronRight size={16} aria-hidden />
+            <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
           </button>
         </div>
       ) : null}

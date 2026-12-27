@@ -98,7 +98,7 @@ export function OtpInput({
         <p className="mb-1.5 font-sans text-[13px] font-semibold text-ot-text" aria-hidden>
           {label}
         </p>
-        <div className="flex gap-2">
+        <div dir="ltr" className="flex gap-2">
           {Array.from({ length }, (_, i) => (
             <input
               key={i}

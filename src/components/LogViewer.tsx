@@ -110,6 +110,7 @@ export function LogViewer({ lines, maxLines = 2000, follow, defaultFollow = true
       </div>
       <div
         ref={boxRef}
+        dir="ltr"
         role="log"
         aria-label={m.logs}
         aria-live={following ? 'polite' : 'off'}

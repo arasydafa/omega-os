@@ -79,7 +79,8 @@ export function LocalizationPage() {
       propsNote="Strings you can already pass as props (label, placeholder, title, empty-state text) are not in the provider. DatePicker month and weekday names follow its locale prop."
       rules={[
         'Wrap the app once, near the root. Keep the messages object stable (module scope or useMemo) so the context does not change every render.',
-        'Right-to-left layouts are not supported yet. Labels translate, but the layout does not mirror.',
+        'Right-to-left: set dir="rtl" on <html> (or any ancestor). Spacing, icons, arrow keys, the carousel, the switch and the resizable handles mirror. Charts, code and log viewers and the OTP digits stay left-to-right on purpose. The side props (Drawer side, Tooltip and Popover position, Table align) keep their physical meaning.',
+        'Direction is read from the nearest dir attribute when a key is pressed, so there is no provider to set up.',
         'Chart empty states and some chart legend labels are still English only.',
       ]}
       a11y={[

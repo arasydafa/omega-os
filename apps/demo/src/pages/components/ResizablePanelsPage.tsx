@@ -81,7 +81,7 @@ export function ResizablePanelsPage() {
       rules={[
         'Sizes are percentages, so the layout adapts to the container. Saving the sizes is up to you (onSizesChange).',
         'Panels are uncontrolled: set defaultSizes once, and remount with a key to reset.',
-        'Right-to-left layouts are not mirrored yet.',
+        'Under dir="rtl" the first panel sits on the right and ArrowLeft grows it.',
       ]}
       prev={{ to: '/components/tabs', label: 'Tabs' }}
       next={{ to: '/components/tag', label: 'Tag' }}

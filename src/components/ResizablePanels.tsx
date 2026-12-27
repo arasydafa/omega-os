@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import { isRtl } from '../direction.js';
 
 export interface ResizablePanel {
   id: string;
@@ -56,8 +57,9 @@ export function ResizablePanels({
   const onKey = (i: number) => (e: KeyboardEvent) => {
     const step = e.shiftKey ? BIG_STEP : STEP;
     const cur = sizes[i] as number;
-    const dec = horizontal ? 'ArrowLeft' : 'ArrowUp';
-    const inc = horizontal ? 'ArrowRight' : 'ArrowDown';
+    const rtl = horizontal && isRtl(e.currentTarget as Element);
+    const dec = horizontal ? (rtl ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp';
+    const inc = horizontal ? (rtl ? 'ArrowLeft' : 'ArrowRight') : 'ArrowDown';
     let target: number | null = null;
     if (e.key === dec) target = cur - step;
     else if (e.key === inc) target = cur + step;
@@ -74,10 +76,11 @@ export function ResizablePanels({
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     const start = horizontal ? e.clientX : e.clientY;
+    const sign = horizontal && isRtl(el) ? -1 : 1;
     const startSizes = sizes;
     const startFirst = sizes[i] as number;
     const move = (ev: globalThis.PointerEvent) => {
-      const px = (horizontal ? ev.clientX : ev.clientY) - start;
+      const px = ((horizontal ? ev.clientX : ev.clientY) - start) * sign;
       const len = horizontal ? el.clientWidth : el.clientHeight;
       if (len > 0) setPair(startSizes, i, startFirst + (px / len) * 100);
     };

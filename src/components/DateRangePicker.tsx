@@ -5,6 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { CalendarRange, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
+import { isRtl } from '../direction.js';
 
 export interface DateRange {
   /** ISO date YYYY-MM-DD, or null. */
@@ -146,7 +147,7 @@ export function DateRangePicker({
 
   const moveFocus = (e: KeyboardEvent, d: Date) => {
     const delta =
-      e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowDown' ? 7 : e.key === 'ArrowUp' ? -7 : 0;
+      e.key === 'ArrowRight' ? (isRtl(e.currentTarget as Element) ? -1 : 1) : e.key === 'ArrowLeft' ? (isRtl(e.currentTarget as Element) ? 1 : -1) : e.key === 'ArrowDown' ? 7 : e.key === 'ArrowUp' ? -7 : 0;
     if (delta === 0) return;
     e.preventDefault();
     const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta);
@@ -210,7 +211,7 @@ export function DateRangePicker({
                 onClick={() => moveMonth(-1)}
                 className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
               >
-                <ChevronLeft size={16} aria-hidden />
+                <ChevronLeft size={16} aria-hidden className="rtl:-scale-x-100" />
               </button>
               <p className="font-sans text-sm font-semibold capitalize text-ot-text" aria-live="polite">
                 {monthLabel}
@@ -221,7 +222,7 @@ export function DateRangePicker({
                 onClick={() => moveMonth(1)}
                 className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
               >
-                <ChevronRight size={16} aria-hidden />
+                <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
               </button>
             </div>
             <p className="mb-2 font-sans text-xs text-ot-muted">

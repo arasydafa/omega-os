@@ -124,7 +124,7 @@ export function Line({ points, series, width = 320, height = 180, showArea = tru
 
   return (
     <figure className={`font-sans ${className}`}>
-      <div className="relative">
+      <div className="relative" dir="ltr">
         <svg
           width="100%"
           viewBox={`0 0 ${width} ${height}`}

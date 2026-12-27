@@ -33,7 +33,7 @@ export function Breadcrumbs({ items, className = '' }: BreadcrumbsProps) {
           return (
             <Fragment key={i}>
               {i > 0 ? (
-                <ChevronRight size={14} aria-hidden className="shrink-0 text-ot-muted" />
+                <ChevronRight size={14} aria-hidden className="shrink-0 text-ot-muted rtl:-scale-x-100" />
               ) : null}
               <li className={last ? 'font-semibold text-ot-text' : 'text-ot-muted'}>
                 {last ? (

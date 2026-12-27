@@ -120,7 +120,7 @@ export function Scatter({ points, series, width = 320, height = 220, label, clas
 
   return (
     <figure className={`font-sans ${className}`}>
-      <div className="relative">
+      <div className="relative" dir="ltr">
         <svg
           width="100%"
           viewBox={`0 0 ${width} ${height}`}
