@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `Collapsible`, `ToggleGroup`, `Rating` and `OtpInput`, each with a docs page.
 - `Field`: label, helper, error and `required` for any control, through a render prop; docs show it with react-hook-form and zod.
 - `Table`: row selection (`selectable`, `selectedKeys`, `defaultSelectedKeys`, `onSelectionChange`, `rowLabel`) with a select-all box that follows the filter.
 - `MessagesProvider`, `useMessages` and `defaultMessages`: translate the built-in labels that have no prop of their own (close and dismiss buttons, month and year navigation, number steppers, "No matches", carousel, pagination, logs and graph controls, and more). English stays the default and the output is unchanged without a provider. Docs: Foundations > Localization. Right-to-left layout and chart empty states are not covered yet.
