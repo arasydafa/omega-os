@@ -63,7 +63,33 @@ jobs:
           npm init -y >/dev/null
           npm i --no-audit --no-fund "$RUNNER_TEMP"/omega-os-ui-*.tgz react react-dom lucide-react tailwindcss@3
           node --input-type=module -e "const m = await import('@omega-os/ui'); for (const n of ['Button','Modal','Stack','useTheme']) if (!m[n]) throw new Error('missing export ' + n); console.log(Object.keys(m).length + ' exports')"
-          node -e "require.resolve('@omega-os/ui/tokens.css'); require.resolve('@omega-os/ui/tailwind.preset.js'); console.log('css and preset resolve')"
+          node -e "require.resolve('@omega-os/ui/tokens.css'); require.resolve('@omega-os/ui/tailwind.preset.js'); require.resolve('@omega-os/ui/tailwind.css'); console.log('css, preset and tailwind.css resolve')"
+
+  tailwind4:
+    name: tailwind 4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      # Every class in dist must generate a rule in both Tailwind 3 and Tailwind 4.
+      - run: npm run check:tailwind
+      - run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Build a Tailwind 4 consumer from the tarball
+        run: |
+          mkdir "$RUNNER_TEMP/tw4" && cd "$RUNNER_TEMP/tw4"
+          npm init -y >/dev/null
+          npm i --no-audit --no-fund "$RUNNER_TEMP"/omega-os-ui-*.tgz react react-dom lucide-react tailwindcss@4 @tailwindcss/cli@4
+          printf '@import "tailwindcss";\n@import "@omega-os/ui/tokens.css";\n@import "@omega-os/ui/tailwind.css";\n' > input.css
+          npx @tailwindcss/cli -i input.css -o out.css
+          for c in rounded-ot-md z-ot-dropdown bg-ot-surface shadow-ot-ring gap-ot-2 ot-anim-pop-in ':where(.dark'; do
+            grep -qF -- "$c" out.css || { echo "missing $c in the Tailwind 4 build"; exit 1; }
+          done
+          echo "Tailwind 4 build contains the library classes with no consumer config"
 
   demo:
     runs-on: ubuntu-latest

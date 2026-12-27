@@ -1,0 +1,98 @@
+/*
+ * OmegaOS UI for Tailwind CSS 4.
+ *
+ *   @import "tailwindcss";
+ *   @import "@omega-os/ui/tokens.css";
+ *   @import "@omega-os/ui/tailwind.css";
+ *
+ * Tailwind 3 users keep using tailwind.preset.js instead. Both map the same
+ * --ot-* tokens to the same utility names (bg-ot-bg, rounded-ot-md, ...).
+ */
+
+/* The library's dark mode is the `dark` class on <html>, not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Scan the compiled components so their classes are generated. */
+@source "./**/*.js";
+
+/* `inline` keeps var() references live, so a `.dark` scope anywhere still works. */
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+
+  /* Static brand scales (same hex in light and dark). */
+  --color-navy: #1e3a5f;
+  --color-navy-50: #eff4fa;
+  --color-navy-100: #dce7f3;
+  --color-navy-200: #b9cde6;
+  --color-navy-500: #1e3a5f;
+  --color-navy-600: #162c4a;
+  --color-navy-700: #101f33;
+  --color-navy-bg: var(--ot-navy-bg);
+  --color-navy-text: var(--ot-navy-text);
+
+  --color-maroon: #7b1e26;
+  --color-maroon-50: #faedef;
+  --color-maroon-100: #f3d5d8;
+  --color-maroon-500: #7b1e26;
+  --color-maroon-600: #5f151d;
+  --color-maroon-700: #471016;
+  --color-maroon-bg: var(--ot-maroon-bg);
+
+  /* Functional status, theme-aware. */
+  --color-info: var(--ot-info);
+  --color-info-bg: var(--ot-info-bg);
+  --color-warning: var(--ot-warning);
+  --color-warning-bg: var(--ot-warning-bg);
+  --color-success: var(--ot-success);
+  --color-success-bg: var(--ot-success-bg);
+  --color-danger: var(--ot-danger);
+  --color-danger-bg: var(--ot-danger-bg);
+
+  /* Semantic surfaces. */
+  --color-ot-bg: var(--ot-bg);
+  --color-ot-surface: var(--ot-surface);
+  --color-ot-surface-2: var(--ot-surface-2);
+  --color-ot-border: var(--ot-border);
+  --color-ot-text: var(--ot-text);
+  --color-ot-muted: var(--ot-muted);
+
+  --radius-ot-sm: 8px;
+  --radius-ot-md: 12px;
+  --radius-ot-lg: 16px;
+  --radius-ot-xl: 20px;
+
+  --shadow-ot-sm: var(--ot-shadow-sm);
+  --shadow-ot-md: var(--ot-shadow-md);
+  --shadow-ot-lg: var(--ot-shadow-lg);
+  --shadow-ot-ring: var(--ot-ring);
+
+  --spacing-ot-1: var(--ot-space-1);
+  --spacing-ot-2: var(--ot-space-2);
+  --spacing-ot-3: var(--ot-space-3);
+  --spacing-ot-4: var(--ot-space-4);
+  --spacing-ot-6: var(--ot-space-6);
+  --spacing-ot-8: var(--ot-space-8);
+}
+
+/* Tailwind has no z-index theme namespace, so these are utilities. */
+@utility z-ot-dropdown {
+  z-index: var(--ot-z-dropdown);
+}
+@utility z-ot-modal {
+  z-index: var(--ot-z-modal);
+}
+@utility z-ot-toast {
+  z-index: var(--ot-z-toast);
+}
+
+/*
+ * Tailwind 3's preflight gave buttons a pointer cursor; Tailwind 4 does not.
+ * The components rely on it. :where() keeps the specificity at zero, so any
+ * rule of yours wins.
+ */
+@layer base {
+  :where(button:not(:disabled), [role="button"]:not(:disabled), summary) {
+    cursor: pointer;
+  }
+}

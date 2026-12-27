@@ -46,6 +46,7 @@ function Step({ n, title, last, children }: { n: number; title: string; last?: b
 
 export function GettingStartedPage() {
   const [source, setSource] = useState('github');
+  const [tw, setTw] = useState('3');
   const install = INSTALL[source];
 
   return (
@@ -54,7 +55,7 @@ export function GettingStartedPage() {
         <p className="text-xs font-bold uppercase tracking-wider text-navy-text">Getting started</p>
         <h1 className="mt-1 text-3xl font-extrabold tracking-tight md:text-4xl">From zero to a themed page</h1>
         <p className="mt-2 text-sm text-ot-muted md:text-base">
-          Five steps. You need a React 18+ app that already uses Tailwind 3.
+          Five steps. You need a React 18+ app that already uses Tailwind 3 or 4.
         </p>
       </header>
 
@@ -71,24 +72,55 @@ export function GettingStartedPage() {
         </Step>
 
         <Step n={2} title="Load the tokens">
-          <p>Import the CSS variables once, at the entry of your app, so theme colors exist before anything renders.</p>
+          <p>
+            Import the CSS variables once, at the entry of your app, so theme colors exist before anything renders. (On Tailwind 4 you
+            can import them in your CSS instead, see the next step.)
+          </p>
           <CodeBlock language="tsx" code={`// src/main.tsx\nimport '@omega-os/ui/tokens.css';`} />
         </Step>
 
-        <Step n={3} title="Add the Tailwind preset">
-          <p>
-            The preset gives you the semantic classes (<code className="font-mono text-ot-text">bg-ot-surface</code>,{' '}
-            <code className="font-mono text-ot-text">rounded-ot-md</code>). Include the library in{' '}
-            <code className="font-mono text-ot-text">content</code> so its classes are not purged.
-          </p>
-          <CodeBlock
-            language="js"
-            code={`// tailwind.config.js
+        <Step n={3} title="Connect Tailwind">
+          <Tabs
+            tabs={[
+              { id: '3', label: 'Tailwind 3' },
+              { id: '4', label: 'Tailwind 4' },
+            ]}
+            value={tw}
+            onChange={setTw}
+            label="Tailwind version"
+          />
+          {tw === '3' ? (
+            <>
+              <p>
+                The preset gives you the semantic classes (<code className="font-mono text-ot-text">bg-ot-surface</code>,{' '}
+                <code className="font-mono text-ot-text">rounded-ot-md</code>). Include the library in{' '}
+                <code className="font-mono text-ot-text">content</code> so its classes are not purged.
+              </p>
+              <CodeBlock
+                language="js"
+                code={`// tailwind.config.js
 export default {
   presets: [require('@omega-os/ui/tailwind.preset.js')],
   content: ['./index.html', './src/**/*.{ts,tsx}', './node_modules/@omega-os/ui/dist/**/*.js'],
 };`}
-          />
+              />
+            </>
+          ) : (
+            <>
+              <p>
+                Tailwind 4 has no config file. Import the tokens and the theme next to Tailwind in your CSS entry. The theme file
+                already tells Tailwind to scan the library, and it keeps dark mode on the{' '}
+                <code className="font-mono text-ot-text">.dark</code> class. Same class names as Tailwind 3.
+              </p>
+              <CodeBlock
+                language="css"
+                code={`/* src/index.css */
+@import "tailwindcss";
+@import "@omega-os/ui/tokens.css";
+@import "@omega-os/ui/tailwind.css";`}
+              />
+            </>
+          )}
         </Step>
 
         <Step n={4} title="Render a component">

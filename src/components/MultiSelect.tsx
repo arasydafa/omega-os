@@ -124,7 +124,7 @@ export function MultiSelect({
                     e.stopPropagation();
                     toggle(v);
                   }}
-                  className="rounded-sm outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-white"
+                  className="rounded-[2px] outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <X size={12} aria-hidden />
                 </button>

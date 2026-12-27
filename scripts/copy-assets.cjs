@@ -1,9 +1,9 @@
-// Copies static assets (tokens.css) into dist after tsc emit.
+// Copies static assets (tokens.css, tailwind.css) into dist after tsc emit.
 const fs = require('fs');
 const path = require('path');
 
 const root = __dirname + '/..';
-const files = ['src/tokens.css'];
+const files = ['src/tokens.css', 'src/tailwind.css'];
 
 for (const file of files) {
   const src = path.join(root, file);
