@@ -96,6 +96,8 @@ const [open, setOpen] = useState(false);
       propsRows={[
         { name: 'open', type: 'boolean', defaultValue: '-', desc: 'Controls visibility (exit animation plays on close).' },
         { name: 'onClose', type: '() => void', defaultValue: '-', desc: 'Fired on ESC, overlay click, and the close button.' },
+        { name: 'onOpenChange', type: '(open: boolean) => void', defaultValue: '-', desc: 'Also called with false when it asks to close. The same shape as Popover and Collapsible, handy when you share one handler.' },
+        { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the panel.' },
         { name: 'title', type: 'ReactNode', defaultValue: '-', desc: 'Dialog title, announced to assistive tech.' },
         { name: 'children', type: 'ReactNode', defaultValue: '-', desc: 'Body copy (muted 14px recommended).' },
         { name: 'footer', type: 'ReactNode', defaultValue: '-', desc: 'Right-aligned action row.' },

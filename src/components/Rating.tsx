@@ -24,7 +24,7 @@ export function Rating({
   defaultValue = 0,
   onChange,
   max = 5,
-  label = 'Rating',
+  label,
   readOnly = false,
   disabled = false,
   className = '',
@@ -77,7 +77,7 @@ export function Rating({
     <div
       ref={rootRef}
       role="radiogroup"
-      aria-label={label}
+      aria-label={label ?? m.rating}
       aria-readonly={readOnly || undefined}
       aria-disabled={disabled || undefined}
       onMouseLeave={() => setHover(null)}

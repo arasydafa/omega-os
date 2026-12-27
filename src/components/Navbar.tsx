@@ -19,16 +19,18 @@ export interface NavbarProps {
   links: NavbarLink[];
   /** Right-side actions, e.g. search + New buttons. */
   actions?: ReactNode;
+  /** Accessible name of the links landmark. Defaults to "Primary". */
+  navLabel?: string;
   className?: string;
 }
 
-export function Navbar({ brand, links, actions, className = '' }: NavbarProps) {
+export function Navbar({ brand, links, actions, navLabel = 'Primary', className = '' }: NavbarProps) {
   return (
     <div
       className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-ot-md border border-ot-border bg-ot-bg px-3.5 py-2.5 font-sans ${className}`}
     >
       <div className="flex items-center gap-2">{brand}</div>
-      <nav aria-label="Primary" className="flex flex-wrap items-center gap-1 text-sm">
+      <nav aria-label={navLabel} className="flex flex-wrap items-center gap-1 text-sm">
         {links.map((link, i) => {
           const btn = (
             <button

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { useMessages } from '../messages.js';
 
 export type CopyButtonSize = 'sm' | 'md';
 
@@ -19,6 +20,7 @@ const SIZES: Record<CopyButtonSize, string> = {
 };
 
 export function CopyButton({ text, size = 'sm', onCopy, className = '' }: CopyButtonProps) {
+  const m = useMessages();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -45,7 +47,7 @@ export function CopyButton({ text, size = 'sm', onCopy, className = '' }: CopyBu
     <button
       type="button"
       onClick={() => void copy()}
-      aria-label={copied ? 'Copied' : 'Copy'}
+      aria-label={copied ? m.copied : m.copy}
       className={`grid shrink-0 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text ${SIZES[size]} ${className}`}
     >
       {copied ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}

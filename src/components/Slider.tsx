@@ -1,8 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { forwardRef, useState } from 'react';
+import type { InputHTMLAttributes } from 'react';
+import { useMessages } from '../messages.js';
 
-export interface SliderProps {
+export interface SliderProps
+  extends Omit<
+    InputHTMLAttributes<HTMLInputElement>,
+    'onChange' | 'value' | 'defaultValue' | 'type' | 'min' | 'max' | 'step' | 'disabled' | 'className'
+  > {
   label?: string;
   min?: number;
   max?: number;
@@ -15,18 +21,23 @@ export interface SliderProps {
   className?: string;
 }
 
-export function Slider({
-  label,
-  min = 0,
-  max = 100,
-  step = 1,
-  value,
-  defaultValue,
-  onChange,
-  showValue = true,
-  disabled = false,
-  className = '',
-}: SliderProps) {
+export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
+  {
+    label,
+    min = 0,
+    max = 100,
+    step = 1,
+    value,
+    defaultValue,
+    onChange,
+    showValue = true,
+    disabled = false,
+    className = '',
+    ...rest
+  },
+  ref,
+) {
+  const m = useMessages();
   const [inner, setInner] = useState(defaultValue ?? min);
   const current = value ?? inner;
   return (
@@ -38,8 +49,10 @@ export function Slider({
         </div>
       ) : null}
       <input
+        aria-label={label ?? m.slider}
+        {...rest}
+        ref={ref}
         type="range"
-        aria-label={label ?? 'Slider'}
         min={min}
         max={max}
         step={step}
@@ -54,4 +67,4 @@ export function Slider({
       />
     </div>
   );
-}
+});

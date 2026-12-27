@@ -12,6 +12,10 @@ export type DrawerSide = 'left' | 'right';
 export interface DrawerProps {
   open: boolean;
   onClose: () => void;
+  /** Also called with `false` when the drawer asks to close, the same shape as Popover and Collapsible. */
+  onOpenChange?: (open: boolean) => void;
+  /** Extra classes on the panel. */
+  className?: string;
   title: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
@@ -27,7 +31,21 @@ function focusables(root: HTMLElement): HTMLElement[] {
   );
 }
 
-export function Drawer({ open, onClose, title, children, footer, side = 'right', icon }: DrawerProps) {
+export function Drawer({
+  open,
+  onClose: onCloseProp,
+  onOpenChange,
+  title,
+  children,
+  footer,
+  side = 'right',
+  icon,
+  className = '',
+}: DrawerProps) {
+  const onClose = () => {
+    onCloseProp();
+    onOpenChange?.(false);
+  };
   const m = useMessages();
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -107,7 +125,7 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
         tabIndex={-1}
         className={`absolute inset-y-0 flex w-full max-w-sm flex-col overflow-hidden border-ot-border bg-ot-surface font-sans outline-none shadow-ot-lg ${
           side === 'right' ? 'right-0 border-l' : 'left-0 border-r'
-        } ${closing ? slideOut : slideIn}`}
+        } ${closing ? slideOut : slideIn} ${className}`}
       >
         <div className="flex items-center gap-2 border-b border-ot-border px-4 py-3">
           {icon}

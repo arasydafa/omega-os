@@ -5,6 +5,7 @@ import type { ClipboardEvent, KeyboardEvent, ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { Badge } from './Badge.js';
 import type { BadgeTone } from './Badge.js';
+import { useMessages } from '../messages.js';
 
 export interface TagProps {
   tone?: BadgeTone;
@@ -19,7 +20,8 @@ export interface TagProps {
 }
 
 export function Tag({ tone = 'grey', icon, onRemove, removeLabel, children, className = '' }: TagProps) {
-  const name = removeLabel ?? `Remove ${typeof children === 'string' ? children : 'tag'}`;
+  const m = useMessages();
+  const name = removeLabel ?? m.removeTag(typeof children === 'string' ? children : 'tag');
   return (
     <Badge tone={tone} icon={icon} className={onRemove ? `pe-1.5 ${className}` : className}>
       {children}
@@ -57,11 +59,12 @@ export function TagInput({
   label,
   helper,
   error,
-  placeholder = 'Add a tag',
+  placeholder,
   max,
   disabled = false,
   className = '',
 }: TagInputProps) {
+  const m = useMessages();
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState('');
@@ -123,7 +126,7 @@ export function TagInput({
           onKeyDown={onKeyDown}
           onPaste={onPaste}
           onBlur={() => draft.trim() && add([draft])}
-          placeholder={full ? '' : value.length === 0 ? placeholder : ''}
+          placeholder={full ? '' : value.length === 0 ? (placeholder ?? m.addTag) : ''}
           aria-invalid={error ? true : undefined}
           aria-describedby={error || helper ? `${id}-note` : undefined}
           className="min-w-[8ch] flex-1 bg-transparent px-1 text-sm text-ot-text outline-none placeholder:text-ot-muted"

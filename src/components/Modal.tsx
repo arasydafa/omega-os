@@ -12,6 +12,10 @@ export type ModalSize = 'sm' | 'md' | 'lg' | 'xl';
 export interface ModalProps {
   open: boolean;
   onClose: () => void;
+  /** Also called with `false` when the modal asks to close, the same shape as Popover and Collapsible. */
+  onOpenChange?: (open: boolean) => void;
+  /** Extra classes on the panel. */
+  className?: string;
   title: ReactNode;
   children: ReactNode;
   /** Right-aligned footer actions, e.g. Cancel + Delete buttons. */
@@ -43,7 +47,9 @@ function focusables(root: HTMLElement): HTMLElement[] {
 
 export function Modal({
   open,
-  onClose,
+  onClose: onCloseProp,
+  onOpenChange,
+  className = '',
   title,
   children,
   footer,
@@ -56,6 +62,10 @@ export function Modal({
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const prevFocus = useRef<Element | null>(null);
+  const onClose = () => {
+    onCloseProp();
+    onOpenChange?.(false);
+  };
   // Latest onClose without making the focus effect depend on its identity.
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -128,7 +138,7 @@ export function Modal({
         tabIndex={-1}
         className={`w-full ${MODAL_WIDTH[size]} rounded-ot-lg border border-ot-border bg-ot-surface font-sans outline-none shadow-ot-lg ${
           closing ? 'ot-anim-pop-out' : 'ot-anim-pop-in'
-        }`}
+        } ${className}`}
       >
         <div className="flex items-center gap-2 border-b border-ot-border px-4 py-3">
           {icon}

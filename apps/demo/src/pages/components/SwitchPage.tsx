@@ -39,6 +39,9 @@ const [notify, setNotify] = useState(false);
       propsRows={[
         { name: 'checked', type: 'boolean', defaultValue: '-', desc: 'On or off for controlled use. Omit it to let Switch keep its own state.' },
         { name: 'defaultChecked', type: 'boolean', defaultValue: 'false', desc: 'Initial state when uncontrolled.' },
+        { name: 'name', type: 'string', defaultValue: '-', desc: 'With a plain form: a hidden input with this name is submitted while the switch is on.' },
+        { name: 'value', type: 'string', defaultValue: "'on'", desc: 'Value of that hidden input.' },
+        { name: 'ref and other button props', type: 'ref, id, aria-*, data-*', defaultValue: '-', desc: 'Forwarded to the switch button. Give it aria-label when there is no label.' },
         { name: 'onChange', type: '(checked) => void', defaultValue: '-', desc: 'Fires with the next state.' },
         { name: 'label', type: 'ReactNode', defaultValue: '-', desc: 'Setting name beside the switch.' },
         { name: 'disabled', type: 'boolean', defaultValue: 'false', desc: 'Locked state.' },

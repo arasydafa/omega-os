@@ -49,6 +49,7 @@ export function RadioPage() {
       propsRows={[
         { name: 'label', type: 'ReactNode', defaultValue: '-', desc: 'Choice label. Clicking it selects the option.' },
         { name: 'description', type: 'ReactNode', defaultValue: '-', desc: 'Helper line under the label.' },
+        { name: 'onCheckedChange', type: '(checked: boolean) => void', defaultValue: '-', desc: 'Receives the new state, the same shape as Switch onChange. onChange still gets the event.' },
         { name: 'name', type: 'string', defaultValue: '-', desc: 'Groups options so exactly one wins.' },
         { name: 'checked / defaultChecked', type: 'boolean', defaultValue: '-', desc: 'Controlled or uncontrolled state.' },
         { name: 'onChange', type: '(e) => void', defaultValue: '-', desc: 'Native radio change event.' },

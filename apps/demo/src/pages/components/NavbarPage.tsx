@@ -62,6 +62,7 @@ export function NavbarPage() {
         { name: 'brand', type: 'ReactNode', defaultValue: '-', desc: 'Logo plus product name slot.' },
         { name: 'links', type: 'NavbarLink[]', defaultValue: '-', desc: 'Links: label, active, onClick, icon, children.' },
         { name: 'actions', type: 'ReactNode', defaultValue: '-', desc: 'Right-side actions, e.g. search plus New.' },
+        { name: 'navLabel', type: 'string', defaultValue: "'Primary'", desc: 'Accessible name of the links landmark. Translate it here.' },
         { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the bar.' },
       ]}
       rules={[
