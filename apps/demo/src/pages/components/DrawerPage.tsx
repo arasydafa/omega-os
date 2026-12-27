@@ -67,6 +67,9 @@ const [open, setOpen] = useState(false);
         { name: 'children', type: 'ReactNode', defaultValue: '-', desc: 'Panel body.' },
         { name: 'footer', type: 'ReactNode', defaultValue: '-', desc: 'Sticky action row.' },
         { name: 'side', type: "'left' | 'right'", defaultValue: "'right'", desc: 'Screen edge.' },
+        { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", desc: 'Panel width: 320, 384 or 512px.' },
+        { name: 'initialFocusRef', type: 'RefObject<HTMLElement>', defaultValue: '-', desc: 'Element to focus on open instead of the panel.' },
+        { name: 'role', type: "'dialog' | 'alertdialog'", defaultValue: "'dialog'", desc: 'Use alertdialog when the drawer demands a decision.' },
         { name: 'icon', type: 'ReactNode', defaultValue: '-', desc: 'Leading title icon.' },
       ]}
       rules={[

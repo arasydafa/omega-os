@@ -15,16 +15,21 @@ export interface AccordionProps {
   items: AccordionItemDef[];
   /** Single allows one open panel, multiple allows many. Defaults to single. */
   mode?: 'single' | 'multiple';
+  /** Controlled: the ids of the open panels. Omit it (and use `defaultValue` or item `defaultOpen`) for an uncontrolled accordion. */
+  value?: string[];
+  /** Initial open ids when uncontrolled. Takes precedence over item `defaultOpen`. */
+  defaultValue?: string[];
   onChange?: (openIds: string[]) => void;
   className?: string;
 }
 
-export function Accordion({ items, mode = 'single', onChange, className = '' }: AccordionProps) {
-  const [open, setOpen] = useState<string[]>(() => items.filter((i) => i.defaultOpen).map((i) => i.id));
+export function Accordion({ items, mode = 'single', value, defaultValue, onChange, className = '' }: AccordionProps) {
+  const [inner, setInner] = useState<string[]>(() => defaultValue ?? items.filter((i) => i.defaultOpen).map((i) => i.id));
+  const open = value ?? inner;
   const headerRefs = useRef(new Map<string, HTMLButtonElement>());
 
   const apply = (next: string[]) => {
-    setOpen(next);
+    if (value === undefined) setInner(next);
     onChange?.(next);
   };
 

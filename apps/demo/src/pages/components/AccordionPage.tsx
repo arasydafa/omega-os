@@ -52,6 +52,8 @@ export function AccordionPage() {
       propsRows={[
         { name: 'items', type: 'AccordionItemDef[]', defaultValue: '-', desc: 'Panels: id, title, content, optional defaultOpen.' },
         { name: 'mode', type: "'single' | 'multiple'", defaultValue: "'single'", desc: 'One open panel or many.' },
+        { name: 'value', type: 'string[]', defaultValue: '-', desc: 'Controlled: the ids of the open panels. Omit it for an uncontrolled accordion.' },
+        { name: 'defaultValue', type: 'string[]', defaultValue: '-', desc: 'Open ids at first render when uncontrolled. Wins over item defaultOpen.' },
         { name: 'onChange', type: '(openIds) => void', defaultValue: '-', desc: 'Fires with the open panel ids.' },
         { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the stack.' },
       ]}

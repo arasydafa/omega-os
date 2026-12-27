@@ -6,6 +6,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `Accordion`: `value` / `defaultValue` (open ids) for controlled and uncontrolled use.
+- `Table`: `onSortChange` and `onFilterChange`; `onSort` and `onFilter` still work and are marked deprecated. `TableColumn.key` autocompletes the row's fields.
+- `Drawer`: `size` (`sm`, `md`, `lg`), `initialFocusRef` and `role`, the same as `Modal`. `SegmentedControlSize` is exported.
 - `Checkbox` and `Radio`: `onCheckedChange(checked)`, the same shape as `Switch`'s `onChange` (`onChange` still gets the event).
 - `Switch`: forwards its ref and native button attributes (`id`, `aria-*`, `data-*`), and with `name` (and `value`) submits through a plain form. `Slider` forwards its ref and input attributes (`name`, `id`, `aria-*`).
 - `Modal` and `Drawer`: `className` for the panel and `onOpenChange(false)`, the shape `Popover` and `Collapsible` already use.

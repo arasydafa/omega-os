@@ -18,6 +18,9 @@ import { MessagesProvider } from '../messages.js';
 import { Pagination } from './Pagination.js';
 import { Rating } from './Rating.js';
 import { Slider } from './Slider.js';
+import { Accordion } from './Accordion.js';
+import { Drawer } from './Drawer.js';
+import { Table } from './Table.js';
 
 describe('refs', () => {
   it('forwards refs to the DOM elements', () => {
@@ -295,5 +298,63 @@ describe('API consistency additions', () => {
     expect(screen.getByRole('radiogroup', { name: 'Valoración' })).toBeInTheDocument();
     expect(screen.getByText('Ant.')).toBeInTheDocument();
     expect(screen.getByText('Sig.')).toBeInTheDocument();
+  });
+});
+
+describe('vocabulary additions', () => {
+  it('Accordion can be controlled with value and defaultValue', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const items = [{ id: 'a', title: 'A', content: 'Body A' }, { id: 'b', title: 'B', content: 'Body B' }];
+    const { rerender } = render(<Accordion items={items} value={['a']} onChange={onChange} />);
+    const open = (name: string) => screen.getByRole('button', { name }).getAttribute('aria-expanded');
+    expect(open('A')).toBe('true');
+    await user.click(screen.getByRole('button', { name: 'B' }));
+    expect(onChange).toHaveBeenLastCalledWith(['b']);
+    expect([open('A'), open('B')]).toEqual(['true', 'false']); // stays as the parent says
+    rerender(<Accordion items={items} value={['b']} onChange={onChange} />);
+    expect([open('A'), open('B')]).toEqual(['false', 'true']);
+    rerender(<Accordion key="u" items={items} defaultValue={['b']} />);
+    expect(open('B')).toBe('true');
+  });
+
+  it('Table calls onSortChange and onFilterChange as well as the deprecated names', async () => {
+    const user = userEvent.setup();
+    const a = vi.fn();
+    const b = vi.fn();
+    const f1 = vi.fn();
+    const f2 = vi.fn();
+    render(
+      <Table
+        columns={[{ key: 'name', header: 'Name', sortable: true }]}
+        rows={[{ id: '1', name: 'x' }]}
+        keyOf={(r) => r.id}
+        filterable
+        onSort={a}
+        onSortChange={b}
+        onFilter={f1}
+        onFilterChange={f2}
+      />,
+    );
+    await user.click(screen.getByRole('button', { name: /Name/ }));
+    expect(a).toHaveBeenCalledWith('name', 'asc');
+    expect(b).toHaveBeenCalledWith('name', 'asc');
+    await user.type(screen.getByRole('searchbox'), 'q');
+    expect(f1).toHaveBeenLastCalledWith('q');
+    expect(f2).toHaveBeenLastCalledWith('q');
+  });
+
+  it('Drawer takes a size, a role and an initial focus target', () => {
+    const ref = { current: null as HTMLButtonElement | null };
+    render(
+      <Drawer open onClose={() => undefined} title="T" size="lg" role="alertdialog" initialFocusRef={ref}>
+        <button type="button" ref={(el) => void (ref.current = el)}>
+          Safe
+        </button>
+      </Drawer>,
+    );
+    const dialog = screen.getByRole('alertdialog');
+    expect(dialog.className).toContain('max-w-lg');
+    expect(screen.getByRole('button', { name: 'Safe' })).toHaveFocus();
   });
 });
