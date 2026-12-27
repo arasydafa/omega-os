@@ -113,7 +113,7 @@ export function TimePicker({
     const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="option"]:not(:disabled)'));
     if (items.length === 0) return;
     const at = items.indexOf(document.activeElement as HTMLElement);
-    let next = at;
+    let next: number;
     if (e.key === 'ArrowDown') next = Math.min(at + 1, items.length - 1);
     else if (e.key === 'ArrowUp') next = Math.max(at - 1, 0);
     else if (e.key === 'Home') next = 0;
