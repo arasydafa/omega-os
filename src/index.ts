@@ -105,6 +105,8 @@ export { VirtualList } from './components/VirtualList.js';
 export type { VirtualListProps } from './components/VirtualList.js';
 export { ResizablePanels } from './components/ResizablePanels.js';
 export type { ResizablePanel, ResizablePanelsProps } from './components/ResizablePanels.js';
+export { SortableList } from './components/SortableList.js';
+export type { SortableItem, SortableListProps } from './components/SortableList.js';
 
 export { Tag, TagInput } from './components/Tag.js';
 export type { TagInputProps, TagProps } from './components/Tag.js';

@@ -65,6 +65,12 @@ export interface Messages {
   zoomIn: string;
   zoomOut: string;
   resetView: string;
+  // Sortable list
+  reorder: (name: string) => string;
+  sortGrabbed: (name: string, pos: number, count: number) => string;
+  sortMoved: (name: string, pos: number, count: number) => string;
+  sortDropped: (name: string, pos: number, count: number) => string;
+  sortCancelled: (name: string) => string;
 }
 
 export const defaultMessages: Messages = {
@@ -120,6 +126,11 @@ export const defaultMessages: Messages = {
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
   resetView: 'Reset view',
+  reorder: (name) => `Reorder ${name}`,
+  sortGrabbed: (name, pos, count) => `${name} grabbed, position ${pos} of ${count}. Use arrow keys to move, Space to drop, Escape to cancel.`,
+  sortMoved: (name, pos, count) => `${name} moved to position ${pos} of ${count}`,
+  sortDropped: (name, pos, count) => `${name} dropped at position ${pos} of ${count}`,
+  sortCancelled: (name) => `${name} returned to its original position`,
 };
 
 const MessagesContext = createContext<Messages>(defaultMessages);
