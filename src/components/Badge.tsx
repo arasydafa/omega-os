@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 
 export type BadgeTone = 'navy' | 'grey' | 'info' | 'warning' | 'success' | 'danger';
 
-export interface BadgeProps {
+export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;
   /** Leading icon (12px). Use lucide-react, never emoji. */
   icon?: ReactNode;
@@ -19,9 +19,10 @@ const TONES: Record<BadgeTone, string> = {
   danger: 'bg-danger-bg text-danger',
 };
 
-export function Badge({ tone = 'grey', icon, children, className = '' }: BadgeProps) {
+export function Badge({ tone = 'grey', icon, children, className = '', ...rest }: BadgeProps) {
   return (
     <span
+      {...rest}
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border border-transparent font-sans ${TONES[tone]} ${className}`}
     >
       {icon}

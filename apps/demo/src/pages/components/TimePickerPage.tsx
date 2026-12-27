@@ -50,6 +50,7 @@ export function TimePickerPage() {
         { name: 'defaultValue', type: 'string | null', defaultValue: 'null', desc: 'Initial time when uncontrolled.' },
         { name: 'onChange', type: '(time: string | null) => void', defaultValue: '-', desc: 'Called when a full time is chosen or cleared.' },
         { name: 'label', type: 'string', defaultValue: '-', desc: 'Label above the field.' },
+        { name: 'name', type: 'string', defaultValue: '-', desc: 'Submits the time (HH:mm) through a plain form.' },
         { name: 'helper', type: 'string', defaultValue: '-', desc: 'Muted text below the field.' },
         { name: 'error', type: 'string', defaultValue: '-', desc: 'Error text. Replaces the helper.' },
         { name: 'minuteStep', type: '1 | 5 | 10 | 15 | 30', defaultValue: '5', desc: 'Interval of the minutes column.' },

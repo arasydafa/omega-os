@@ -4,8 +4,11 @@ import { useMessages } from '../messages.js';
 import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Minus, Plus } from 'lucide-react';
+import { FormValue } from './FormValue.js';
 
 export interface NumberInputProps {
+  /** Submits the number through a plain form. */
+  name?: string;
   value?: number | null;
   defaultValue?: number | null;
   onChange?: (value: number | null) => void;
@@ -25,6 +28,7 @@ const clamp = (n: number, min?: number, max?: number) =>
 
 /** A number field with stepper buttons. Keeps what you type until blur, then clamps to min and max. */
 export function NumberInput({
+  name,
   value,
   defaultValue = null,
   onChange,
@@ -82,51 +86,54 @@ export function NumberInput({
     'grid h-full w-9 shrink-0 place-items-center text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text disabled:cursor-not-allowed disabled:opacity-40';
 
   return (
-    <div className={className}>
-      {label ? (
-        <label htmlFor={id} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
-          {label}
-        </label>
-      ) : null}
-      <div
-        className={`flex h-10 overflow-hidden rounded-ot-md border bg-ot-bg font-sans focus-within:shadow-ot-ring ${
-          error ? 'border-danger' : 'border-ot-border focus-within:border-navy'
-        } ${disabled ? 'opacity-50' : ''}`}
-      >
-        <button type="button" aria-label={m.decrease} tabIndex={-1} disabled={disabled || atMin} onClick={() => bump(-1)} className={`${btn} border-e border-ot-border`}>
-          <Minus size={14} aria-hidden />
-        </button>
-        <input
-          id={id}
-          type="text"
-          inputMode="decimal"
-          role="spinbutton"
-          aria-valuenow={current ?? undefined}
-          aria-valuemin={min}
-          aria-valuemax={max}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error || helper ? messageId : undefined}
-          value={shown}
-          placeholder={placeholder}
-          disabled={disabled}
-          onChange={(e) => setDraft(e.target.value)}
-          onBlur={onBlur}
-          onKeyDown={onKeyDown}
-          className="min-w-0 flex-1 bg-transparent px-2 text-center text-sm text-ot-text outline-none placeholder:text-ot-muted"
-        />
-        <button type="button" aria-label={m.increase} tabIndex={-1} disabled={disabled || atMax} onClick={() => bump(1)} className={`${btn} border-s border-ot-border`}>
-          <Plus size={14} aria-hidden />
-        </button>
+    <>
+      <div className={className}>
+        {label ? (
+          <label htmlFor={id} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
+            {label}
+          </label>
+        ) : null}
+        <div
+          className={`flex h-10 overflow-hidden rounded-ot-md border bg-ot-bg font-sans focus-within:shadow-ot-ring ${
+            error ? 'border-danger' : 'border-ot-border focus-within:border-navy'
+          } ${disabled ? 'opacity-50' : ''}`}
+        >
+          <button type="button" aria-label={m.decrease} tabIndex={-1} disabled={disabled || atMin} onClick={() => bump(-1)} className={`${btn} border-e border-ot-border`}>
+            <Minus size={14} aria-hidden />
+          </button>
+          <input
+            id={id}
+            type="text"
+            inputMode="decimal"
+            role="spinbutton"
+            aria-valuenow={current ?? undefined}
+            aria-valuemin={min}
+            aria-valuemax={max}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error || helper ? messageId : undefined}
+            value={shown}
+            placeholder={placeholder}
+            disabled={disabled}
+            onChange={(e) => setDraft(e.target.value)}
+            onBlur={onBlur}
+            onKeyDown={onKeyDown}
+            className="min-w-0 flex-1 bg-transparent px-2 text-center text-sm text-ot-text outline-none placeholder:text-ot-muted"
+          />
+          <button type="button" aria-label={m.increase} tabIndex={-1} disabled={disabled || atMax} onClick={() => bump(1)} className={`${btn} border-s border-ot-border`}>
+            <Plus size={14} aria-hidden />
+          </button>
+        </div>
+        {error ? (
+          <p id={messageId} role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
+            {error}
+          </p>
+        ) : helper ? (
+          <p id={messageId} className="mt-1.5 font-sans text-[13px] text-ot-muted">
+            {helper}
+          </p>
+        ) : null}
       </div>
-      {error ? (
-        <p id={messageId} role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
-          {error}
-        </p>
-      ) : helper ? (
-        <p id={messageId} className="mt-1.5 font-sans text-[13px] text-ot-muted">
-          {helper}
-        </p>
-      ) : null}
-    </div>
+      <FormValue name={name} value={current === null ? null : String(current)} />
+    </>
   );
 }

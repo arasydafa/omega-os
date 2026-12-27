@@ -21,6 +21,8 @@ export interface DropdownProps {
   trigger: ReactNode;
   items: DropdownItemDef[];
   label?: string;
+  /** Extra classes on the menu panel. */
+  className?: string;
 }
 
 function ItemRow({
@@ -85,7 +87,7 @@ function ItemRow({
   );
 }
 
-export function Dropdown({ trigger, items, label }: DropdownProps) {
+export function Dropdown({ trigger, items, label, className = '' }: DropdownProps) {
   const [open, setOpen] = useState(false);
   const [rendered, setRendered] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -177,7 +179,7 @@ export function Dropdown({ trigger, items, label }: DropdownProps) {
           onKeyDown={onMenuKeyDown}
           className={`absolute start-0 top-[calc(100%+8px)] z-ot-dropdown grid min-w-[220px] gap-0.5 rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md ${
             closing ? 'ot-anim-pop-out' : 'ot-anim-pop-in'
-          }`}
+          } ${className}`}
         >
           {items.map((item, i) => (
             <ItemRow

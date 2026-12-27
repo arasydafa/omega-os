@@ -53,6 +53,7 @@ export function NumberInputPage() {
         { name: 'max', type: 'number', defaultValue: '-', desc: 'Highest allowed value.' },
         { name: 'step', type: 'number', defaultValue: '1', desc: 'Amount per button press or arrow key.' },
         { name: 'label', type: 'ReactNode', defaultValue: '-', desc: 'Label above the field.' },
+        { name: 'name', type: 'string', defaultValue: '-', desc: 'Submits the number through a plain form.' },
         { name: 'helper', type: 'ReactNode', defaultValue: '-', desc: 'Muted text below the field.' },
         { name: 'error', type: 'ReactNode', defaultValue: '-', desc: 'Error text. Replaces the helper.' },
         { name: 'placeholder', type: 'string', defaultValue: '-', desc: 'Shown when empty.' },

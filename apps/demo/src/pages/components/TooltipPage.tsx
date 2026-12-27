@@ -62,6 +62,7 @@ export function TooltipPage() {
         { name: 'children', type: 'ReactNode', defaultValue: '-', desc: 'Trigger element.' },
         { name: 'position', type: "'top' | 'bottom' | 'left' | 'right'", defaultValue: "'top'", desc: 'Hint side.' },
         { name: 'delay', type: 'number', defaultValue: '200', desc: 'Show delay in ms.' },
+        { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the bubble.' },
       ]}
       rules={[
         'Hints explain icons and abbreviations. Critical info lives in copy.',

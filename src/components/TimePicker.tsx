@@ -5,8 +5,11 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Clock, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
+import { FormValue } from './FormValue.js';
 
 export interface TimePickerProps {
+  /** Submits the time (HH:mm) through a plain form. */
+  name?: string;
   /** 24-hour time, HH:mm. */
   value?: string | null;
   defaultValue?: string | null;
@@ -39,6 +42,7 @@ const minutesOf = (s: string | undefined) => {
 };
 
 export function TimePicker({
+  name,
   value,
   defaultValue = null,
   onChange,
@@ -141,91 +145,94 @@ export function TimePicker({
     }`;
 
   return (
-    <div ref={rootRef} className={className}>
-      {label ? (
-        <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
-          {label}
-        </label>
-      ) : null}
-      <div className="relative">
-        <input
-          id={fieldId}
-          readOnly
-          value={current ?? ''}
-          placeholder={placeholder}
-          disabled={disabled}
-          onFocus={() => !disabled && setOpen(true)}
-          onClick={() => !disabled && setOpen(true)}
-          aria-invalid={error ? true : undefined}
-          aria-haspopup="dialog"
-          className={`[unicode-bidi:plaintext] h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-mono text-sm text-ot-text outline-none transition-shadow placeholder:font-sans placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
-            error ? 'border-danger focus:border-danger' : 'border-ot-border'
-          } disabled:cursor-not-allowed disabled:opacity-50`}
-        />
-        <span className="pointer-events-none absolute end-10 top-1/2 -translate-y-1/2 text-ot-muted">
-          <Clock size={16} aria-hidden />
-        </span>
-        {current && !disabled ? (
-          <button
-            type="button"
-            aria-label={m.clearTime}
-            onClick={() => {
-              commit(null);
-              setDraftH(null);
-            }}
-            className="absolute end-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
-          >
-            <X size={15} aria-hidden />
-          </button>
+    <>
+      <div ref={rootRef} className={className}>
+        {label ? (
+          <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
+            {label}
+          </label>
         ) : null}
-        {open && !disabled ? (
-          <div
-            role="dialog"
-            aria-label={label ?? m.chooseTime}
-            className="ot-anim-pop-in absolute start-0 top-[calc(100%+8px)] z-ot-dropdown flex gap-2 rounded-ot-md border border-ot-border bg-ot-surface p-2 shadow-ot-md"
-          >
-            {col(
-              m.hour,
-              hours.map((h) => (
-                <button
-                  key={h}
-                  type="button"
-                  role="option"
-                  aria-selected={activeH === h}
-                  disabled={hourBlocked(h)}
-                  onClick={() => pickHour(h)}
-                  className={optionClass(activeH === h)}
-                >
-                  {pad(h)}
-                </button>
-              )),
-            )}
-            {col(
-              m.minute,
-              minutes.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  role="option"
-                  aria-selected={parsed?.m === m && (draftH === null || draftH === parsed?.h)}
-                  disabled={minuteBlocked(activeH ?? 0, m)}
-                  onClick={() => pickMinute(m)}
-                  className={optionClass(parsed?.m === m && (draftH === null || draftH === parsed?.h))}
-                >
-                  {pad(m)}
-                </button>
-              )),
-            )}
-          </div>
+        <div className="relative">
+          <input
+            id={fieldId}
+            readOnly
+            value={current ?? ''}
+            placeholder={placeholder}
+            disabled={disabled}
+            onFocus={() => !disabled && setOpen(true)}
+            onClick={() => !disabled && setOpen(true)}
+            aria-invalid={error ? true : undefined}
+            aria-haspopup="dialog"
+            className={`[unicode-bidi:plaintext] h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-mono text-sm text-ot-text outline-none transition-shadow placeholder:font-sans placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
+              error ? 'border-danger focus:border-danger' : 'border-ot-border'
+            } disabled:cursor-not-allowed disabled:opacity-50`}
+          />
+          <span className="pointer-events-none absolute end-10 top-1/2 -translate-y-1/2 text-ot-muted">
+            <Clock size={16} aria-hidden />
+          </span>
+          {current && !disabled ? (
+            <button
+              type="button"
+              aria-label={m.clearTime}
+              onClick={() => {
+                commit(null);
+                setDraftH(null);
+              }}
+              className="absolute end-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+            >
+              <X size={15} aria-hidden />
+            </button>
+          ) : null}
+          {open && !disabled ? (
+            <div
+              role="dialog"
+              aria-label={label ?? m.chooseTime}
+              className="ot-anim-pop-in absolute start-0 top-[calc(100%+8px)] z-ot-dropdown flex gap-2 rounded-ot-md border border-ot-border bg-ot-surface p-2 shadow-ot-md"
+            >
+              {col(
+                m.hour,
+                hours.map((h) => (
+                  <button
+                    key={h}
+                    type="button"
+                    role="option"
+                    aria-selected={activeH === h}
+                    disabled={hourBlocked(h)}
+                    onClick={() => pickHour(h)}
+                    className={optionClass(activeH === h)}
+                  >
+                    {pad(h)}
+                  </button>
+                )),
+              )}
+              {col(
+                m.minute,
+                minutes.map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    role="option"
+                    aria-selected={parsed?.m === m && (draftH === null || draftH === parsed?.h)}
+                    disabled={minuteBlocked(activeH ?? 0, m)}
+                    onClick={() => pickMinute(m)}
+                    className={optionClass(parsed?.m === m && (draftH === null || draftH === parsed?.h))}
+                  >
+                    {pad(m)}
+                  </button>
+                )),
+              )}
+            </div>
+          ) : null}
+        </div>
+        {error ? (
+          <p role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
+            {error}
+          </p>
+        ) : helper ? (
+          <p className="mt-1.5 font-sans text-[13px] text-ot-muted">{helper}</p>
         ) : null}
       </div>
-      {error ? (
-        <p role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
-          {error}
-        </p>
-      ) : helper ? (
-        <p className="mt-1.5 font-sans text-[13px] text-ot-muted">{helper}</p>
-      ) : null}
-    </div>
+      <FormValue name={name} value={current} />
+    </>
   );
 }

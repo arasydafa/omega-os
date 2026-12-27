@@ -3,8 +3,11 @@
 import { useId, useRef, useState } from 'react';
 import type { ClipboardEvent, KeyboardEvent } from 'react';
 import { useMessages } from '../messages.js';
+import { FormValue } from './FormValue.js';
 
 export interface OtpInputProps {
+  /** Submits the code through a plain form. */
+  name?: string;
   /** Number of boxes. Defaults to 6. */
   length?: number;
   value?: string;
@@ -23,6 +26,7 @@ export interface OtpInputProps {
 
 /** A one-time-code field: one box per character, with paste and auto-advance. */
 export function OtpInput({
+  name,
   length = 6,
   value,
   defaultValue = '',
@@ -93,51 +97,54 @@ export function OtpInput({
   };
 
   return (
-    <div className={className}>
-      <div role="group" aria-label={label} aria-describedby={error || helper ? messageId : undefined}>
-        <p className="mb-1.5 font-sans text-[13px] font-semibold text-ot-text" aria-hidden>
-          {label}
-        </p>
-        <div dir="ltr" className="flex gap-2">
-          {Array.from({ length }, (_, i) => (
-            <input
-              key={i}
-              ref={(el) => {
-                refs.current[i] = el;
-              }}
-              inputMode="numeric"
-              autoComplete={i === 0 ? 'one-time-code' : 'off'}
-              maxLength={1}
-              disabled={disabled}
-              aria-label={m.otpDigit(i + 1, length)}
-              aria-invalid={error ? true : undefined}
-              value={current[i] && current[i] !== ' ' ? current[i] : ''}
-              onChange={(e) => {
-                const ch = e.target.value.slice(-1);
-                if (!ch) return;
-                if (!pattern.test(ch)) return;
-                setChar(i, ch);
-                if (i < length - 1) focusAt(i + 1);
-              }}
-              onKeyDown={(e) => onKeyDown(e, i)}
-              onPaste={(e) => onPaste(e, i)}
-              onFocus={(e) => e.currentTarget.select()}
-              className={`h-11 w-10 rounded-ot-md border bg-ot-bg text-center font-mono text-base text-ot-text outline-none transition-shadow focus:border-navy focus:shadow-ot-ring disabled:cursor-not-allowed disabled:opacity-50 ${
-                error ? 'border-danger focus:border-danger' : 'border-ot-border'
-              }`}
-            />
-          ))}
+    <>
+      <div className={className}>
+        <div role="group" aria-label={label} aria-describedby={error || helper ? messageId : undefined}>
+          <p className="mb-1.5 font-sans text-[13px] font-semibold text-ot-text" aria-hidden>
+            {label}
+          </p>
+          <div dir="ltr" className="flex gap-2">
+            {Array.from({ length }, (_, i) => (
+              <input
+                key={i}
+                ref={(el) => {
+                  refs.current[i] = el;
+                }}
+                inputMode="numeric"
+                autoComplete={i === 0 ? 'one-time-code' : 'off'}
+                maxLength={1}
+                disabled={disabled}
+                aria-label={m.otpDigit(i + 1, length)}
+                aria-invalid={error ? true : undefined}
+                value={current[i] && current[i] !== ' ' ? current[i] : ''}
+                onChange={(e) => {
+                  const ch = e.target.value.slice(-1);
+                  if (!ch) return;
+                  if (!pattern.test(ch)) return;
+                  setChar(i, ch);
+                  if (i < length - 1) focusAt(i + 1);
+                }}
+                onKeyDown={(e) => onKeyDown(e, i)}
+                onPaste={(e) => onPaste(e, i)}
+                onFocus={(e) => e.currentTarget.select()}
+                className={`h-11 w-10 rounded-ot-md border bg-ot-bg text-center font-mono text-base text-ot-text outline-none transition-shadow focus:border-navy focus:shadow-ot-ring disabled:cursor-not-allowed disabled:opacity-50 ${
+                  error ? 'border-danger focus:border-danger' : 'border-ot-border'
+                }`}
+              />
+            ))}
+          </div>
         </div>
+        {error ? (
+          <p id={messageId} role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
+            {error}
+          </p>
+        ) : helper ? (
+          <p id={messageId} className="mt-1.5 font-sans text-[13px] text-ot-muted">
+            {helper}
+          </p>
+        ) : null}
       </div>
-      {error ? (
-        <p id={messageId} role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
-          {error}
-        </p>
-      ) : helper ? (
-        <p id={messageId} className="mt-1.5 font-sans text-[13px] text-ot-muted">
-          {helper}
-        </p>
-      ) : null}
-    </div>
+      <FormValue name={name} value={current.replace(/ /g, '')} />
+    </>
   );
 }

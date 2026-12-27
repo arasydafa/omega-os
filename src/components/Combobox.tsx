@@ -4,6 +4,7 @@ import { useMessages } from '../messages.js';
 import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
+import { FormValue } from './FormValue.js';
 
 export interface ComboboxOption {
   value: string;
@@ -11,6 +12,8 @@ export interface ComboboxOption {
 }
 
 export interface ComboboxProps {
+  /** Submits the selected value through a plain form (hidden input). */
+  name?: string;
   options: ComboboxOption[];
   value?: string | null;
   defaultValue?: string | null;
@@ -24,6 +27,7 @@ export interface ComboboxProps {
 }
 
 export function Combobox({
+  name,
   options,
   value,
   defaultValue = null,
@@ -90,97 +94,100 @@ export function Combobox({
   };
 
   return (
-    <div
-      ref={rootRef}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) close();
-      }}
-      className={className}
-    >
-      {label ? (
-        <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
-          {label}
-        </label>
-      ) : null}
-      <div className="relative">
-        <input
-          id={fieldId}
-          role="combobox"
-          aria-expanded={open && !disabled && filtered.length > 0}
-          aria-autocomplete="list"
-          aria-controls={open && !disabled && filtered.length > 0 ? listId : undefined}
-          aria-activedescendant={open && !disabled && filtered.length > 0 ? optionId(highlight) : undefined}
-          aria-describedby={error || helper ? messageId : undefined}
-          autoComplete="off"
-          value={open ? query : (selected?.label ?? '')}
-          placeholder={placeholder}
-          disabled={disabled}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setHighlight(0);
-            setOpen(true);
-          }}
-          onFocus={() => {
-            if (!disabled) setOpen(true);
-          }}
-          onKeyDown={onKeyDown}
-          aria-invalid={error ? true : undefined}
-          className={`h-10 w-full rounded-ot-md border bg-ot-bg pe-9 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
-            error ? 'border-danger focus:border-danger' : 'border-ot-border'
-          } px-3 disabled:cursor-not-allowed disabled:opacity-50`}
-        />
-        <ChevronDown
-          size={16}
-          aria-hidden
-          className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ot-muted"
-        />
-        {open && !disabled && filtered.length === 0 ? (
-          <div
-            role="status"
-            className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown rounded-ot-md border border-ot-border bg-ot-surface px-4 py-3 font-sans text-sm text-ot-muted shadow-ot-md"
-          >
-            {m.noMatches}
-          </div>
+    <>
+      <div
+        ref={rootRef}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) close();
+        }}
+        className={className}
+      >
+        {label ? (
+          <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
+            {label}
+          </label>
         ) : null}
-        {open && !disabled && filtered.length > 0 ? (
-          <ul
-            id={listId}
-            role="listbox"
-            aria-label={typeof label === 'string' ? label : m.options}
-            className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown grid max-h-56 gap-0.5 overflow-y-auto rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md"
-          >
-            {filtered.map((o, i) => (
-              <li key={o.value} role="presentation">
-                <button
-                  id={optionId(i)}
-                  type="button"
-                  tabIndex={-1}
-                  role="option"
-                  aria-selected={current === o.value}
-                  onMouseEnter={() => setHighlight(i)}
-                  onClick={() => pick(o.value)}
-                  className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-start font-sans text-sm transition-colors ${
-                    i === highlight ? 'bg-ot-surface-2 text-ot-text' : 'text-ot-muted'
-                  } ${current === o.value ? 'font-semibold text-navy-text' : ''}`}
-                >
-                  <span className="min-w-0 flex-1 truncate">{o.label}</span>
-                  {current === o.value ? <Check size={14} aria-hidden className="shrink-0" /> : null}
-                </button>
-              </li>
-            ))}
-          </ul>
+        <div className="relative">
+          <input
+            id={fieldId}
+            role="combobox"
+            aria-expanded={open && !disabled && filtered.length > 0}
+            aria-autocomplete="list"
+            aria-controls={open && !disabled && filtered.length > 0 ? listId : undefined}
+            aria-activedescendant={open && !disabled && filtered.length > 0 ? optionId(highlight) : undefined}
+            aria-describedby={error || helper ? messageId : undefined}
+            autoComplete="off"
+            value={open ? query : (selected?.label ?? '')}
+            placeholder={placeholder}
+            disabled={disabled}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setHighlight(0);
+              setOpen(true);
+            }}
+            onFocus={() => {
+              if (!disabled) setOpen(true);
+            }}
+            onKeyDown={onKeyDown}
+            aria-invalid={error ? true : undefined}
+            className={`h-10 w-full rounded-ot-md border bg-ot-bg pe-9 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
+              error ? 'border-danger focus:border-danger' : 'border-ot-border'
+            } px-3 disabled:cursor-not-allowed disabled:opacity-50`}
+          />
+          <ChevronDown
+            size={16}
+            aria-hidden
+            className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ot-muted"
+          />
+          {open && !disabled && filtered.length === 0 ? (
+            <div
+              role="status"
+              className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown rounded-ot-md border border-ot-border bg-ot-surface px-4 py-3 font-sans text-sm text-ot-muted shadow-ot-md"
+            >
+              {m.noMatches}
+            </div>
+          ) : null}
+          {open && !disabled && filtered.length > 0 ? (
+            <ul
+              id={listId}
+              role="listbox"
+              aria-label={typeof label === 'string' ? label : m.options}
+              className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown grid max-h-56 gap-0.5 overflow-y-auto rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md"
+            >
+              {filtered.map((o, i) => (
+                <li key={o.value} role="presentation">
+                  <button
+                    id={optionId(i)}
+                    type="button"
+                    tabIndex={-1}
+                    role="option"
+                    aria-selected={current === o.value}
+                    onMouseEnter={() => setHighlight(i)}
+                    onClick={() => pick(o.value)}
+                    className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-start font-sans text-sm transition-colors ${
+                      i === highlight ? 'bg-ot-surface-2 text-ot-text' : 'text-ot-muted'
+                    } ${current === o.value ? 'font-semibold text-navy-text' : ''}`}
+                  >
+                    <span className="min-w-0 flex-1 truncate">{o.label}</span>
+                    {current === o.value ? <Check size={14} aria-hidden className="shrink-0" /> : null}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+        {error ? (
+          <p id={messageId} role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
+            {error}
+          </p>
+        ) : helper ? (
+          <p id={messageId} className="mt-1.5 font-sans text-[13px] text-ot-muted">
+            {helper}
+          </p>
         ) : null}
       </div>
-      {error ? (
-        <p id={messageId} role="alert" className="mt-1.5 font-sans text-[13px] text-danger">
-          {error}
-        </p>
-      ) : helper ? (
-        <p id={messageId} className="mt-1.5 font-sans text-[13px] text-ot-muted">
-          {helper}
-        </p>
-      ) : null}
-    </div>
+      <FormValue name={name} value={current} />
+    </>
   );
 }
 

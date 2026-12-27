@@ -69,6 +69,7 @@ export function DropdownPage() {
         { name: 'trigger', type: 'ReactNode', defaultValue: '-', desc: 'Element that toggles the menu.' },
         { name: 'items', type: 'DropdownItemDef[]', defaultValue: '-', desc: 'Rows: label, icon, danger, onSelect, children.' },
         { name: 'label', type: 'string', defaultValue: '-', desc: 'Accessible name for the menu.' },
+        { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the menu panel.' },
       ]}
       rules={[
         'Panel radius is 12, item radius is 8. Flyouts open right.',

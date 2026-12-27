@@ -11,6 +11,8 @@ export interface TooltipProps {
   position?: TooltipPosition;
   /** Show delay in ms. Defaults to 200. */
   delay?: number;
+  /** Extra classes on the bubble. */
+  className?: string;
 }
 
 const POSITIONS: Record<TooltipPosition, string> = {
@@ -20,7 +22,7 @@ const POSITIONS: Record<TooltipPosition, string> = {
   right: 'left-[calc(100%+8px)] top-1/2 -translate-y-1/2',
 };
 
-export function Tooltip({ content, children, position = 'top', delay = 200 }: TooltipProps) {
+export function Tooltip({ content, children, position = 'top', delay = 200, className = '' }: TooltipProps) {
   const tipId = useId();
   const [visible, setVisible] = useState(false);
   const [hiding, setHiding] = useState(false);
@@ -70,7 +72,7 @@ export function Tooltip({ content, children, position = 'top', delay = 200 }: To
           role="tooltip"
           className={`pointer-events-none absolute z-ot-dropdown whitespace-nowrap rounded-ot-sm border border-ot-border bg-ot-surface px-2 py-1 font-sans text-xs text-ot-text shadow-ot-md ${POSITIONS[position]} ${
             hiding ? 'ot-anim-fade-out' : 'ot-anim-fade-in'
-          }`}
+          } ${className}`}
         >
           {content}
         </span>
