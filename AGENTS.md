@@ -28,6 +28,7 @@ https://arasydafa.github.io/omega-os/.
 - Destructive actions use `ConfirmDialog` with `tone="danger"`.
 - Theme: `useTheme()` (never hand-roll the `dark` class). Screen size in code: `useBreakpoint()`.
   Prefer responsive Tailwind classes first.
+- Direction: use logical classes (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `border-s`, `text-start`), never `ml-*`, `pr-*`, `left-*`, `text-left`. `npm run check:rtl` enforces it.
 - Layout: `Stack` (flex with a gap from the scale) and `Container` (centered, capped width)
   instead of repeating flex and max-width classes.
 

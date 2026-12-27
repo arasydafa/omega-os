@@ -32,10 +32,10 @@ export function FileViewer({ filename, language, code, maxHeight = 320, onCopy, 
         <code className="block min-w-max">
           {lines.map((line, i) => (
             <span key={i} className="flex hover:bg-ot-surface">
-              <span aria-hidden className="w-12 shrink-0 select-none pr-3 text-right text-ot-muted">
+              <span aria-hidden className="w-12 shrink-0 select-none pe-3 text-end text-ot-muted">
                 {i + 1}
               </span>
-              <span className="whitespace-pre pr-4">{line || ' '}</span>
+              <span className="whitespace-pre pe-4">{line || ' '}</span>
             </span>
           ))}
         </code>

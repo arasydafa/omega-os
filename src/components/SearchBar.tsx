@@ -52,7 +52,7 @@ export function SearchBar({
       <Search
         size={16}
         aria-hidden
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ot-muted"
+        className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ot-muted"
       />
       <input
         id={fieldId}
@@ -68,7 +68,7 @@ export function SearchBar({
           }
           rest.onKeyDown?.(e);
         }}
-        className="h-10 w-full rounded-ot-md border border-ot-border bg-ot-bg pl-9 pr-20 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-search-cancel-button]:hidden"
+        className="h-10 w-full rounded-ot-md border border-ot-border bg-ot-bg ps-9 pe-20 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-search-cancel-button]:hidden"
         {...rest}
       />
       {current ? (
@@ -76,12 +76,12 @@ export function SearchBar({
           type="button"
           onClick={clear}
           aria-label={m.clearSearch}
-          className="absolute right-2.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+          className="absolute end-2.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
         >
           <X size={15} aria-hidden />
         </button>
       ) : shortcut ? (
-        <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-ot-sm border border-ot-border bg-ot-surface px-1.5 py-0.5 font-mono text-[11px] text-ot-muted">
+        <kbd className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 rounded-ot-sm border border-ot-border bg-ot-surface px-1.5 py-0.5 font-mono text-[11px] text-ot-muted">
           {shortcut}
         </kbd>
       ) : null}

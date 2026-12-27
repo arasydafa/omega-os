@@ -60,7 +60,7 @@ export function Navbar({ brand, links, actions, className = '' }: NavbarProps) {
           );
         })}
       </nav>
-      {actions ? <div className="ml-auto flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="ms-auto flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
   );
 }

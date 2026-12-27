@@ -67,7 +67,7 @@ export function Accordion({ items, mode = 'single', onChange, className = '' }: 
                   move(item.id, -1);
                 }
               }}
-              className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm font-semibold text-ot-text transition-colors hover:bg-ot-surface-2"
+              className="flex w-full items-center gap-2.5 px-4 py-3 text-start text-sm font-semibold text-ot-text transition-colors hover:bg-ot-surface-2"
             >
               <span className="min-w-0 flex-1 truncate">{item.title}</span>
               <ChevronDown

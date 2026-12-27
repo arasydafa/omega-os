@@ -33,7 +33,7 @@ export function Timeline({ items, label = 'Timeline', className = '' }: Timeline
       {items.map((item, i) => (
         <li key={item.id} className="relative flex gap-3 pb-5 last:pb-0">
           {i < items.length - 1 ? (
-            <span aria-hidden className="absolute bottom-0 left-[7px] top-5 w-px bg-ot-border" />
+            <span aria-hidden className="absolute bottom-0 start-[7px] top-5 w-px bg-ot-border" />
           ) : null}
           <span
             aria-hidden

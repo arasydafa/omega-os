@@ -76,7 +76,7 @@ export function LogViewer({ lines, maxLines = 2000, follow, defaultFollow = true
             value={query}
             placeholder="Filter…"
             onChange={(e) => setQuery(e.target.value)}
-            className="h-8 w-full rounded-ot-sm border border-ot-border bg-ot-bg pl-2.5 pr-2 font-sans text-[13px] text-ot-text outline-none placeholder:text-ot-muted focus:border-navy"
+            className="h-8 w-full rounded-ot-sm border border-ot-border bg-ot-bg ps-2.5 pe-2 font-sans text-[13px] text-ot-text outline-none placeholder:text-ot-muted focus:border-navy"
           />
         </div>
         <button
@@ -121,7 +121,7 @@ export function LogViewer({ lines, maxLines = 2000, follow, defaultFollow = true
           shown.map((l) => (
             <p key={l.id} className="whitespace-pre-wrap break-all">
               {l.time ? <span className="text-ot-muted">[{l.time}] </span> : null}
-              <span className={`mr-2 inline-block w-16 font-semibold ${LEVEL_COLOR[l.level]}`}>{l.level.toUpperCase()}</span>
+              <span className={`me-2 inline-block w-16 font-semibold ${LEVEL_COLOR[l.level]}`}>{l.level.toUpperCase()}</span>
               <span className={LEVEL_COLOR[l.level]}>{l.text}</span>
             </p>
           ))

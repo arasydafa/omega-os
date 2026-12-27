@@ -108,7 +108,7 @@ export function MultiSelect({
       <div className="relative">
         <div
           onClick={() => inputRef.current?.focus()}
-          className={`flex min-h-10 flex-wrap items-center gap-1.5 rounded-ot-md border bg-ot-bg py-1.5 pl-2 pr-9 transition-shadow focus-within:border-navy focus-within:shadow-ot-ring ${
+          className={`flex min-h-10 flex-wrap items-center gap-1.5 rounded-ot-md border bg-ot-bg py-1.5 ps-2 pe-9 transition-shadow focus-within:border-navy focus-within:shadow-ot-ring ${
             error ? 'border-danger focus-within:border-danger' : 'border-ot-border'
           } ${disabled ? 'cursor-not-allowed bg-ot-surface-2' : ''}`}
         >
@@ -164,7 +164,7 @@ export function MultiSelect({
         <ChevronDown
           size={16}
           aria-hidden
-          className="pointer-events-none absolute right-3 top-5 -translate-y-1/2 text-ot-muted"
+          className="pointer-events-none absolute end-3 top-5 -translate-y-1/2 text-ot-muted"
         />
         {open && !disabled && filtered.length === 0 ? (
           <div
@@ -195,7 +195,7 @@ export function MultiSelect({
                     onMouseDown={(e) => e.preventDefault()}
                     onMouseEnter={() => setHighlight(i)}
                     onClick={() => toggle(o.value)}
-                    className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-left font-sans text-sm transition-colors ${
+                    className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-start font-sans text-sm transition-colors ${
                       i === highlight ? 'bg-ot-surface-2 text-ot-text' : 'text-ot-muted'
                     } ${on ? 'font-semibold text-navy-text' : ''}`}
                   >

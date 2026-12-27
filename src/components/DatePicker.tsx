@@ -195,11 +195,11 @@ export function DatePicker({
           }}
           aria-invalid={error ? true : undefined}
           aria-haspopup="dialog"
-          className={`h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg pl-3 pr-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
+          className={`h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border'
           } disabled:cursor-not-allowed disabled:opacity-50`}
         />
-        <span className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 text-ot-muted">
+        <span className="pointer-events-none absolute end-10 top-1/2 -translate-y-1/2 text-ot-muted">
           <CalendarDays size={16} aria-hidden />
         </span>
         {current && !disabled ? (
@@ -207,7 +207,7 @@ export function DatePicker({
             type="button"
             aria-label={m.clearDate}
             onClick={() => pick(null)}
-            className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+            className="absolute end-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
           >
             <X size={15} aria-hidden />
           </button>

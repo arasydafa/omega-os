@@ -41,7 +41,7 @@ export function Alert({ tone, title, children, onClose, icon, className = '' }: 
           type="button"
           onClick={onClose}
           aria-label={m.dismiss}
-          className="ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-ot-sm opacity-70 transition-opacity hover:opacity-100"
+          className="ms-auto grid h-8 w-8 shrink-0 place-items-center rounded-ot-sm opacity-70 transition-opacity hover:opacity-100"
         >
           <X size={15} aria-hidden />
         </button>

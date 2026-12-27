@@ -57,7 +57,7 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
       }`}
     >
       <div className="min-h-0 overflow-hidden">
-        <div className={`mt-1 grid gap-0.5 ${depth === 0 ? 'ml-[26px]' : 'ml-3 border-l border-ot-border pl-2'}`}>
+        <div className={`mt-1 grid gap-0.5 ${depth === 0 ? 'ms-[26px]' : 'ms-3 border-s border-ot-border ps-2'}`}>
           {kids.map((child) => {
             const hasGrandkids = !!child.children?.length;
             const childOpen = expanded.includes(child.id);
@@ -70,7 +70,7 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
                     if (hasGrandkids) toggle(child.id);
                     else pick(child.id, child.onClick);
                   }}
-                  className={`flex w-full items-center gap-1.5 rounded-ot-sm px-2.5 py-2 text-left text-[13px] transition-colors ${
+                  className={`flex w-full items-center gap-1.5 rounded-ot-sm px-2.5 py-2 text-start text-[13px] transition-colors ${
                     child.active
                       ? 'bg-navy-bg font-semibold text-navy-text'
                       : 'text-ot-muted hover:bg-ot-surface hover:text-ot-text'
@@ -139,7 +139,7 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
                   <ChevronDown
                     size={14}
                     aria-hidden
-                    className={`ml-auto shrink-0 text-ot-muted transition-transform duration-200 ${
+                    className={`ms-auto shrink-0 text-ot-muted transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />

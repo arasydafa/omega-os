@@ -46,7 +46,7 @@ export function Heatmap({ data, xLabels, yLabels, onSelect, label, className = '
         ))}
         {ys.map((y) => (
           <Fragment key={y}>
-            <span key={`row-${y}`} className="flex items-center pr-1 text-xs text-ot-muted">
+            <span key={`row-${y}`} className="flex items-center pe-1 text-xs text-ot-muted">
               {y}
             </span>
             {xs.map((x, xi) => {

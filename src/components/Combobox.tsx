@@ -125,14 +125,14 @@ export function Combobox({
           }}
           onKeyDown={onKeyDown}
           aria-invalid={error ? true : undefined}
-          className={`h-10 w-full rounded-ot-md border bg-ot-bg pr-9 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
+          className={`h-10 w-full rounded-ot-md border bg-ot-bg pe-9 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border'
           } px-3 disabled:cursor-not-allowed disabled:opacity-50`}
         />
         <ChevronDown
           size={16}
           aria-hidden
-          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ot-muted"
+          className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ot-muted"
         />
         {open && !disabled && filtered.length === 0 ? (
           <div
@@ -159,7 +159,7 @@ export function Combobox({
                   aria-selected={current === o.value}
                   onMouseEnter={() => setHighlight(i)}
                   onClick={() => pick(o.value)}
-                  className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-left font-sans text-sm transition-colors ${
+                  className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-start font-sans text-sm transition-colors ${
                     i === highlight ? 'bg-ot-surface-2 text-ot-text' : 'text-ot-muted'
                   } ${current === o.value ? 'font-semibold text-navy-text' : ''}`}
                 >

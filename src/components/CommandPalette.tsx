@@ -181,7 +181,7 @@ export function CommandPalette({ items, open, defaultOpen = false, onOpenChange,
                     aria-selected={i === highlight}
                     onMouseEnter={() => setHighlight(i)}
                     onClick={() => run(item)}
-                    className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-left font-sans text-sm transition-colors ${
+                    className={`flex w-full items-center gap-2 rounded-ot-sm px-2.5 py-2 text-start font-sans text-sm transition-colors ${
                       i === highlight ? 'bg-ot-surface-2 text-ot-text' : 'text-ot-muted'
                     }`}
                   >
