@@ -99,6 +99,10 @@ export type { ConfirmDialogProps } from './components/ConfirmDialog.js';
 
 export { Popover } from './components/Popover.js';
 export type { PopoverPosition, PopoverProps } from './components/Popover.js';
+export { HoverCard } from './components/HoverCard.js';
+export type { HoverCardProps } from './components/HoverCard.js';
+export { VirtualList } from './components/VirtualList.js';
+export type { VirtualListProps } from './components/VirtualList.js';
 
 export { Tag, TagInput } from './components/Tag.js';
 export type { TagInputProps, TagProps } from './components/Tag.js';

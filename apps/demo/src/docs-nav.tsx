@@ -75,6 +75,7 @@ const NAV_GROUPS: NavGroup[] = [
     icon: <Table2 size={16} />,
     items: [
       { label: 'Table', to: '/components/table' },
+      { label: 'VirtualList', to: '/components/virtual-list' },
       { label: 'Pagination', to: '/components/pagination' },
       { label: 'EmptyState', to: '/components/empty-state' },
       { label: 'Skeleton', to: '/components/skeleton' },
@@ -90,6 +91,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'ContextMenu', to: '/components/context-menu' },
       { label: 'Tooltip', to: '/components/tooltip' },
       { label: 'Popover', to: '/components/popover' },
+      { label: 'HoverCard', to: '/components/hover-card' },
       { label: 'ConfirmDialog', to: '/components/confirm-dialog' },
       { label: 'Drawer', to: '/components/drawer' },
       { label: 'CommandPalette', to: '/components/command-palette' },
