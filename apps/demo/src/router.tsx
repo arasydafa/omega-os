@@ -102,6 +102,7 @@ const PAGE_ROUTES: ReadonlyArray<readonly [string, string]> = [
   ['components/popover', 'components/PopoverPage'],
   ['components/hover-card', 'components/HoverCardPage'],
   ['components/virtual-list', 'components/VirtualListPage'],
+  ['components/resizable-panels', 'components/ResizablePanelsPage'],
   ['components/tag', 'components/TagPage'],
   ['components/tooltip', 'components/TooltipPage'],
   ['components/tree-view', 'components/TreeViewPage'],

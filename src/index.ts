@@ -103,6 +103,8 @@ export { HoverCard } from './components/HoverCard.js';
 export type { HoverCardProps } from './components/HoverCard.js';
 export { VirtualList } from './components/VirtualList.js';
 export type { VirtualListProps } from './components/VirtualList.js';
+export { ResizablePanels } from './components/ResizablePanels.js';
+export type { ResizablePanel, ResizablePanelsProps } from './components/ResizablePanels.js';
 
 export { Tag, TagInput } from './components/Tag.js';
 export type { TagInputProps, TagProps } from './components/Tag.js';

@@ -30,6 +30,7 @@ export const PAGE_INDEX: PageIndexEntry[] = [
   { id: 'radius', label: 'Radius', group: 'Foundations', to: '/foundations/radius', keywords: 'rounded corner pill 8 12 16 20' },
   { id: 'icons', label: 'Icons', group: 'Foundations', to: '/foundations/icons', keywords: 'lucide emoji approved set meaning size' },
   { id: 'hover-card', label: 'HoverCard', group: 'Overlays', to: '/components/hover-card', keywords: 'preview hover profile link card peek popover delay' },
+  { id: 'resizable-panels', label: 'ResizablePanels', group: 'Layout', to: '/components/resizable-panels', keywords: 'split pane splitter resize drag divider separator sidebar editor' },
   { id: 'virtual-list', label: 'VirtualList', group: 'Data', to: '/components/virtual-list', keywords: 'virtual windowing long list thousands rows scroll performance infinite' },
   { id: 'collapsible', label: 'Collapsible', group: 'Data', to: '/components/collapsible', keywords: 'disclosure show hide expand details region toggle' },
   { id: 'toggle-group', label: 'ToggleGroup', group: 'Forms', to: '/components/toggle-group', keywords: 'toggle bold italic pressed buttons format multiple' },

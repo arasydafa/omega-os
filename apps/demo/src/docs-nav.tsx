@@ -131,6 +131,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Sidebar', to: '/components/sidebar' },
       { label: 'Breadcrumbs', to: '/components/breadcrumbs' },
       { label: 'Tabs', to: '/components/tabs' },
+      { label: 'ResizablePanels', to: '/components/resizable-panels' },
       { label: 'SearchBar', to: '/components/search-bar' },
       { label: 'SubmenuBar', to: '/components/submenu-bar' },
       { label: 'Stepper', to: '/components/stepper' },
