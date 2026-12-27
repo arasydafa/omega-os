@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import { useMessages } from '../messages.js';
 import { CircleCheck, Info, OctagonX, TriangleAlert, X } from 'lucide-react';

@@ -27,6 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm run check:docs
       - run: npm run check:rtl
+      - run: npm run check:use-client
       - run: npm run check:preview
       - run: npm run check:routes
       - run: npm run test:coverage
@@ -67,6 +68,21 @@ jobs:
           npm i --no-audit --no-fund "$RUNNER_TEMP"/omega-os-ui-*.tgz react react-dom lucide-react tailwindcss@3
           node --input-type=module -e "const m = await import('@omega-os/ui'); for (const n of ['Button','Modal','Stack','useTheme']) if (!m[n]) throw new Error('missing export ' + n); console.log(Object.keys(m).length + ' exports')"
           node -e "require.resolve('@omega-os/ui/tokens.css'); require.resolve('@omega-os/ui/tailwind.preset.js'); require.resolve('@omega-os/ui/tailwind.css'); const t = require('@omega-os/ui/tokens.json'); if (!t.light['--ot-bg'] || !t.dark['--ot-bg']) throw new Error('tokens.json is empty'); console.log('css, preset, tailwind.css and tokens.json resolve')"
+
+  next:
+    name: next (tailwind 4)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      # examples/next-tailwind4 built and started against the packed tarball: server components,
+      # client components and the Tailwind 4 CSS. Catches missing 'use client' and CSS regressions.
+      - run: npm run check:next
 
   tailwind4:
     name: tailwind 4

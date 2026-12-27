@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import { useMessages } from '../messages.js';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
