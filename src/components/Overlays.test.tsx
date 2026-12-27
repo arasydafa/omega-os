@@ -85,7 +85,8 @@ describe('Drawer behaviour', () => {
     expect(screen.getByRole('dialog')).toHaveFocus();
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument(), { timeout: 1000 });
-    expect(opener).toHaveFocus();
+    // Focus goes back in the passive-effect cleanup, which can land just after the dialog leaves the DOM.
+    await waitFor(() => expect(opener).toHaveFocus());
   });
 });
 
