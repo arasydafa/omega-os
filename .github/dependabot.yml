@@ -7,6 +7,16 @@ updates:
     groups:
       dev-tooling:
         dependency-type: development
+    ignore:
+      # Tailwind is a peer of the library and the preset targets v3: a major is a breaking change.
+      - dependency-name: tailwindcss
+        update-types: ['version-update:semver-major']
+      # typescript-eslint does not support TypeScript 7 yet (peer <6.1).
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Keep the Node types on the oldest supported runtime line (CI runs Node 22).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: npm
     directory: /apps/demo
     schedule: { interval: weekly }
@@ -14,6 +24,13 @@ updates:
     groups:
       demo-deps:
         patterns: ['*']
+    ignore:
+      - dependency-name: tailwindcss
+        update-types: ['version-update:semver-major']
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
