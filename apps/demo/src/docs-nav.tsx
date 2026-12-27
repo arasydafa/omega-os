@@ -57,6 +57,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Dark mode', to: '/foundations/dark-mode' },
       { label: 'Theme customization', to: '/foundations/theme-customization' },
       { label: 'Accessibility', to: '/foundations/accessibility' },
+      { label: 'Localization', to: '/foundations/localization' },
     ],
   },
   {

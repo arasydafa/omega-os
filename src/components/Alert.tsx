@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useMessages } from '../messages.js';
 import { CircleCheck, Info, OctagonX, TriangleAlert, X } from 'lucide-react';
 
 export type AlertTone = 'info' | 'warning' | 'success' | 'danger';
@@ -23,6 +24,7 @@ const TONES: Record<AlertTone, { classes: string; icon: ReactNode }> = {
 };
 
 export function Alert({ tone, title, children, onClose, icon, className = '' }: AlertProps) {
+  const m = useMessages();
   const t = TONES[tone];
   return (
     <div
@@ -38,7 +40,7 @@ export function Alert({ tone, title, children, onClose, icon, className = '' }: 
         <button
           type="button"
           onClick={onClose}
-          aria-label="Dismiss"
+          aria-label={m.dismiss}
           className="ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-ot-sm opacity-70 transition-opacity hover:opacity-100"
         >
           <X size={15} aria-hidden />

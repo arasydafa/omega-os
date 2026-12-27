@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Check, ChevronDown, X } from 'lucide-react';
@@ -34,6 +35,7 @@ export function MultiSelect({
   disabled = false,
   className = '',
 }: MultiSelectProps) {
+  const m = useMessages();
   const fieldId = useId();
   const listId = `${fieldId}-list`;
   const messageId = `${fieldId}-msg`;
@@ -119,7 +121,7 @@ export function MultiSelect({
               {disabled ? null : (
                 <button
                   type="button"
-                  aria-label={`Remove ${labelOf(v)}`}
+                  aria-label={m.remove(labelOf(v))}
                   onClick={(e) => {
                     e.stopPropagation();
                     toggle(v);
@@ -167,7 +169,7 @@ export function MultiSelect({
             role="status"
             className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown rounded-ot-md border border-ot-border bg-ot-surface px-4 py-3 font-sans text-sm text-ot-muted shadow-ot-md"
           >
-            No matches.
+            {m.noMatches}
           </div>
         ) : null}
         {open && !disabled && filtered.length > 0 ? (
@@ -175,7 +177,7 @@ export function MultiSelect({
             id={listId}
             role="listbox"
             aria-multiselectable="true"
-            aria-label={typeof label === 'string' ? label : 'Options'}
+            aria-label={typeof label === 'string' ? label : m.options}
             className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown grid max-h-56 gap-0.5 overflow-y-auto rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md"
           >
             {filtered.map((o, i) => {

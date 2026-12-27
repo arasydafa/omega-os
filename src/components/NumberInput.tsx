@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Minus, Plus } from 'lucide-react';
@@ -37,6 +38,7 @@ export function NumberInput({
   disabled = false,
   className = '',
 }: NumberInputProps) {
+  const m = useMessages();
   const id = useId();
   const messageId = `${id}-msg`;
   const [inner, setInner] = useState<number | null>(defaultValue);
@@ -91,7 +93,7 @@ export function NumberInput({
           error ? 'border-danger' : 'border-ot-border focus-within:border-navy'
         } ${disabled ? 'opacity-50' : ''}`}
       >
-        <button type="button" aria-label="Decrease" tabIndex={-1} disabled={disabled || atMin} onClick={() => bump(-1)} className={`${btn} border-r border-ot-border`}>
+        <button type="button" aria-label={m.decrease} tabIndex={-1} disabled={disabled || atMin} onClick={() => bump(-1)} className={`${btn} border-r border-ot-border`}>
           <Minus size={14} aria-hidden />
         </button>
         <input
@@ -112,7 +114,7 @@ export function NumberInput({
           onKeyDown={onKeyDown}
           className="min-w-0 flex-1 bg-transparent px-2 text-center text-sm text-ot-text outline-none placeholder:text-ot-muted"
         />
-        <button type="button" aria-label="Increase" tabIndex={-1} disabled={disabled || atMax} onClick={() => bump(1)} className={`${btn} border-l border-ot-border`}>
+        <button type="button" aria-label={m.increase} tabIndex={-1} disabled={disabled || atMax} onClick={() => bump(1)} className={`${btn} border-l border-ot-border`}>
           <Plus size={14} aria-hidden />
         </button>
       </div>

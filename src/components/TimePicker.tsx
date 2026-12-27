@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Clock, X } from 'lucide-react';
@@ -51,6 +52,7 @@ export function TimePicker({
   disabled = false,
   className = '',
 }: TimePickerProps) {
+  const m = useMessages();
   const fieldId = useId();
   const [inner, setInner] = useState<string | null>(defaultValue);
   const [open, setOpen] = useState(false);
@@ -166,7 +168,7 @@ export function TimePicker({
         {current && !disabled ? (
           <button
             type="button"
-            aria-label="Clear time"
+            aria-label={m.clearTime}
             onClick={() => {
               commit(null);
               setDraftH(null);
@@ -179,11 +181,11 @@ export function TimePicker({
         {open && !disabled ? (
           <div
             role="dialog"
-            aria-label={label ?? 'Choose time'}
+            aria-label={label ?? m.chooseTime}
             className="ot-anim-pop-in absolute left-0 top-[calc(100%+8px)] z-ot-dropdown flex gap-2 rounded-ot-md border border-ot-border bg-ot-surface p-2 shadow-ot-md"
           >
             {col(
-              'Hour',
+              m.hour,
               hours.map((h) => (
                 <button
                   key={h}
@@ -199,7 +201,7 @@ export function TimePicker({
               )),
             )}
             {col(
-              'Minute',
+              m.minute,
               minutes.map((m) => (
                 <button
                   key={m}

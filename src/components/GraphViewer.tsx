@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useEffect, useRef, useState } from 'react';
 import { Minus, Plus, RotateCcw } from 'lucide-react';
 
@@ -89,6 +90,7 @@ function layout(nodes: GraphNode[], edges: GraphEdge[]): Map<string, { x: number
 }
 
 export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, className = '' }: GraphViewerProps) {
+  const m = useMessages();
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [hiddenGroups, setHiddenGroups] = useState<string[]>([]);
@@ -162,7 +164,7 @@ export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, 
         <span className="ml-auto flex gap-1.5">
           <button
             type="button"
-            aria-label="Zoom out"
+            aria-label={m.zoomOut}
             onClick={() => setZoom((z) => clampZoom(z - 0.25))}
             className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
           >
@@ -170,7 +172,7 @@ export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, 
           </button>
           <button
             type="button"
-            aria-label="Zoom in"
+            aria-label={m.zoomIn}
             onClick={() => setZoom((z) => clampZoom(z + 0.25))}
             className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
           >
@@ -178,7 +180,7 @@ export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, 
           </button>
           <button
             type="button"
-            aria-label="Reset view"
+            aria-label={m.resetView}
             onClick={() => {
               setZoom(1);
               setPan({ x: 0, y: 0 });

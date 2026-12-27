@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -13,6 +14,7 @@ export interface CarouselProps {
 }
 
 export function Carousel({ children, autoplay, label = 'Carousel', className = '' }: CarouselProps) {
+  const m = useMessages();
   const slides = Array.isArray(children) ? children : [children];
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -51,7 +53,7 @@ export function Carousel({ children, autoplay, label = 'Carousel', className = '
               key={i}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${count}`}
+              aria-label={m.slideOf(i + 1, count)}
               className="w-full shrink-0"
             >
               {slide}
@@ -63,7 +65,7 @@ export function Carousel({ children, autoplay, label = 'Carousel', className = '
         <div className="mt-3 flex items-center justify-center gap-2">
           <button
             type="button"
-            aria-label="Previous slide"
+            aria-label={m.previousSlide}
             onClick={() => go(index - 1)}
             className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface hover:text-ot-text"
           >
@@ -73,7 +75,7 @@ export function Carousel({ children, autoplay, label = 'Carousel', className = '
             <button
               key={i}
               type="button"
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={m.goToSlide(i + 1)}
               aria-current={i === index || undefined}
               onClick={() => go(i)}
               className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-navy' : 'w-2 bg-ot-border hover:bg-ot-muted'}`}
@@ -81,7 +83,7 @@ export function Carousel({ children, autoplay, label = 'Carousel', className = '
           ))}
           <button
             type="button"
-            aria-label="Next slide"
+            aria-label={m.nextSlide}
             onClick={() => go(index + 1)}
             className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface hover:text-ot-text"
           >

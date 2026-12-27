@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Search, X } from 'lucide-react';
@@ -28,6 +29,7 @@ export function SearchBar({
   placeholder = 'Search…',
   ...rest
 }: SearchBarProps) {
+  const m = useMessages();
   const fieldId = useId();
   const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;
@@ -73,7 +75,7 @@ export function SearchBar({
         <button
           type="button"
           onClick={clear}
-          aria-label="Clear search"
+          aria-label={m.clearSearch}
           className="absolute right-2.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
         >
           <X size={15} aria-hidden />

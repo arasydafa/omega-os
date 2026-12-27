@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -60,6 +61,7 @@ export function DatePicker({
   disabled = false,
   className = '',
 }: DatePickerProps) {
+  const m = useMessages();
   const fieldId = useId();
   const [inner, setInner] = useState<string | null>(defaultValue);
   const [open, setOpen] = useState(false);
@@ -203,7 +205,7 @@ export function DatePicker({
         {current && !disabled ? (
           <button
             type="button"
-            aria-label="Clear date"
+            aria-label={m.clearDate}
             onClick={() => pick(null)}
             className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
           >
@@ -213,7 +215,7 @@ export function DatePicker({
         {open && !disabled ? (
           <div
             role="dialog"
-            aria-label={label ?? 'Choose date'}
+            aria-label={label ?? m.chooseDate}
             className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown rounded-ot-md border border-ot-border bg-ot-surface p-3 shadow-ot-md"
           >
             <div className="mb-2 flex items-center justify-between">
@@ -221,7 +223,7 @@ export function DatePicker({
                 <>
                   <button
                     type="button"
-                    aria-label="Previous month"
+                    aria-label={m.previousMonth}
                     onClick={() => moveMonth(-1)}
                     className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
                   >
@@ -229,7 +231,7 @@ export function DatePicker({
                   </button>
                   <button
                     type="button"
-                    aria-label="Choose month"
+                    aria-label={m.chooseMonth}
                     onClick={() => setMode('month')}
                     className="rounded-ot-sm px-2 py-1 font-sans text-sm font-semibold capitalize text-ot-text transition-colors hover:bg-ot-surface-2"
                   >
@@ -237,7 +239,7 @@ export function DatePicker({
                   </button>
                   <button
                     type="button"
-                    aria-label="Next month"
+                    aria-label={m.nextMonth}
                     onClick={() => moveMonth(1)}
                     className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
                   >
@@ -248,7 +250,7 @@ export function DatePicker({
                 <>
                   <button
                     type="button"
-                    aria-label="Previous year"
+                    aria-label={m.previousYear}
                     onClick={() => setView((v) => ({ ...v, year: v.year - 1 }))}
                     className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
                   >
@@ -256,7 +258,7 @@ export function DatePicker({
                   </button>
                   <button
                     type="button"
-                    aria-label="Choose year"
+                    aria-label={m.chooseYear}
                     onClick={() => {
                       setYearBase(view.year - (view.year % 12));
                       setMode('year');
@@ -267,7 +269,7 @@ export function DatePicker({
                   </button>
                   <button
                     type="button"
-                    aria-label="Next year"
+                    aria-label={m.nextYear}
                     onClick={() => setView((v) => ({ ...v, year: v.year + 1 }))}
                     className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
                   >
@@ -278,7 +280,7 @@ export function DatePicker({
                 <>
                   <button
                     type="button"
-                    aria-label="Previous years"
+                    aria-label={m.previousYears}
                     onClick={() => setYearBase((b) => b - 12)}
                     className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
                   >
@@ -289,7 +291,7 @@ export function DatePicker({
                   </p>
                   <button
                     type="button"
-                    aria-label="Next years"
+                    aria-label={m.nextYears}
                     onClick={() => setYearBase((b) => b + 12)}
                     className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
                   >
@@ -338,7 +340,7 @@ export function DatePicker({
               ))}
             </div>
             ) : mode === 'month' ? (
-            <div role="group" aria-label={`Months of ${view.year}`} className="grid grid-cols-3 gap-1">
+            <div role="group" aria-label={m.monthsOf(view.year)} className="grid grid-cols-3 gap-1">
               {monthNames.map((name, m) => {
                 const current = m === view.month;
                 return (
@@ -361,7 +363,7 @@ export function DatePicker({
               })}
             </div>
             ) : (
-            <div role="group" aria-label={`Years ${yearBase} to ${yearBase + 11}`} className="grid grid-cols-3 gap-1">
+            <div role="group" aria-label={m.yearsRange(yearBase, yearBase + 11)} className="grid grid-cols-3 gap-1">
               {Array.from({ length: 12 }, (_, i) => yearBase + i).map((y) => (
                 <button
                   key={y}
@@ -371,7 +373,7 @@ export function DatePicker({
                     setView((v) => ({ ...v, year: y }));
                     setMode('month');
                   }}
-                  aria-label={`Year ${y}`}
+                  aria-label={m.yearLabel(y)}
                   aria-current={y === today.getFullYear() ? 'date' : undefined}
                   className={`h-10 rounded-ot-sm font-sans text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
                     y === view.year ? 'bg-navy font-semibold text-white' : 'text-ot-text hover:bg-ot-surface-2'

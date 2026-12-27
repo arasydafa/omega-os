@@ -21,6 +21,7 @@ const PAGE_ROUTES: ReadonlyArray<readonly [string, string]> = [
   ['foundations/breakpoints', 'foundations/BreakpointsPage'],
   ['foundations/dark-mode', 'foundations/DarkModePage'],
   ['foundations/accessibility', 'foundations/AccessibilityPage'],
+  ['foundations/localization', 'foundations/LocalizationPage'],
   ['foundations/theme-customization', 'foundations/ThemeCustomizationPage'],
   ['foundations/typography', 'foundations/TypographyPage'],
   ['foundations/colors', 'foundations/ColorsPage'],

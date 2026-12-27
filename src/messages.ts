@@ -1,0 +1,134 @@
+'use client';
+
+import { createContext, createElement, useContext, useMemo } from 'react';
+import type { ReactNode } from 'react';
+
+/**
+ * Built-in labels that have no prop of their own (close buttons, month
+ * navigation, "No matches", and so on). Defaults are English. Wrap your app in
+ * `MessagesProvider` to translate them. Strings you can already pass as props
+ * (label, placeholder, title) are not listed here.
+ */
+export interface Messages {
+  dismiss: string;
+  closeDialog: string;
+  noMatches: string;
+  noMatchesTitle: string;
+  options: string;
+  remove: (name: string) => string;
+  clearSearch: string;
+  matches: string;
+  nothingFoundFor: (query: string) => string;
+  decrease: string;
+  increase: string;
+  // Date, range and time pickers
+  chooseDate: string;
+  chooseDateRange: string;
+  chooseTime: string;
+  clearDate: string;
+  clearRange: string;
+  clearTime: string;
+  previousMonth: string;
+  nextMonth: string;
+  chooseMonth: string;
+  previousYear: string;
+  nextYear: string;
+  chooseYear: string;
+  previousYears: string;
+  nextYears: string;
+  monthsOf: (year: number) => string;
+  yearsRange: (from: number, to: number) => string;
+  yearLabel: (year: number) => string;
+  pickFirstDay: string;
+  pickLastDay: string;
+  hour: string;
+  minute: string;
+  // Carousel, pagination, navigation
+  previousSlide: string;
+  nextSlide: string;
+  goToSlide: (n: number) => string;
+  slideOf: (n: number, count: number) => string;
+  pagination: string;
+  page: (n: number | string) => string;
+  breadcrumb: string;
+  notifications: string;
+  expand: string;
+  collapse: string;
+  // Viewers
+  filterLogs: string;
+  clearLogs: string;
+  logs: string;
+  zoomIn: string;
+  zoomOut: string;
+  resetView: string;
+}
+
+export const defaultMessages: Messages = {
+  dismiss: 'Dismiss',
+  closeDialog: 'Close dialog',
+  noMatches: 'No matches.',
+  noMatchesTitle: 'No matches',
+  options: 'Options',
+  remove: (name) => `Remove ${name}`,
+  clearSearch: 'Clear search',
+  matches: 'Matches',
+  nothingFoundFor: (query) => `Nothing found for “${query}”.`,
+  decrease: 'Decrease',
+  increase: 'Increase',
+  chooseDate: 'Choose date',
+  chooseDateRange: 'Choose date range',
+  chooseTime: 'Choose time',
+  clearDate: 'Clear date',
+  clearRange: 'Clear range',
+  clearTime: 'Clear time',
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  chooseMonth: 'Choose month',
+  previousYear: 'Previous year',
+  nextYear: 'Next year',
+  chooseYear: 'Choose year',
+  previousYears: 'Previous years',
+  nextYears: 'Next years',
+  monthsOf: (year) => `Months of ${year}`,
+  yearsRange: (from, to) => `Years ${from} to ${to}`,
+  yearLabel: (year) => `Year ${year}`,
+  pickFirstDay: 'Pick the first day.',
+  pickLastDay: 'Pick the last day.',
+  hour: 'Hour',
+  minute: 'Minute',
+  previousSlide: 'Previous slide',
+  nextSlide: 'Next slide',
+  goToSlide: (n) => `Go to slide ${n}`,
+  slideOf: (n, count) => `${n} of ${count}`,
+  pagination: 'Pagination',
+  page: (n) => `Page ${n}`,
+  breadcrumb: 'Breadcrumb',
+  notifications: 'Notifications',
+  expand: 'Expand',
+  collapse: 'Collapse',
+  filterLogs: 'Filter logs',
+  clearLogs: 'Clear logs',
+  logs: 'Logs',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  resetView: 'Reset view',
+};
+
+const MessagesContext = createContext<Messages>(defaultMessages);
+
+export interface MessagesProviderProps {
+  /** Only the entries you want to change. The rest stay English. */
+  messages: Partial<Messages>;
+  children: ReactNode;
+}
+
+export function MessagesProvider({ messages, children }: MessagesProviderProps) {
+  const parent = useContext(MessagesContext);
+  const merged = useMemo(() => ({ ...parent, ...messages }), [parent, messages]);
+  return createElement(MessagesContext.Provider, { value: merged }, children);
+}
+
+/** The active messages: the defaults, or what the nearest MessagesProvider says. */
+export function useMessages(): Messages {
+  return useContext(MessagesContext);
+}

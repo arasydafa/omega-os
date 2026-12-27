@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `MessagesProvider`, `useMessages` and `defaultMessages`: translate the built-in labels that have no prop of their own (close and dismiss buttons, month and year navigation, number steppers, "No matches", carousel, pagination, logs and graph controls, and more). English stays the default and the output is unchanged without a provider. Docs: Foundations > Localization. Right-to-left layout and chart empty states are not covered yet.
 - Tailwind 4 support: `@omega-os/ui/tailwind.css` (theme, `dark` variant on the `.dark` class, `z-ot-*` utilities, pointer cursor for buttons, and an `@source` for the library, so no `content` config is needed). Same class names as the Tailwind 3 preset, which is unchanged. Peer range is now `tailwindcss ^3.3.0 || ^4.0.0`.
 - `npm run check:tailwind` and a CI job (`tailwind 4`): every class in `dist` must generate a rule in both Tailwind versions, and a Tailwind 4 consumer is built from the packed tarball.
 - `Divider`, `VisuallyHidden`, `RadioGroup`, `SegmentedControl`, `NumberInput`, `MultiSelect`, `ContextMenu`, `DateRangePicker` and `TimePicker`, each with a docs page.
