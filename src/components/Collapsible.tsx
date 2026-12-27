@@ -33,11 +33,9 @@ export function Collapsible({ title, open, defaultOpen = false, onOpenChange, ch
         onClick={toggle}
         className="flex w-full items-center gap-2 rounded-ot-sm py-1.5 text-start font-sans text-sm font-semibold text-ot-text outline-none transition-shadow focus-visible:shadow-ot-ring"
       >
-        <ChevronRight
-          size={16}
-          aria-hidden
-          className={`shrink-0 text-ot-muted transition-transform ${isOpen ? 'rotate-90' : ''}`}
-        />
+        <span aria-hidden className="inline-flex shrink-0 rtl:-scale-x-100">
+          <ChevronRight size={16} className={`text-ot-muted transition-transform ${isOpen ? 'rotate-90' : ''}`} />
+        </span>
         <span className="min-w-0 flex-1">{title}</span>
       </button>
       {isOpen ? (

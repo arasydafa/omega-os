@@ -33,6 +33,7 @@ export function Bar({ data, height = 180, showLegend = true, label, className = 
   return (
     <figure className={`font-sans ${className}`}>
       <div
+        dir="ltr"
         role="img"
         aria-label={label ?? `Bar chart with ${data.length} bars, maximum ${max}`}
         className="flex items-end border-b border-ot-border pb-px"

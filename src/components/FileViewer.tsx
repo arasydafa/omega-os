@@ -24,6 +24,7 @@ export function FileViewer({ filename, language, code, maxHeight = 320, onCopy, 
         <CopyButton text={code} onCopy={onCopy} />
       </div>
       <pre
+        dir="ltr"
         tabIndex={0}
         className="scrollbar-thin overflow-auto p-0 font-mono text-[13px] leading-6 text-ot-text"
         style={{ maxHeight }}

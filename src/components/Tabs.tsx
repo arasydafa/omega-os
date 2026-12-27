@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
+import { isRtl } from '../direction.js';
 
 export interface TabDef {
   id: string;
@@ -56,10 +57,11 @@ export function Tabs({ tabs, value: valueProp, defaultValue, onChange: onChangeP
   };
 
   const onKeyDown = (e: KeyboardEvent, id: string) => {
-    if (e.key === 'ArrowRight') {
+    const rtl = isRtl(e.currentTarget as Element);
+    if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) {
       e.preventDefault();
       move(id, 1);
-    } else if (e.key === 'ArrowLeft') {
+    } else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) {
       e.preventDefault();
       move(id, -1);
     } else if (e.key === 'Home') {

@@ -4,6 +4,7 @@ import { useMessages } from '../messages.js';
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
+import { isRtl } from '../direction.js';
 
 export interface TreeNodeDef {
   id: string;
@@ -65,17 +66,18 @@ export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, la
                   aria-label={`${open ? m.collapse : m.expand} ${typeof node.label === 'string' ? node.label : node.id}`}
                   onClick={() => toggle(node.id)}
                   onKeyDown={(e) => {
-                    if (e.key === 'ArrowRight' && !open) {
+                    const rtl = isRtl(e.currentTarget);
+                    if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight') && !open) {
                       e.preventDefault();
                       toggle(node.id);
-                    } else if (e.key === 'ArrowLeft' && open) {
+                    } else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft') && open) {
                       e.preventDefault();
                       toggle(node.id);
                     }
                   }}
                   className="grid h-7 w-7 shrink-0 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:text-ot-text"
                 >
-                  {open ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
+                  {open ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden className="rtl:-scale-x-100" />}
                 </button>
               ) : (
                 <span aria-hidden className="h-7 w-7 shrink-0" />

@@ -38,7 +38,7 @@ export function Pagination({ page, totalPages, onChange, maxVisible = 5, note }:
   return (
     <nav aria-label={m.pagination} className="flex flex-wrap items-center gap-2 font-sans">
       <button type="button" className={NAV} disabled={current <= 1} onClick={() => onChange(current - 1)}>
-        <ChevronLeft size={15} aria-hidden /> Prev
+        <ChevronLeft size={15} aria-hidden className="rtl:-scale-x-100" /> Prev
       </button>
       {pageSlots(current, totalPages, maxVisible).map((slot, i) =>
         slot === '…' ? (
@@ -66,7 +66,7 @@ export function Pagination({ page, totalPages, onChange, maxVisible = 5, note }:
         disabled={current >= totalPages}
         onClick={() => onChange(current + 1)}
       >
-        Next <ChevronRight size={15} aria-hidden />
+        Next <ChevronRight size={15} aria-hidden className="rtl:-scale-x-100" />
       </button>
       {note ? <span className="ms-1 text-[13px] text-ot-muted">{note}</span> : null}
     </nav>

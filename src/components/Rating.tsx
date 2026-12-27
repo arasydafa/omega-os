@@ -4,6 +4,7 @@ import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useMessages } from '../messages.js';
 import { Star } from 'lucide-react';
+import { isRtl } from '../direction.js';
 
 export interface RatingProps {
   /** 0 means no rating. */
@@ -49,10 +50,13 @@ export function Rating({
 
   const onKeyDown = (e: KeyboardEvent, n: number) => {
     if (inactive) return;
+    const rtl = isRtl(e.currentTarget as Element);
+    const fwd = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const back = rtl ? 'ArrowRight' : 'ArrowLeft';
     const next =
-      e.key === 'ArrowRight' || e.key === 'ArrowUp'
+      e.key === fwd || e.key === 'ArrowUp'
         ? Math.min(max, n + 1)
-        : e.key === 'ArrowLeft' || e.key === 'ArrowDown'
+        : e.key === back || e.key === 'ArrowDown'
           ? Math.max(1, n - 1)
           : e.key === 'Home'
             ? 1

@@ -68,7 +68,7 @@ function ItemRow({
       >
         {item.icon}
         <span>{item.label}</span>
-        {hasSub ? <ChevronRight size={14} aria-hidden className="ms-auto text-ot-muted" /> : null}
+        {hasSub ? <ChevronRight size={14} aria-hidden className="ms-auto text-ot-muted rtl:-scale-x-100" /> : null}
       </div>
       {hasSub && subOpen ? (
         <div
