@@ -101,7 +101,7 @@ export function Switch({
         <span
           aria-hidden
           className={`h-5 w-5 rounded-full bg-white shadow-ot-sm transition-transform ${
-            checked ? 'translate-x-5' : 'translate-x-0'
+            checked ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'
           }`}
         />
       </button>

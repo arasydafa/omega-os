@@ -77,7 +77,7 @@ export function TimingBar({ segments, unit = 'ms', totalLabel = 'Total', label, 
           </span>
         ))}
       </div>
-      <div className="text-right text-[11px] text-ot-muted">
+      <div className="text-end text-[11px] text-ot-muted">
         {totalLabel}: {total.toFixed(2)} {unit}
       </div>
     </div>

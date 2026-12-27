@@ -68,13 +68,13 @@ function ItemRow({
       >
         {item.icon}
         <span>{item.label}</span>
-        {hasSub ? <ChevronRight size={14} aria-hidden className="ml-auto text-ot-muted" /> : null}
+        {hasSub ? <ChevronRight size={14} aria-hidden className="ms-auto text-ot-muted" /> : null}
       </div>
       {hasSub && subOpen ? (
         <div
           role="menu"
           aria-label={`${typeof item.label === 'string' ? item.label : 'Submenu'}`}
-          className="absolute left-full top-[-6px] z-ot-dropdown grid min-w-[200px] gap-0.5 rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md"
+          className="absolute start-full top-[-6px] z-ot-dropdown grid min-w-[200px] gap-0.5 rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md"
         >
           {item.children!.map((sub, i) => (
             <ItemRow key={i} item={sub} onPick={onPick} />
@@ -175,7 +175,7 @@ export function Dropdown({ trigger, items, label }: DropdownProps) {
           role="menu"
           aria-label={label ?? 'Menu'}
           onKeyDown={onMenuKeyDown}
-          className={`absolute left-0 top-[calc(100%+8px)] z-ot-dropdown grid min-w-[220px] gap-0.5 rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md ${
+          className={`absolute start-0 top-[calc(100%+8px)] z-ot-dropdown grid min-w-[220px] gap-0.5 rounded-ot-md border border-ot-border bg-ot-surface p-1.5 shadow-ot-md ${
             closing ? 'ot-anim-pop-out' : 'ot-anim-pop-in'
           }`}
         >

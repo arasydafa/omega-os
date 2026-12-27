@@ -180,11 +180,11 @@ export function DateRangePicker({
           onClick={() => !disabled && setOpen(true)}
           aria-invalid={error ? true : undefined}
           aria-haspopup="dialog"
-          className={`h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg pl-3 pr-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
+          className={`h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border'
           } disabled:cursor-not-allowed disabled:opacity-50`}
         />
-        <span className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 text-ot-muted">
+        <span className="pointer-events-none absolute end-10 top-1/2 -translate-y-1/2 text-ot-muted">
           <CalendarRange size={16} aria-hidden />
         </span>
         {hasValue && !disabled ? (
@@ -192,7 +192,7 @@ export function DateRangePicker({
             type="button"
             aria-label={m.clearRange}
             onClick={() => commit(EMPTY)}
-            className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+            className="absolute end-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
           >
             <X size={15} aria-hidden />
           </button>
@@ -201,7 +201,7 @@ export function DateRangePicker({
           <div
             role="dialog"
             aria-label={label ?? m.chooseDateRange}
-            className="ot-anim-pop-in absolute left-0 top-[calc(100%+8px)] z-ot-dropdown w-[19rem] max-w-[calc(100vw-2rem)] rounded-ot-md border border-ot-border bg-ot-surface p-3 shadow-ot-md"
+            className="ot-anim-pop-in absolute start-0 top-[calc(100%+8px)] z-ot-dropdown w-[19rem] max-w-[calc(100vw-2rem)] rounded-ot-md border border-ot-border bg-ot-surface p-3 shadow-ot-md"
           >
             <div className="mb-2 flex items-center justify-between">
               <button

@@ -66,14 +66,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     <FieldShell fieldId={controlId} messageId={messageId} label={label} helper={helper} error={error} className={className}>
       <div className="relative">
         {icon ? (
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ot-muted [&>svg]:block">
+          <span className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ot-muted [&>svg]:block">
             {icon}
           </span>
         ) : null}
         <input
           ref={ref}
           id={controlId}
-          className={`${CONTROL} ${icon ? 'pl-9' : ''} ${
+          className={`${CONTROL} ${icon ? 'ps-9' : ''} ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border focus:border-navy'
           } disabled:cursor-not-allowed disabled:opacity-50`}
           aria-invalid={error ? true : undefined}
@@ -126,7 +126,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         <select
           ref={ref}
           id={controlId}
-          className={`${CONTROL} appearance-none pr-9 ${
+          className={`${CONTROL} appearance-none pe-9 ${
             error ? 'border-danger focus:border-danger' : 'border-ot-border focus:border-navy'
           } disabled:cursor-not-allowed disabled:opacity-50`}
           aria-invalid={error ? true : undefined}
@@ -138,7 +138,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         <ChevronDown
           size={16}
           aria-hidden
-          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ot-muted"
+          className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ot-muted"
         />
       </div>
     </FieldShell>

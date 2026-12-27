@@ -68,7 +68,7 @@ export function Pagination({ page, totalPages, onChange, maxVisible = 5, note }:
       >
         Next <ChevronRight size={15} aria-hidden />
       </button>
-      {note ? <span className="ml-1 text-[13px] text-ot-muted">{note}</span> : null}
+      {note ? <span className="ms-1 text-[13px] text-ot-muted">{note}</span> : null}
     </nav>
   );
 }

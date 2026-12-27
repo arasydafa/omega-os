@@ -21,7 +21,7 @@ export interface TagProps {
 export function Tag({ tone = 'grey', icon, onRemove, removeLabel, children, className = '' }: TagProps) {
   const name = removeLabel ?? `Remove ${typeof children === 'string' ? children : 'tag'}`;
   return (
-    <Badge tone={tone} icon={icon} className={onRemove ? `pr-1.5 ${className}` : className}>
+    <Badge tone={tone} icon={icon} className={onRemove ? `pe-1.5 ${className}` : className}>
       {children}
       {onRemove ? (
         <button

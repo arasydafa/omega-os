@@ -37,7 +37,7 @@ export function Stepper({ steps, current, onStep, orientation = 'horizontal', la
               aria-current={active ? 'step' : undefined}
               onClick={onStep ? () => onStep(step.id) : undefined}
               disabled={!onStep}
-              className={`group flex items-center gap-2.5 rounded-ot-sm text-left ${
+              className={`group flex items-center gap-2.5 rounded-ot-sm text-start ${
                 orientation === 'vertical' ? '' : 'w-full flex-col items-center text-center'
               } ${onStep ? '' : 'cursor-default'} disabled:cursor-default`}
             >
@@ -63,7 +63,7 @@ export function Stepper({ steps, current, onStep, orientation = 'horizontal', la
               </span>
             </button>
             {orientation === 'vertical' && i < steps.length - 1 ? (
-              <span aria-hidden className={`ml-4 w-px flex-1 ${i < currentIndex ? 'bg-navy' : 'bg-ot-border'}`} style={{ minHeight: 16 }} />
+              <span aria-hidden className={`ms-4 w-px flex-1 ${i < currentIndex ? 'bg-navy' : 'bg-ot-border'}`} style={{ minHeight: 16 }} />
             ) : null}
           </li>
         );

@@ -35,11 +35,11 @@ export default function MarkdownRenderer({ source, className = '' }: MarkdownPro
             </a>
           ),
           strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
-          ul: ({ children }) => <ul className="grid list-disc gap-1 pl-5">{children}</ul>,
-          ol: ({ children }) => <ol className="grid list-decimal gap-1 pl-5">{children}</ol>,
+          ul: ({ children }) => <ul className="grid list-disc gap-1 ps-5">{children}</ul>,
+          ol: ({ children }) => <ol className="grid list-decimal gap-1 ps-5">{children}</ol>,
           li: ({ children }) => <li className="leading-relaxed">{children}</li>,
           blockquote: ({ children }) => (
-            <blockquote className="rounded-ot-sm border-l-2 border-navy bg-ot-surface px-3 py-2 text-ot-muted">
+            <blockquote className="rounded-ot-sm border-s-2 border-navy bg-ot-surface px-3 py-2 text-ot-muted">
               {children}
             </blockquote>
           ),
@@ -49,7 +49,7 @@ export default function MarkdownRenderer({ source, className = '' }: MarkdownPro
               <table className="w-full border-collapse text-sm">{children}</table>
             </div>
           ),
-          thead: ({ children }) => <thead className="bg-ot-surface text-left">{children}</thead>,
+          thead: ({ children }) => <thead className="bg-ot-surface text-start">{children}</thead>,
           th: ({ children }) => (
             <th className="border-b border-ot-border px-3 py-2 text-xs font-semibold uppercase tracking-wide text-ot-muted">
               {children}

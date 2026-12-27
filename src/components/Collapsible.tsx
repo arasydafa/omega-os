@@ -31,7 +31,7 @@ export function Collapsible({ title, open, defaultOpen = false, onOpenChange, ch
         aria-expanded={isOpen}
         aria-controls={`${id}-panel`}
         onClick={toggle}
-        className="flex w-full items-center gap-2 rounded-ot-sm py-1.5 text-left font-sans text-sm font-semibold text-ot-text outline-none transition-shadow focus-visible:shadow-ot-ring"
+        className="flex w-full items-center gap-2 rounded-ot-sm py-1.5 text-start font-sans text-sm font-semibold text-ot-text outline-none transition-shadow focus-visible:shadow-ot-ring"
       >
         <ChevronRight
           size={16}
@@ -41,7 +41,7 @@ export function Collapsible({ title, open, defaultOpen = false, onOpenChange, ch
         <span className="min-w-0 flex-1">{title}</span>
       </button>
       {isOpen ? (
-        <div id={`${id}-panel`} className="pb-1 pl-6 pt-1 font-sans text-sm text-ot-muted">
+        <div id={`${id}-panel`} className="pb-1 ps-6 pt-1 font-sans text-sm text-ot-muted">
           {children}
         </div>
       ) : null}

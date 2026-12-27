@@ -37,7 +37,7 @@ export function Field({ label, helper, error, required = false, children, classN
       <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
         {label}
         {required ? (
-          <span aria-hidden className="ml-0.5 text-danger">
+          <span aria-hidden className="ms-0.5 text-danger">
             *
           </span>
         ) : null}

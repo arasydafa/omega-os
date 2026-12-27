@@ -139,7 +139,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label={m.closeDialog}
-            className="ml-auto grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+            className="ms-auto grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
           >
             <X size={16} aria-hidden />
           </button>

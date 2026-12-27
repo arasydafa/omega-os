@@ -161,7 +161,7 @@ export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, 
         <span className="text-[13px] text-ot-muted">
           {renderedIds.size} nodes · {edges.length} edges · {Math.round(zoom * 100)}%
         </span>
-        <span className="ml-auto flex gap-1.5">
+        <span className="ms-auto flex gap-1.5">
           <button
             type="button"
             aria-label={m.zoomOut}

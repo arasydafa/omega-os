@@ -207,7 +207,7 @@ export function Table<T>({
                 key={col.key}
                 scope="col"
                 aria-sort={col.sortable ? (sortKey === col.key ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none') : undefined}
-                className={`px-3 py-2.5 font-semibold ${ALIGN[col.align ?? 'left']}`}
+                className={`px-3 py-2.5 font-semibold ${col.align ? ALIGN[col.align] : 'text-start'}`}
               >
                 {col.sortable ? (
                   <button
@@ -237,7 +237,7 @@ export function Table<T>({
                 <tr key={`loading-${i}`} className="border-t border-ot-border">
                   {selectable ? <td className="w-10 px-3 py-2.5" /> : null}
                   {columns.map((col) => (
-                    <td key={col.key} className={`px-3 py-2.5 ${ALIGN[col.align ?? 'left']}`}>
+                    <td key={col.key} className={`px-3 py-2.5 ${col.align ? ALIGN[col.align] : 'text-start'}`}>
                       {col.skeleton ?? (
                         <span
                           className={`flex ${
@@ -280,7 +280,7 @@ export function Table<T>({
                       </td>
                     ) : null}
                     {columns.map((col) => (
-                      <td key={col.key} className={`px-3 py-2.5 text-ot-text ${ALIGN[col.align ?? 'left']}`}>
+                      <td key={col.key} className={`px-3 py-2.5 text-ot-text ${col.align ? ALIGN[col.align] : 'text-start'}`}>
                         {col.render ? col.render(row, i) : ((row as Record<string, unknown>)[col.key] as ReactNode)}
                       </td>
                     ))}

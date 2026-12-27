@@ -57,7 +57,7 @@ export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, la
               className={`flex items-center gap-1 rounded-ot-sm transition-colors ${
                 selected ? 'bg-navy-bg' : 'hover:bg-ot-surface'
               }`}
-              style={{ paddingLeft: depth * 16 }}
+              style={{ paddingInlineStart: depth * 16 }}
             >
               {hasKids ? (
                 <button
@@ -84,7 +84,7 @@ export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, la
                 type="button"
                 data-tree-row
                 onClick={() => onSelect?.(node.id)}
-                className={`flex min-w-0 flex-1 items-center gap-2 rounded-ot-sm px-1.5 py-1.5 text-left text-sm ${
+                className={`flex min-w-0 flex-1 items-center gap-2 rounded-ot-sm px-1.5 py-1.5 text-start text-sm ${
                   selected ? 'font-semibold text-navy-text' : 'text-ot-text'
                 }`}
               >

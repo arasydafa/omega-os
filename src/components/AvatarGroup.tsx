@@ -20,7 +20,7 @@ export function AvatarGroup({ avatars, max = 4, size = 'md', className = '' }: A
   return (
     <span className={`inline-flex items-center font-sans ${className}`} role="group" aria-label={`${avatars.length} people`}>
       {shown.map((a, i) => (
-        <span key={a.name} style={{ zIndex: shown.length - i }} className="-ml-2 shrink-0 first:ml-0">
+        <span key={a.name} style={{ zIndex: shown.length - i }} className="-ms-2 shrink-0 first:ms-0">
           <span className="block rounded-full border-2 border-ot-bg">
             <Avatar name={a.name} src={a.src} size={size} />
           </span>
@@ -28,7 +28,7 @@ export function AvatarGroup({ avatars, max = 4, size = 'md', className = '' }: A
       ))}
       {rest > 0 ? (
         <span
-          className={`-ml-2 grid shrink-0 place-items-center rounded-full border-2 border-ot-bg bg-ot-surface-2 text-xs font-semibold text-ot-muted ${
+          className={`-ms-2 grid shrink-0 place-items-center rounded-full border-2 border-ot-bg bg-ot-surface-2 text-xs font-semibold text-ot-muted ${
             size === 'sm' ? 'h-8 w-8' : size === 'lg' ? 'h-12 w-12' : 'h-10 w-10'
           }`}
           aria-label={`${rest} more`}

@@ -196,7 +196,7 @@ export function Scatter({ points, series, width = 320, height = 220, label, clas
             className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[130%] whitespace-nowrap rounded-ot-sm border border-ot-border bg-ot-surface px-2 py-1 text-xs text-ot-text shadow-ot-md"
             style={{ left: `${(hover.cx / width) * 100}%`, top: `${(hover.cy / height) * 100}%` }}
           >
-            <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: hover.color }} />
+            <span className="me-1.5 inline-block h-2 w-2 rounded-full" style={{ background: hover.color }} />
             {hover.text}
           </div>
         ) : null}
