@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import { GripVertical } from 'lucide-react';
 import { useMessages } from '../messages.js';
@@ -38,18 +38,23 @@ export function SortableList({ items, onReorder, label, className = '' }: Sortab
   const handles = useRef(new Map<string, HTMLButtonElement>());
   // Moving a focused node in the DOM can blur it; that must not end a keyboard grab.
   const reordering = useRef(false);
+  const refocus = useRef<string | null>(null);
+
+  // Runs right after React has placed the moved row, before the next key can arrive.
+  useLayoutEffect(() => {
+    if (refocus.current) {
+      handles.current.get(refocus.current)?.focus();
+      refocus.current = null;
+      reordering.current = false;
+    }
+  });
 
   const index = (id: string) => items.findIndex((i) => i.id === id);
   const apply = (next: SortableItem[], id: string, text: (pos: number) => string, focus = false) => {
     reordering.current = focus;
+    if (focus) refocus.current = id; // keep keyboard focus on the moved handle after React re-orders the rows
     onReorder(next);
     setStatus(text(next.findIndex((i) => i.id === id) + 1));
-    // Keep keyboard focus on the moved handle after React re-orders the rows.
-    if (focus)
-      requestAnimationFrame(() => {
-        handles.current.get(id)?.focus();
-        reordering.current = false;
-      });
   };
 
   const onKey = (item: SortableItem) => (e: KeyboardEvent) => {

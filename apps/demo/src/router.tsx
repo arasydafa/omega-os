@@ -104,6 +104,7 @@ const PAGE_ROUTES: ReadonlyArray<readonly [string, string]> = [
   ['components/virtual-list', 'components/VirtualListPage'],
   ['components/resizable-panels', 'components/ResizablePanelsPage'],
   ['components/sortable-list', 'components/SortableListPage'],
+  ['components/sortable-board', 'components/SortableBoardPage'],
   ['components/tag', 'components/TagPage'],
   ['components/tooltip', 'components/TooltipPage'],
   ['components/tree-view', 'components/TreeViewPage'],

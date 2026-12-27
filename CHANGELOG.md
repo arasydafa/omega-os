@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `SortableBoard`: cards in several columns, moved inside a column or to another by dragging or with the keyboard (Space to grab, Up/Down within a column, Left/Right between columns following the reading direction, Escape to cancel), with live announcements. New `MessagesProvider` keys: `boardGrabbed`, `boardMoved`, `boardDropped`, `boardEmpty`.
 - Visual regression snapshots (`e2e/visual.spec.ts`): 16 docs pages in light and dark, compared in CI with Linux baselines. Intended changes are adopted from the images CI renders (`scripts/adopt-visual.sh`).
 - `SortableList`: reorder a vertical list by dragging a handle or with the keyboard (Space to grab, arrows to move, Escape to cancel), with live-region announcements that can be translated through `MessagesProvider` (new keys `reorder`, `sortGrabbed`, `sortMoved`, `sortDropped`, `sortCancelled`).
 - `ResizablePanels`: two or more panels split by handles that drag with the pointer and move with arrow keys, Shift+arrows, Home and End (separator role, min sizes, horizontal or vertical).
@@ -13,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `VirtualList`: renders only the rows in view (fixed row height) with `aria-posinset`/`aria-setsize`, so very long lists stay fast and announced correctly.
 
 ### Changed
+- `SortableList` restores keyboard focus right after React moves a row (layout effect instead of the next frame), so fast key repeat no longer drops keys.
 - `VirtualList` supports rows of different heights: `itemHeight` can be a function, and `measure` measures rows as they render (ResizeObserver). Equal heights work as before.
 - Date, range and time inputs use `unicode-bidi: plaintext`, so a formatted date reads correctly under `dir="rtl"` whatever the locale. The docs shell uses logical classes too (the "On this page" panel no longer overlaps the sidebar in RTL).
 - Right-to-left support: under `dir="rtl"` (on `<html>` or any ancestor) layouts mirror, prev/next and disclosure chevrons flip, the Switch knob and Carousel move the right way, and the arrow keys of Tabs, SegmentedControl, Rating, TreeView, ResizablePanels and the date pickers follow the reading direction. Charts, code, file and log viewers and OTP digits stay left-to-right on purpose. Side props (Drawer `side`, Tooltip/Popover `position`, Table `align`) keep their physical meaning. Direction is read from the DOM when a key is pressed, so no provider is needed.

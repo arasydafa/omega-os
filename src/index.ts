@@ -107,6 +107,8 @@ export { ResizablePanels } from './components/ResizablePanels.js';
 export type { ResizablePanel, ResizablePanelsProps } from './components/ResizablePanels.js';
 export { SortableList } from './components/SortableList.js';
 export type { SortableItem, SortableListProps } from './components/SortableList.js';
+export { SortableBoard } from './components/SortableBoard.js';
+export type { SortableBoardProps, SortableColumn } from './components/SortableBoard.js';
 
 export { Tag, TagInput } from './components/Tag.js';
 export type { TagInputProps, TagProps } from './components/Tag.js';

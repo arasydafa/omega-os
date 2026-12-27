@@ -71,6 +71,10 @@ export interface Messages {
   sortMoved: (name: string, pos: number, count: number) => string;
   sortDropped: (name: string, pos: number, count: number) => string;
   sortCancelled: (name: string) => string;
+  boardGrabbed: (name: string, column: string, pos: number, count: number) => string;
+  boardMoved: (name: string, column: string, pos: number, count: number) => string;
+  boardDropped: (name: string, column: string, pos: number, count: number) => string;
+  boardEmpty: string;
 }
 
 export const defaultMessages: Messages = {
@@ -131,6 +135,10 @@ export const defaultMessages: Messages = {
   sortMoved: (name, pos, count) => `${name} moved to position ${pos} of ${count}`,
   sortDropped: (name, pos, count) => `${name} dropped at position ${pos} of ${count}`,
   sortCancelled: (name) => `${name} returned to its original position`,
+  boardGrabbed: (name, column, pos, count) => `${name} grabbed in ${column}, position ${pos} of ${count}. Arrow keys move it, left and right change column, Space drops, Escape cancels.`,
+  boardMoved: (name, column, pos, count) => `${name} moved to ${column}, position ${pos} of ${count}`,
+  boardDropped: (name, column, pos, count) => `${name} dropped in ${column} at position ${pos} of ${count}`,
+  boardEmpty: 'No items',
 };
 
 const MessagesContext = createContext<Messages>(defaultMessages);
