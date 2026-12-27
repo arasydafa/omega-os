@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
@@ -22,6 +23,7 @@ export interface TreeViewProps {
 }
 
 export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, label = 'Tree', className = '' }: TreeViewProps) {
+  const m = useMessages();
   const [expanded, setExpanded] = useState<string[]>(defaultExpanded);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -60,7 +62,7 @@ export function TreeView({ nodes, selectedId, defaultExpanded = [], onSelect, la
               {hasKids ? (
                 <button
                   type="button"
-                  aria-label={`${open ? 'Collapse' : 'Expand'} ${typeof node.label === 'string' ? node.label : node.id}`}
+                  aria-label={`${open ? m.collapse : m.expand} ${typeof node.label === 'string' ? node.label : node.id}`}
                   onClick={() => toggle(node.id)}
                   onKeyDown={(e) => {
                     if (e.key === 'ArrowRight' && !open) {

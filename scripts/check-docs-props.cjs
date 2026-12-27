@@ -23,6 +23,7 @@ const PAGE_MAP = {
   'foundations/BreakpointsPage.tsx': null,
   'foundations/DarkModePage.tsx': null,
   'foundations/AccessibilityPage.tsx': null,
+  'foundations/LocalizationPage.tsx': ['MessagesProviderProps'],
   'foundations/ThemeCustomizationPage.tsx': null,
   'foundations/TypographyPage.tsx': null,
   'foundations/ColorsPage.tsx': null,

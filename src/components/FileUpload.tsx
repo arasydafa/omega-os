@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useId, useRef, useState } from 'react';
 import { FileText, UploadCloud, X } from 'lucide-react';
 
@@ -55,6 +56,7 @@ export function FileUpload({
   onFiles,
   className = '',
 }: FileUploadProps) {
+  const m = useMessages();
   const fieldId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const idRef = useRef(0);
@@ -155,7 +157,7 @@ export function FileUpload({
               <button
                 type="button"
                 onClick={() => remove(it.id)}
-                aria-label={`Remove ${it.file.name}`}
+                aria-label={m.remove(it.file.name)}
                 className="grid h-8 w-8 shrink-0 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
               >
                 <X size={15} aria-hidden />

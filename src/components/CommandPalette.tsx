@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Search, X } from 'lucide-react';
@@ -49,6 +50,7 @@ function haystack(item: PaletteItem): string {
 }
 
 export function CommandPalette({ items, open, defaultOpen = false, onOpenChange, placeholder = 'Type a command…', label = 'Command palette' }: CommandPaletteProps) {
+  const m = useMessages();
   const [innerOpen, setInnerOpen] = useState(defaultOpen);
   const [query, setQuery] = useState('');
   const [highlight, setHighlight] = useState(0);
@@ -110,7 +112,7 @@ export function CommandPalette({ items, open, defaultOpen = false, onOpenChange,
   let lastGroup: string | undefined;
   return (
     <div
-      className="fixed inset-0 z-ot-modal flex items-start justify-center bg-black/50 p-4 pt-[12vh] backdrop-blur-sm ot-anim-fade-in"
+      className="fixed inset-0 z-ot-modal flex items-start justify-center bg-black/50 p-4 pt-[12vh] backdrop-blur-[4px] ot-anim-fade-in"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
@@ -151,7 +153,7 @@ export function CommandPalette({ items, open, defaultOpen = false, onOpenChange,
           {query ? (
             <button
               type="button"
-              aria-label="Clear search"
+              aria-label={m.clearSearch}
               onClick={() => setQuery('')}
               className="grid h-7 w-7 shrink-0 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
             >
@@ -160,9 +162,9 @@ export function CommandPalette({ items, open, defaultOpen = false, onOpenChange,
           ) : null}
         </div>
         {filtered.length === 0 ? (
-          <EmptyState title="No matches" description={`Nothing found for “${query}”.`} />
+          <EmptyState title={m.noMatchesTitle} description={m.nothingFoundFor(query)} />
         ) : (
-          <ul role="listbox" aria-label="Matches" className="max-h-72 overflow-y-auto p-1.5">
+          <ul role="listbox" aria-label={m.matches} className="max-h-72 overflow-y-auto p-1.5">
             {filtered.map((item, i) => {
               const showGroup = item.group !== undefined && item.group !== lastGroup;
               lastGroup = item.group;

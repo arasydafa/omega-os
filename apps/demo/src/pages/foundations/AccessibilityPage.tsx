@@ -63,7 +63,7 @@ export function AccessibilityPage() {
         'Keep body text contrast at 4.5:1 or better, in both themes.',
       ]}
       prev={{ to: '/foundations/theme-customization', label: 'Theme customization' }}
-      next={{ to: '/components/accordion', label: 'Accordion' }}
+      next={{ to: '/foundations/localization', label: 'Localization' }}
     />
   );
 }

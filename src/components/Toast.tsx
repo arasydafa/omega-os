@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import {
   createContext,
   useCallback,
@@ -47,6 +48,7 @@ const DEFAULT_DURATION = 4000;
 const MAX_VISIBLE = 4;
 
 export function ToasterProvider({ children }: { children: ReactNode }) {
+  const m = useMessages();
   const [items, setItems] = useState<ToastItem[]>([]);
   const idRef = useRef(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -99,7 +101,7 @@ export function ToasterProvider({ children }: { children: ReactNode }) {
       {children}
       <div
         role="region"
-        aria-label="Notifications"
+        aria-label={m.notifications}
         className="fixed bottom-4 right-4 z-ot-toast grid w-[min(360px,calc(100vw-32px))] gap-2.5"
       >
         {items.map((t) => (

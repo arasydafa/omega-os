@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useMessages } from '../messages.js';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface PaginationProps {
@@ -31,10 +32,11 @@ const NAV =
   'inline-flex h-8 items-center gap-1.5 rounded-ot-sm border border-ot-border bg-transparent px-3 font-sans text-[13px] font-semibold text-ot-text transition-colors hover:bg-ot-surface disabled:cursor-not-allowed disabled:opacity-50';
 
 export function Pagination({ page, totalPages, onChange, maxVisible = 5, note }: PaginationProps) {
+  const m = useMessages();
   if (totalPages < 1) return null;
   const current = Math.min(Math.max(page, 1), totalPages);
   return (
-    <nav aria-label="Pagination" className="flex flex-wrap items-center gap-2 font-sans">
+    <nav aria-label={m.pagination} className="flex flex-wrap items-center gap-2 font-sans">
       <button type="button" className={NAV} disabled={current <= 1} onClick={() => onChange(current - 1)}>
         <ChevronLeft size={15} aria-hidden /> Prev
       </button>
@@ -47,7 +49,7 @@ export function Pagination({ page, totalPages, onChange, maxVisible = 5, note }:
           <button
             key={slot}
             type="button"
-            aria-label={`Page ${slot}`}
+            aria-label={m.page(slot)}
             aria-current={slot === current ? 'page' : undefined}
             onClick={() => onChange(slot)}
             className={`h-8 min-w-8 rounded-full px-2.5 text-[13px] font-semibold transition-colors ${

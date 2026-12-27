@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { useMessages } from '../messages.js';
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 
@@ -16,9 +17,10 @@ export interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ items, className = '' }: BreadcrumbsProps) {
+  const m = useMessages();
   if (items.length === 0) return null;
   return (
-    <nav aria-label="Breadcrumb" className={`font-sans text-[13px] ${className}`}>
+    <nav aria-label={m.breadcrumb} className={`font-sans text-[13px] ${className}`}>
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((crumb, i) => {
           const last = i === items.length - 1;

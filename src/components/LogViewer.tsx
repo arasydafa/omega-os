@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownToLine, Copy, Trash2 } from 'lucide-react';
 
@@ -32,6 +33,7 @@ const LEVEL_COLOR: Record<LogLevel, string> = {
 };
 
 export function LogViewer({ lines, maxLines = 2000, follow, defaultFollow = true, onClear, onCopy, className = '' }: LogViewerProps) {
+  const m = useMessages();
   const [innerFollow, setInnerFollow] = useState(defaultFollow);
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
@@ -70,7 +72,7 @@ export function LogViewer({ lines, maxLines = 2000, follow, defaultFollow = true
       <div className="flex flex-wrap items-center gap-2 border-b border-ot-border bg-ot-surface px-3.5 py-2">
         <div className="relative min-w-0 flex-1">
           <input
-            aria-label="Filter logs"
+            aria-label={m.filterLogs}
             value={query}
             placeholder="Filter…"
             onChange={(e) => setQuery(e.target.value)}
@@ -99,7 +101,7 @@ export function LogViewer({ lines, maxLines = 2000, follow, defaultFollow = true
           <button
             type="button"
             onClick={onClear}
-            aria-label="Clear logs"
+            aria-label={m.clearLogs}
             className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
           >
             <Trash2 size={15} aria-hidden />
@@ -109,7 +111,7 @@ export function LogViewer({ lines, maxLines = 2000, follow, defaultFollow = true
       <div
         ref={boxRef}
         role="log"
-        aria-label="Logs"
+        aria-label={m.logs}
         aria-live={following ? 'polite' : 'off'}
         className="scrollbar-thin h-64 overflow-y-auto bg-ot-bg p-3 font-mono text-[13px] leading-6"
       >

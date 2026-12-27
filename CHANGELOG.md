@@ -6,13 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `MessagesProvider`, `useMessages` and `defaultMessages`: translate the built-in labels that have no prop of their own (close and dismiss buttons, month and year navigation, number steppers, "No matches", carousel, pagination, logs and graph controls, and more). English stays the default and the output is unchanged without a provider. Docs: Foundations > Localization. Right-to-left layout and chart empty states are not covered yet.
 - Tailwind 4 support: `@omega-os/ui/tailwind.css` (theme, `dark` variant on the `.dark` class, `z-ot-*` utilities, pointer cursor for buttons, and an `@source` for the library, so no `content` config is needed). Same class names as the Tailwind 3 preset, which is unchanged. Peer range is now `tailwindcss ^3.3.0 || ^4.0.0`.
 - `npm run check:tailwind` and a CI job (`tailwind 4`): every class in `dist` must generate a rule in both Tailwind versions, and a Tailwind 4 consumer is built from the packed tarball.
 - `Divider`, `VisuallyHidden`, `RadioGroup`, `SegmentedControl`, `NumberInput`, `MultiSelect`, `ContextMenu`, `DateRangePicker` and `TimePicker`, each with a docs page.
 - `Tabs` (`defaultValue`) and `Switch` (`defaultChecked`) can now be used uncontrolled; `value`/`checked` and `onChange` are optional.
 
 ### Changed
-- Switch knob uses `shadow-ot-sm` and the MultiSelect chip remove button `rounded-[2px]`, so both render the same in Tailwind 3 and 4.
+- Switch knob uses `shadow-ot-sm`, the MultiSelect chip remove button `rounded-[2px]`, and the Modal, Drawer and CommandPalette backdrops `backdrop-blur-[4px]`, so they render the same in Tailwind 3 and 4 (`check:tailwind` now fails on names whose meaning changed in v4).
 - Dev tooling updated (Vitest 5, jsdom 29, Vite 8 for the docs app); `npm audit` reports 0 vulnerabilities at the root and in the docs app.
 - `ConfirmDialog`: a rejected `onConfirm` is logged and the dialog stays open instead of raising an unhandled rejection.
 - `WordCloud` and `GraphViewer` ignore pointer-capture errors.

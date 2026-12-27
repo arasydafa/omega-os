@@ -22,6 +22,7 @@ export const PAGE_INDEX: PageIndexEntry[] = [
   { id: 'motion', label: 'Motion', group: 'Foundations', to: '/foundations/motion', keywords: 'animation duration easing transition reduced motion fade pop slide' },
   { id: 'breakpoints', label: 'Breakpoints', group: 'Foundations', to: '/foundations/breakpoints', keywords: 'responsive mobile first sm md lg xl 2xl width screen' },
   { id: 'dark-mode', label: 'Dark mode', group: 'Foundations', to: '/foundations/dark-mode', keywords: 'theme toggle class reveal flash localStorage prefers-color-scheme' },
+  { id: 'localization', label: 'Localization', group: 'Foundations', to: '/foundations/localization', keywords: 'i18n translate language messages provider labels aria indonesian' },
   { id: 'accessibility', label: 'Accessibility', group: 'Foundations', to: '/foundations/accessibility', keywords: 'a11y keyboard focus aria screen reader contrast reduced motion label' },
   { id: 'theme-customization', label: 'Theme customization', group: 'Foundations', to: '/foundations/theme-customization', keywords: 'theme override css variables tailwind config rebrand brand color radius token reference scoped sand midnight' },
   { id: 'typography', label: 'Typography', group: 'Foundations', to: '/foundations/typography', keywords: 'font jakarta mono heading body muted scale type' },

@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -27,6 +28,7 @@ function focusables(root: HTMLElement): HTMLElement[] {
 }
 
 export function Drawer({ open, onClose, title, children, footer, side = 'right', icon }: DrawerProps) {
+  const m = useMessages();
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const prevFocus = useRef<Element | null>(null);
@@ -90,7 +92,7 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-ot-modal bg-black/50 backdrop-blur-sm ${
+      className={`fixed inset-0 z-ot-modal bg-black/50 backdrop-blur-[4px] ${
         closing ? 'ot-anim-fade-out' : 'ot-anim-fade-in'
       }`}
       onMouseDown={(e) => {
@@ -115,7 +117,7 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close dialog"
+            aria-label={m.closeDialog}
             className="ml-auto grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
           >
             <X size={16} aria-hidden />

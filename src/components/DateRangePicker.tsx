@@ -1,5 +1,6 @@
 'use client';
 
+import { useMessages } from '../messages.js';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { CalendarRange, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -62,6 +63,7 @@ export function DateRangePicker({
   disabled = false,
   className = '',
 }: DateRangePickerProps) {
+  const m = useMessages();
   const fieldId = useId();
   const [inner, setInner] = useState<DateRange>(defaultValue);
   const [open, setOpen] = useState(false);
@@ -188,7 +190,7 @@ export function DateRangePicker({
         {hasValue && !disabled ? (
           <button
             type="button"
-            aria-label="Clear range"
+            aria-label={m.clearRange}
             onClick={() => commit(EMPTY)}
             className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
           >
@@ -198,13 +200,13 @@ export function DateRangePicker({
         {open && !disabled ? (
           <div
             role="dialog"
-            aria-label={label ?? 'Choose date range'}
+            aria-label={label ?? m.chooseDateRange}
             className="ot-anim-pop-in absolute left-0 top-[calc(100%+8px)] z-ot-dropdown w-[19rem] max-w-[calc(100vw-2rem)] rounded-ot-md border border-ot-border bg-ot-surface p-3 shadow-ot-md"
           >
             <div className="mb-2 flex items-center justify-between">
               <button
                 type="button"
-                aria-label="Previous month"
+                aria-label={m.previousMonth}
                 onClick={() => moveMonth(-1)}
                 className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
               >
@@ -215,7 +217,7 @@ export function DateRangePicker({
               </p>
               <button
                 type="button"
-                aria-label="Next month"
+                aria-label={m.nextMonth}
                 onClick={() => moveMonth(1)}
                 className="grid h-8 w-8 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
               >
@@ -223,7 +225,7 @@ export function DateRangePicker({
               </button>
             </div>
             <p className="mb-2 font-sans text-xs text-ot-muted">
-              {!start || end ? 'Pick the first day.' : 'Pick the last day.'}
+              {!start || end ? m.pickFirstDay : m.pickLastDay}
             </p>
             <div role="grid" aria-label={monthLabel} className="grid grid-cols-7 gap-y-0.5">
               {weekdays.map((w, i) => (
