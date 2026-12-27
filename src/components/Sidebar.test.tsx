@@ -44,7 +44,7 @@ describe('Sidebar', () => {
     await user.click(screen.getByRole('button', { name: 'Tools' }));
     expect(screen.getByTestId('submenu-tools')).not.toHaveClass('invisible');
     await user.click(screen.getByRole('button', { name: 'VStack' }));
-    expect(onSelect).toHaveBeenCalledWith('vstack');
+    expect(onSelect).toHaveBeenCalledWith('vstack', expect.anything());
   });
 
   it('expands submenus down to level three and selects a grandchild', async () => {
@@ -54,7 +54,7 @@ describe('Sidebar', () => {
     await user.click(screen.getByRole('button', { name: 'Tools' }));
     await user.click(screen.getByRole('button', { name: 'VStack' }));
     await user.click(screen.getByRole('button', { name: 'Playground' }));
-    expect(onSelect).toHaveBeenCalledWith('playground');
+    expect(onSelect).toHaveBeenCalledWith('playground', expect.anything());
   });
 
   it('hides labels and submenus when collapsed', async () => {
@@ -65,6 +65,6 @@ describe('Sidebar', () => {
     expect(screen.queryByTestId('submenu-tools')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Tools' }));
     // Collapsed parent with children acts as a plain select.
-    expect(onSelect).toHaveBeenCalledWith('tools');
+    expect(onSelect).toHaveBeenCalledWith('tools', expect.anything());
   });
 });

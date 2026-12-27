@@ -11,7 +11,8 @@ export interface TreemapProps {
   data: TreemapDatum[];
   width?: number;
   height?: number;
-  onSelect?: (label: string) => void;
+  /** Called with the label and the data item that was chosen. */
+  onSelect?: (label: string, datum: TreemapDatum) => void;
   label?: string;
   className?: string;
 }
@@ -129,13 +130,13 @@ export function Treemap({ data, width = 320, height = 220, onSelect, label, clas
               role={onSelect ? 'button' : undefined}
               aria-label={onSelect ? r.datum.label : undefined}
               tabIndex={onSelect ? 0 : undefined}
-              onClick={onSelect ? () => onSelect(r.datum.label) : undefined}
+              onClick={onSelect ? () => onSelect(r.datum.label, r.datum) : undefined}
               onKeyDown={
                 onSelect
                   ? (e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        onSelect(r.datum.label);
+                        onSelect(r.datum.label, r.datum);
                       }
                     }
                   : undefined

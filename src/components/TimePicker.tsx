@@ -16,7 +16,7 @@ export interface TimePickerProps extends RootAttrs {
   value?: string | null;
   defaultValue?: string | null;
   onChange?: (time: string | null) => void;
-  label?: string;
+  label?: ReactNode;
   helper?: string;
   error?: string;
   /** Minute interval shown in the minutes column. Defaults to 5. */
@@ -191,7 +191,7 @@ export function TimePicker({
           {open && !disabled ? (
             <div
               role="dialog"
-              aria-label={label ?? m.chooseTime}
+              aria-label={typeof label === 'string' ? label : m.chooseTime}
               className="ot-anim-pop-in absolute start-0 top-[calc(100%+8px)] z-ot-dropdown flex gap-2 rounded-ot-md border border-ot-border bg-ot-surface p-2 shadow-ot-md"
             >
               {col(

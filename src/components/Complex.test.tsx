@@ -74,7 +74,7 @@ describe('TreeView', () => {
     expect(screen.queryByText('App.tsx')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Expand src' }));
     await user.click(screen.getByRole('button', { name: 'App.tsx' }));
-    expect(onSelect).toHaveBeenCalledWith('a');
+    expect(onSelect).toHaveBeenCalledWith('a', expect.anything());
   });
 });
 

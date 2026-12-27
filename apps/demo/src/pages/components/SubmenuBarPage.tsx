@@ -54,7 +54,7 @@ export function SubmenuBarPage() {
       ]}
       propsRows={[
         { name: 'links', type: 'SubmenuLink[]', defaultValue: '-', desc: 'Tabs: id, label, icon, active, count, href (renders a real link), onClick(event).' },
-        { name: 'onSelect', type: '(id) => void', defaultValue: '-', desc: 'Fires with the picked link id.' },
+        { name: 'onSelect', type: '(id, link) => void', defaultValue: '-', desc: 'Fires with the picked link id and the link.' },
         { name: 'label', type: 'string', defaultValue: "'Section'", desc: 'Accessible name for the strip.' },
         { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the nav.' },
       ]}

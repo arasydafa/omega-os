@@ -19,7 +19,8 @@ export interface SubmenuLink {
 
 export interface SubmenuBarProps {
   links: SubmenuLink[];
-  onSelect?: (id: string) => void;
+  /** Called with the id and the link that was chosen. */
+  onSelect?: (id: string, link: SubmenuLink) => void;
   label?: string;
   className?: string;
 }
@@ -55,7 +56,7 @@ export function SubmenuBar({ links, onSelect, label = 'Section', className = '' 
             aria-current={link.active ? 'page' : undefined}
             onClick={(e: MouseEvent<HTMLElement>) => {
               link.onClick?.(e);
-              onSelect?.(link.id);
+              onSelect?.(link.id, link);
             }}
             className={`relative flex shrink-0 items-center gap-2 px-3.5 py-2.5 text-sm outline-none transition-colors ${
               link.active ? 'font-semibold text-navy-text' : 'text-ot-muted hover:text-ot-text'

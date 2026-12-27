@@ -13,7 +13,8 @@ export interface WordDatum {
 
 export interface WordCloudProps {
   words: WordDatum[];
-  onSelect?: (text: string) => void;
+  /** Called with the word and its data item. */
+  onSelect?: (text: string, word: WordDatum) => void;
   label?: string;
   className?: string;
 }
@@ -175,7 +176,7 @@ export function WordCloud({ words, onSelect, label, className = '' }: WordCloudP
             key={w.text}
             type="button"
             onClick={() => {
-              if (o.x === 0 && o.y === 0) onSelect(w.text);
+              if (o.x === 0 && o.y === 0) onSelect(w.text, w);
             }}
             title={`${w.text}: ${w.weight}`}
             style={style}

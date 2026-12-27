@@ -61,7 +61,7 @@ export function GraphViewerPage() {
         { name: 'nodes', type: 'GraphNode[]', defaultValue: '-', desc: 'Nodes: id, label, optional sub and group.' },
         { name: 'edges', type: 'GraphEdge[]', defaultValue: '-', desc: 'Pairs of node ids.' },
         { name: 'selectedId', type: 'string | null', defaultValue: '-', desc: 'Highlighted node.' },
-        { name: 'onSelect', type: '(id) => void', defaultValue: '-', desc: 'Fires on node click.' },
+        { name: 'onSelect', type: '(id, node) => void', defaultValue: '-', desc: 'Fires on node click, with the node.' },
         { name: 'height', type: 'number', defaultValue: '320', desc: 'Viewport height in px.' },
         { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the viewport.' },
       ]}

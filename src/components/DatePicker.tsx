@@ -2,7 +2,7 @@
 
 import { useMessages } from '../messages.js';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
 import { isRtl } from '../direction.js';
@@ -17,7 +17,7 @@ export interface DatePickerProps extends RootAttrs {
   value?: string | null;
   defaultValue?: string | null;
   onChange?: (iso: string | null) => void;
-  label?: string;
+  label?: ReactNode;
   helper?: string;
   error?: string;
   /** ISO bounds, inclusive. */
@@ -226,7 +226,7 @@ export function DatePicker({
           {open && !disabled ? (
             <div
               role="dialog"
-              aria-label={label ?? m.chooseDate}
+              aria-label={typeof label === 'string' ? label : m.chooseDate}
               className="ot-anim-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-ot-dropdown rounded-ot-md border border-ot-border bg-ot-surface p-3 shadow-ot-md"
             >
               <div className="mb-2 flex items-center justify-between">

@@ -1,7 +1,7 @@
 'use client';
 
-import { forwardRef, useState } from 'react';
-import type { InputHTMLAttributes } from 'react';
+import { forwardRef, useId, useState } from 'react';
+import type { InputHTMLAttributes, ReactNode } from 'react';
 import { useMessages } from '../messages.js';
 
 export interface SliderProps
@@ -9,7 +9,7 @@ export interface SliderProps
     InputHTMLAttributes<HTMLInputElement>,
     'onChange' | 'value' | 'defaultValue' | 'type' | 'min' | 'max' | 'step' | 'disabled' | 'className'
   > {
-  label?: string;
+  label?: ReactNode;
   min?: number;
   max?: number;
   step?: number;
@@ -38,18 +38,26 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   ref,
 ) {
   const m = useMessages();
+  const labelId = useId();
   const [inner, setInner] = useState(defaultValue ?? min);
   const current = value ?? inner;
   return (
     <div className={`font-sans ${className}`}>
       {label || showValue ? (
         <div className="mb-1.5 flex items-center justify-between text-[13px]">
-          {label ? <span className="font-semibold text-ot-text">{label}</span> : <span />}
+          {label ? (
+            <span id={labelId} className="font-semibold text-ot-text">
+              {label}
+            </span>
+          ) : (
+            <span />
+          )}
           {showValue ? <span className="font-mono text-ot-muted">{current}</span> : null}
         </div>
       ) : null}
       <input
-        aria-label={label ?? m.slider}
+        aria-label={label ? undefined : m.slider}
+        aria-labelledby={label ? labelId : undefined}
         {...rest}
         ref={ref}
         type="range"

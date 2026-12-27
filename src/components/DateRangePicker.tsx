@@ -2,7 +2,7 @@
 
 import { useMessages } from '../messages.js';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { CalendarRange, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
 import { isRtl } from '../direction.js';
@@ -23,7 +23,7 @@ export interface DateRangePickerProps extends RootAttrs {
   defaultValue?: DateRange;
   /** Called when the range changes. A half-picked range has an end of null. */
   onChange?: (range: DateRange) => void;
-  label?: string;
+  label?: ReactNode;
   helper?: string;
   error?: string;
   /** ISO bounds, inclusive. */
@@ -211,7 +211,7 @@ export function DateRangePicker({
           {open && !disabled ? (
             <div
               role="dialog"
-              aria-label={label ?? m.chooseDateRange}
+              aria-label={typeof label === 'string' ? label : m.chooseDateRange}
               className="ot-anim-pop-in absolute start-0 top-[calc(100%+8px)] z-ot-dropdown w-[19rem] max-w-[calc(100vw-2rem)] rounded-ot-md border border-ot-border bg-ot-surface p-3 shadow-ot-md"
             >
               <div className="mb-2 flex items-center justify-between">

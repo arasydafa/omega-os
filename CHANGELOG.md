@@ -5,6 +5,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.0.0] - API consistency, real links, forms and attributes that reach the control
+
+### Breaking
+Migration guide with before and after: `docs/MIGRATION-2.md`.
+- `Table`: `onSort` and `onFilter` are removed. Use `onSortChange` and `onFilterChange`.
+- `Combobox.onChange` is `(value: string | null) => void`. New `clearable` shows a clear button that reports `null`.
+- `label` on `Combobox`, `MultiSelect`, `DatePicker`, `DateRangePicker`, `TimePicker`, `OtpInput` and `Slider` is a `ReactNode`, not a `string` (Slider and OtpInput name the control with `aria-labelledby`).
+- `onSelect` also receives the item as a second argument on `Sidebar`, `SubmenuBar`, `TreeView`, `GraphViewer`, `Treemap` and `WordCloud`. A handler that takes one argument still works; only an exact-argument assertion in a test breaks.
+
 ### Fixed
 - Composite controls (`Combobox`, `MultiSelect`, `NumberInput`, `DatePicker`, `DateRangePicker`, `TimePicker`, `OtpInput`) send `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid` and `aria-required` to the focusable element instead of the wrapper, so `<label htmlFor>` and `Field` reach the control and axe stays clean. A consumer `aria-label` now beats the default name on `Tabs`, `Rating` and `OtpInput`, and a consumer `onBlur` no longer replaces the closing logic of `Combobox` and `MultiSelect`. (Attribute forwarding landed in the previous change, which put these on the wrapper.)
 

@@ -64,7 +64,7 @@ export function MultiSelectPage() {
         { name: 'value', type: 'string[]', defaultValue: '-', desc: 'Controlled selection.' },
         { name: 'defaultValue', type: 'string[]', defaultValue: '[]', desc: 'Initial selection when uncontrolled.' },
         { name: 'onChange', type: '(value: string[]) => void', defaultValue: '-', desc: 'Called with the new selection.' },
-        { name: 'label', type: 'string', defaultValue: '-', desc: 'Label above the field.' },
+        { name: 'label', type: 'ReactNode', defaultValue: '-', desc: 'Label above the field.' },
         { name: 'name', type: 'string', defaultValue: '-', desc: 'Submits every selected value under this name, one hidden input each.' },
         { name: 'placeholder', type: 'string', defaultValue: "'Select…'", desc: 'Shown while nothing is picked.' },
         { name: 'helper', type: 'string', defaultValue: '-', desc: 'Muted text below the field.' },

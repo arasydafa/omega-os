@@ -44,7 +44,7 @@ export function WordCloudPage() {
       ]}
       propsRows={[
         { name: 'words', type: 'WordDatum[]', defaultValue: '-', desc: 'Words: text, weight, optional CSS color.' },
-        { name: 'onSelect', type: '(text) => void', defaultValue: '-', desc: 'Fires on word click.' },
+        { name: 'onSelect', type: '(text, word) => void', defaultValue: '-', desc: 'Fires on word click, with the data item.' },
         { name: 'label', type: 'string', defaultValue: '-', desc: 'Accessible name for the cloud.' },
         { name: 'className', type: 'string', defaultValue: "''", desc: 'Extra classes on the figure.' },
       ]}

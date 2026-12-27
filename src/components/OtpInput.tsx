@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
-import type { ClipboardEvent, KeyboardEvent } from 'react';
+import type { ClipboardEvent, KeyboardEvent, ReactNode } from 'react';
 import { useMessages } from '../messages.js';
 import { FormValue } from './FormValue.js';
 import { controlProps, splitControlAttrs } from '../native.js';
@@ -17,7 +17,7 @@ export interface OtpInputProps extends RootAttrs {
   onChange?: (value: string) => void;
   /** Called once when every box is filled. */
   onComplete?: (value: string) => void;
-  label?: string;
+  label?: ReactNode;
   helper?: string;
   error?: string;
   /** Accepted characters. Defaults to digits. */
@@ -46,6 +46,8 @@ export function OtpInput({
   const m = useMessages();
   const id = useId();
   const messageId = `${id}-msg`;
+  const labelId = `${id}-label`;
+  const textLabel = typeof label === 'string' ? label : undefined;
   const [inner, setInner] = useState(defaultValue.slice(0, length));
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const current = (value !== undefined ? value : inner).slice(0, length);
@@ -107,9 +109,10 @@ export function OtpInput({
           role="group"
           id={control.id}
           {...controlProps(control, { describedBy: error || helper ? messageId : undefined })}
-          aria-label={control['aria-label'] ?? label}
+          aria-label={control['aria-label'] ?? textLabel}
+          aria-labelledby={control['aria-labelledby'] ?? (textLabel === undefined && label && !control['aria-label'] ? labelId : undefined)}
         >
-          <p className="mb-1.5 font-sans text-[13px] font-semibold text-ot-text" aria-hidden>
+          <p id={labelId} className="mb-1.5 font-sans text-[13px] font-semibold text-ot-text" aria-hidden={textLabel !== undefined || undefined}>
             {label}
           </p>
           <div dir="ltr" className="flex gap-2">

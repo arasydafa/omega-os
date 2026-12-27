@@ -59,7 +59,7 @@ export function OtpInputPage() {
         { name: 'defaultValue', type: 'string', defaultValue: "''", desc: 'Initial value when uncontrolled.' },
         { name: 'onChange', type: '(value: string) => void', defaultValue: '-', desc: 'Called as the code changes.' },
         { name: 'onComplete', type: '(value: string) => void', defaultValue: '-', desc: 'Called once when every box is filled.' },
-        { name: 'label', type: 'string', defaultValue: "'One-time code'", desc: 'Visible label and the accessible name of the group.' },
+        { name: 'label', type: 'ReactNode', defaultValue: "'One-time code'", desc: 'Visible label and the accessible name of the group.' },
         { name: 'name', type: 'string', defaultValue: '-', desc: 'Submits the code through a plain form.' },
         { name: 'helper', type: 'string', defaultValue: '-', desc: 'Muted text under the boxes.' },
         { name: 'error', type: 'string', defaultValue: '-', desc: 'Error text. Replaces the helper and marks every box invalid.' },

@@ -52,8 +52,9 @@ export function ComboboxPage() {
       propsRows={[
         { name: 'options', type: 'ComboboxOption[]', defaultValue: '-', desc: 'Choices: value plus label.' },
         { name: 'value / defaultValue', type: 'string | null', defaultValue: 'null', desc: 'Controlled or uncontrolled selection.' },
-        { name: 'onChange', type: '(value) => void', defaultValue: '-', desc: 'Fires with the picked value.' },
-        { name: 'label', type: 'string', defaultValue: '-', desc: 'Field label.' },
+        { name: 'onChange', type: '(value: string | null) => void', defaultValue: '-', desc: 'Fires with the chosen value, or null when cleared (see clearable).' },
+        { name: 'clearable', type: 'boolean', defaultValue: 'false', desc: 'Shows a button that clears the selection and reports null.' },
+        { name: 'label', type: 'ReactNode', defaultValue: '-', desc: 'Field label.' },
         { name: 'name', type: 'string', defaultValue: '-', desc: 'Submits the selected value through a plain form (hidden input).' },
         { name: 'placeholder', type: 'string', defaultValue: "'Select…'", desc: 'Empty state text.' },
         { name: 'helper', type: 'string', defaultValue: '-', desc: 'Helper text. Hidden when error is set.' },

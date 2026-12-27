@@ -32,7 +32,8 @@ export interface SidebarProps {
   items: SidebarItemDef[];
   /** Rail mode: icons only, 64px wide. */
   collapsed?: boolean;
-  onSelect?: (id: string) => void;
+  /** Called with the id and the item (or child) that was chosen. */
+  onSelect?: (id: string, item: SidebarItemDef | SidebarChild) => void;
   label?: string;
   className?: string;
 }
@@ -49,9 +50,13 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
   const toggle = (id: string) =>
     setExpanded((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
-  const pick = (id: string, cb?: (e: MouseEvent<HTMLElement>) => void, e?: MouseEvent<HTMLElement>) => {
+  const pick = (
+    item: SidebarItemDef | SidebarChild,
+    cb?: (e: MouseEvent<HTMLElement>) => void,
+    e?: MouseEvent<HTMLElement>,
+  ) => {
     if (e) cb?.(e);
-    onSelect?.(id);
+    onSelect?.(item.id, item);
   };
 
   const renderChildren = (kids: SidebarChild[], open: boolean, testId: string, depth: number) => (
@@ -75,7 +80,7 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
                   aria-current={child.href && child.active ? 'page' : undefined}
                   onClick={(e: MouseEvent<HTMLElement>) => {
                     if (hasGrandkids) toggle(child.id);
-                    else pick(child.id, child.onClick, e);
+                    else pick(child, child.onClick, e);
                   }}
                   className={`flex w-full items-center gap-1.5 rounded-ot-sm px-2.5 py-2 text-start text-[13px] transition-colors ${
                     child.active
@@ -124,7 +129,7 @@ export function Sidebar({ items, collapsed = false, onSelect, label = 'Sidebar',
               aria-current={item.href && item.active ? 'page' : undefined}
               onClick={(e: MouseEvent<HTMLElement>) => {
                 if (hasKids && !collapsed) toggle(item.id);
-                else pick(item.id, item.onClick, e);
+                else pick(item, item.onClick, e);
               }}
               title={collapsed ? String(item.label) : undefined}
               className={`flex w-full items-center rounded-ot-md py-2.5 ot-transition-slow ${

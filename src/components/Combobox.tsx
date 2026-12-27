@@ -2,8 +2,8 @@
 
 import { useMessages } from '../messages.js';
 import { useId, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import type { KeyboardEvent, ReactNode } from 'react';
+import { Check, ChevronDown, X } from 'lucide-react';
 import { FormValue } from './FormValue.js';
 import { controlProps, splitControlAttrs } from '../native.js';
 import type { RootAttrs } from '../native.js';
@@ -19,8 +19,11 @@ export interface ComboboxProps extends RootAttrs {
   options: ComboboxOption[];
   value?: string | null;
   defaultValue?: string | null;
-  onChange?: (value: string) => void;
-  label?: string;
+  /** Receives the chosen value, or `null` when it is cleared (see `clearable`). */
+  onChange?: (value: string | null) => void;
+  /** Shows a button that clears the selection and reports `null`. */
+  clearable?: boolean;
+  label?: ReactNode;
   placeholder?: string;
   helper?: string;
   error?: string;
@@ -34,6 +37,7 @@ export function Combobox({
   value,
   defaultValue = null,
   onChange,
+  clearable = false,
   label,
   placeholder = 'Select…',
   helper,
@@ -64,7 +68,7 @@ export function Combobox({
     setHighlight(0);
   };
 
-  const pick = (val: string) => {
+  const pick = (val: string | null) => {
     if (value === undefined) setInner(val);
     onChange?.(val);
     close();
@@ -135,10 +139,20 @@ export function Combobox({
               if (!disabled) setOpen(true);
             }}
             onKeyDown={onKeyDown}
-            className={`h-10 w-full rounded-ot-md border bg-ot-bg pe-9 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
+            className={`h-10 w-full rounded-ot-md border bg-ot-bg ${clearable && selected ? 'pe-16' : 'pe-9'} font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
               error ? 'border-danger focus:border-danger' : 'border-ot-border'
             } px-3 disabled:cursor-not-allowed disabled:opacity-50`}
           />
+          {clearable && selected && !disabled ? (
+            <button
+              type="button"
+              aria-label={m.clearSelection}
+              onClick={() => pick(null)}
+              className="absolute end-9 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-ot-sm text-ot-muted transition-colors hover:bg-ot-surface-2 hover:text-ot-text"
+            >
+              <X size={14} aria-hidden />
+            </button>
+          ) : null}
           <ChevronDown
             size={16}
             aria-hidden

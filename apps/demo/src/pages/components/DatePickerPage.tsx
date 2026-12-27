@@ -57,7 +57,7 @@ export function DatePickerPage() {
       propsRows={[
         { name: 'value / defaultValue', type: 'string | null', defaultValue: 'null', desc: 'ISO date YYYY-MM-DD. Controlled or not.' },
         { name: 'onChange', type: '(iso | null) => void', defaultValue: '-', desc: 'Fires with the picked ISO date.' },
-        { name: 'label', type: 'string', defaultValue: '-', desc: 'Field label.' },
+        { name: 'label', type: 'ReactNode', defaultValue: '-', desc: 'Field label.' },
         { name: 'name', type: 'string', defaultValue: '-', desc: 'Submits the ISO date through a plain form.' },
         { name: 'helper', type: 'string', defaultValue: '-', desc: 'Helper text. Hidden when error is set.' },
         { name: 'error', type: 'string', defaultValue: '-', desc: 'Error text with maroon border.' },
