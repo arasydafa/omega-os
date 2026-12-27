@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import axe from 'axe-core';
 import { Button } from './Button.js';
 import { Input, Select, Textarea } from './Input.js';
 import { Checkbox, Radio } from './Choice.js';
@@ -21,6 +22,7 @@ import { Slider } from './Slider.js';
 import { Accordion } from './Accordion.js';
 import { Drawer } from './Drawer.js';
 import { Table } from './Table.js';
+import { Field } from './Field.js';
 import { TimePicker } from './TimePicker.js';
 import { DateRangePicker } from './DateRangePicker.js';
 import { DatePicker } from './DatePicker.js';
@@ -484,10 +486,80 @@ describe('composite controls forward attributes to their root', () => {
     for (const id of ['combo', 'multi', 'num', 'rating', 'otp', 'day', 'range', 'time', 'tabs', 'acc']) {
       expect(container.querySelector(`[data-testid="${id}"]`), id).not.toBeNull();
     }
-    expect(screen.getByTestId('combo')).toHaveAttribute('id', 'combo-root');
+    expect(screen.getByTestId('combo')).not.toHaveAttribute('id'); // id belongs to the input
     expect(screen.getByTestId('rating')).toHaveAttribute('role', 'radiogroup');
     expect(screen.getByTestId('tabs')).toHaveAttribute('role', 'tablist');
     await user.click(screen.getByRole('radio', { name: '3 of 5' }));
     expect(onChange).toHaveBeenCalledWith(3);
+  });
+});
+
+describe('composite controls: name and state go to the focusable element', () => {
+  it('id, aria-describedby, aria-invalid and aria-required land on the input, not the wrapper', async () => {
+    render(
+      <>
+        <Combobox label="Fruit" options={[]} id="f" aria-describedby="hint" aria-invalid data-testid="w1" />
+        <MultiSelect label="Tags" options={[]} id="t" aria-required data-testid="w2" />
+        <NumberInput label="Qty" id="q" aria-describedby="hint" data-testid="w3" />
+        <DatePicker label="Day" id="d" aria-describedby="hint" aria-invalid data-testid="w4" />
+        <DateRangePicker label="Range" id="r" data-testid="w5" />
+        <TimePicker label="At" id="a" data-testid="w6" />
+      </>,
+    );
+    const pairs: [string, string, string][] = [['w1', 'Fruit', 'f'], ['w2', 'Tags', 't'], ['w3', 'Qty', 'q'], ['w4', 'Day', 'd'], ['w5', 'Range', 'r'], ['w6', 'At', 'a']];
+    for (const [wrapper, name, id] of pairs) {
+      const control = screen.getByLabelText(name, { selector: 'input' });
+      expect(control, name).toHaveAttribute('id', id); // the label points at it
+      expect(screen.getByTestId(wrapper), name).not.toHaveAttribute('id');
+      expect(screen.getByTestId(wrapper), name).not.toHaveAttribute('aria-describedby');
+    }
+    expect(screen.getByLabelText('Fruit', { selector: 'input' })).toHaveAttribute('aria-describedby', 'hint');
+    expect(screen.getByLabelText('Fruit', { selector: 'input' })).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Tags', { selector: 'input' })).toHaveAttribute('aria-required', 'true');
+    expect(screen.getByLabelText('Day', { selector: 'input' })).toHaveAttribute('aria-describedby', 'hint');
+    // A wrapper div with aria-label or aria-describedby would be an axe violation; the controls must be clean.
+    const r = await axe.run(document.body, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
+    expect(r.violations.map((v) => v.id)).toEqual([]);
+  });
+
+  it('merges the consumer aria-describedby with the control\'s own message id', () => {
+    render(<Combobox label="Fruit" options={[]} helper="Pick one" aria-describedby="extra" />);
+    const ids = (screen.getByLabelText('Fruit', { selector: 'input' }).getAttribute('aria-describedby') ?? '').split(' ');
+    expect(ids).toHaveLength(2);
+    expect(ids[0]).toBe('extra');
+  });
+
+  it('an aria-label from the consumer beats the default name (Tabs, Rating, Slider-like groups)', () => {
+    render(
+      <>
+        <Tabs tabs={[{ id: 'a', label: 'A' }]} defaultValue="a" aria-label="Sections" />
+        <Rating aria-label="Quality" />
+        <OtpInput label="Code" aria-label="One-time code" length={4} />
+      </>,
+    );
+    expect(screen.getByRole('tablist', { name: 'Sections' })).toBeInTheDocument();
+    expect(screen.getByRole('radiogroup', { name: 'Quality' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'One-time code' })).toBeInTheDocument();
+  });
+
+  it('keeps the consumer onBlur and the control\'s own blur handling', async () => {
+    const user = userEvent.setup();
+    const onBlur = vi.fn();
+    render(
+      <>
+        <Combobox label="Fruit" options={[{ value: 'a', label: 'Apple' }]} onBlur={onBlur} />
+        <button type="button">Elsewhere</button>
+      </>,
+    );
+    await user.click(screen.getByLabelText('Fruit', { selector: 'input' }));
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Elsewhere' }));
+    expect(onBlur).toHaveBeenCalled();
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('works inside Field: the label reaches the control', () => {
+    render(<Field label="Due date">{(p) => <DatePicker label="Due" {...p} />}</Field>);
+    expect(screen.getAllByLabelText('Due date', { selector: 'input' })).toHaveLength(1);
   });
 });

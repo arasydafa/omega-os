@@ -5,6 +5,7 @@ import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { FormValue } from './FormValue.js';
+import { controlProps, splitControlAttrs } from '../native.js';
 import type { RootAttrs } from '../native.js';
 
 export interface ComboboxOption {
@@ -42,7 +43,9 @@ export function Combobox({
   ...rest
 }: ComboboxProps) {
   const m = useMessages();
+  const { control, root } = splitControlAttrs(rest);
   const fieldId = useId();
+  const inputId = control.id ?? fieldId;
   const listId = `${fieldId}-list`;
   const messageId = `${fieldId}-msg`;
   const optionId = (i: number) => `${fieldId}-opt-${i}`;
@@ -97,27 +100,28 @@ export function Combobox({
 
   return (
     <>
-      <div {...rest}
+      <div {...root}
         ref={rootRef}
         onBlur={(e) => {
+          root.onBlur?.(e);
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) close();
         }}
         className={className}
       >
         {label ? (
-          <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
+          <label htmlFor={inputId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
             {label}
           </label>
         ) : null}
         <div className="relative">
           <input
-            id={fieldId}
+            id={inputId}
+            {...controlProps(control, { describedBy: error || helper ? messageId : undefined, invalid: !!error })}
             role="combobox"
             aria-expanded={open && !disabled && filtered.length > 0}
             aria-autocomplete="list"
             aria-controls={open && !disabled && filtered.length > 0 ? listId : undefined}
             aria-activedescendant={open && !disabled && filtered.length > 0 ? optionId(highlight) : undefined}
-            aria-describedby={error || helper ? messageId : undefined}
             autoComplete="off"
             value={open ? query : (selected?.label ?? '')}
             placeholder={placeholder}
@@ -131,7 +135,6 @@ export function Combobox({
               if (!disabled) setOpen(true);
             }}
             onKeyDown={onKeyDown}
-            aria-invalid={error ? true : undefined}
             className={`h-10 w-full rounded-ot-md border bg-ot-bg pe-9 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
               error ? 'border-danger focus:border-danger' : 'border-ot-border'
             } px-3 disabled:cursor-not-allowed disabled:opacity-50`}

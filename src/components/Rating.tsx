@@ -84,7 +84,7 @@ export function Rating({
       <div {...rest}
         ref={rootRef}
         role="radiogroup"
-        aria-label={label ?? m.rating}
+        aria-label={rest['aria-label'] ?? label ?? m.rating}
         aria-readonly={readOnly || undefined}
         aria-disabled={disabled || undefined}
         onMouseLeave={() => setHover(null)}

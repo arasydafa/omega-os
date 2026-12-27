@@ -5,6 +5,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- Composite controls (`Combobox`, `MultiSelect`, `NumberInput`, `DatePicker`, `DateRangePicker`, `TimePicker`, `OtpInput`) send `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid` and `aria-required` to the focusable element instead of the wrapper, so `<label htmlFor>` and `Field` reach the control and axe stays clean. A consumer `aria-label` now beats the default name on `Tabs`, `Rating` and `OtpInput`, and a consumer `onBlur` no longer replaces the closing logic of `Combobox` and `MultiSelect`. (Attribute forwarding landed in the previous change, which put these on the wrapper.)
+
 ### Added
 - `Button` renders a link when given `href` (with `target` and `rel`; `rel="noopener noreferrer"` is added for `_blank`). A disabled or loading link has no `href`, is `aria-disabled`, leaves the tab order and ignores clicks.
 - `Combobox`, `MultiSelect`, `NumberInput`, `Rating`, `OtpInput`, the three pickers, `Tabs` and `Accordion` forward native attributes (`id`, `data-*`, `aria-*`, `style`, handlers) to their root element. Their own `role` and props are not overridable. (`data-*` was accepted by the types before but silently dropped.)

@@ -85,7 +85,7 @@ export function Tabs({ tabs, value: valueProp, defaultValue, onChange: onChangeP
   };
 
   return (
-    <div {...rest} ref={listRef} role="tablist" aria-label={label ?? m.tabs} className={`relative flex gap-1 font-sans ${className}`}>
+    <div {...rest} ref={listRef} role="tablist" aria-label={rest['aria-label'] ?? label ?? m.tabs} className={`relative flex gap-1 font-sans ${className}`}>
       {tabs.map((tab) => {
         const active = tab.id === value;
         return (

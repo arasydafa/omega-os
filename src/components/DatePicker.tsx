@@ -7,6 +7,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
 import { isRtl } from '../direction.js';
 import { FormValue } from './FormValue.js';
+import { controlProps, splitControlAttrs } from '../native.js';
 import type { RootAttrs } from '../native.js';
 
 export interface DatePickerProps extends RootAttrs {
@@ -69,7 +70,9 @@ export function DatePicker({
   ...rest
 }: DatePickerProps) {
   const m = useMessages();
+  const { control, root } = splitControlAttrs(rest);
   const fieldId = useId();
+  const inputId = control.id ?? fieldId;
   const [inner, setInner] = useState<string | null>(defaultValue);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -174,15 +177,16 @@ export function DatePicker({
 
   return (
     <>
-      <div {...rest} ref={rootRef} className={className}>
+      <div {...root} ref={rootRef} className={className}>
         {label ? (
-          <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
+          <label htmlFor={inputId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
             {label}
           </label>
         ) : null}
         <div className="relative">
           <input
-            id={fieldId}
+            id={inputId}
+            {...controlProps(control, { describedBy: undefined, invalid: !!error })}
             readOnly
             value={display}
             placeholder={placeholder}
@@ -201,7 +205,6 @@ export function DatePicker({
                 setOpen(true);
               }
             }}
-            aria-invalid={error ? true : undefined}
             aria-haspopup="dialog"
             className={`[unicode-bidi:plaintext] h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-sans text-sm text-ot-text outline-none transition-shadow placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
               error ? 'border-danger focus:border-danger' : 'border-ot-border'

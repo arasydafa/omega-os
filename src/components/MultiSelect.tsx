@@ -5,6 +5,7 @@ import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Check, ChevronDown, X } from 'lucide-react';
 import { FormValue } from './FormValue.js';
+import { controlProps, splitControlAttrs } from '../native.js';
 import type { RootAttrs } from '../native.js';
 
 export interface MultiSelectOption {
@@ -42,7 +43,9 @@ export function MultiSelect({
   ...rest
 }: MultiSelectProps) {
   const m = useMessages();
+  const { control, root } = splitControlAttrs(rest);
   const fieldId = useId();
+  const inputId = control.id ?? fieldId;
   const listId = `${fieldId}-list`;
   const messageId = `${fieldId}-msg`;
   const optionId = (i: number) => `${fieldId}-opt-${i}`;
@@ -101,14 +104,15 @@ export function MultiSelect({
 
   return (
     <>
-      <div {...rest}
+      <div {...root}
         onBlur={(e) => {
+          root.onBlur?.(e);
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) close();
         }}
         className={className}
       >
         {label ? (
-          <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
+          <label htmlFor={inputId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
             {label}
           </label>
         ) : null}
@@ -144,14 +148,13 @@ export function MultiSelect({
             ))}
             <input
               ref={inputRef}
-              id={fieldId}
+              id={inputId}
+              {...controlProps(control, { describedBy: error || helper ? messageId : undefined, invalid: !!error })}
               role="combobox"
               aria-expanded={open && !disabled && filtered.length > 0}
               aria-autocomplete="list"
               aria-controls={open && !disabled && filtered.length > 0 ? listId : undefined}
               aria-activedescendant={open && !disabled && filtered.length > 0 ? optionId(highlight) : undefined}
-              aria-describedby={error || helper ? messageId : undefined}
-              aria-invalid={error ? true : undefined}
               autoComplete="off"
               value={query}
               disabled={disabled}

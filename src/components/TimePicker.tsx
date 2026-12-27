@@ -6,6 +6,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Clock, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
 import { FormValue } from './FormValue.js';
+import { controlProps, splitControlAttrs } from '../native.js';
 import type { RootAttrs } from '../native.js';
 
 export interface TimePickerProps extends RootAttrs {
@@ -59,7 +60,9 @@ export function TimePicker({
   ...rest
 }: TimePickerProps) {
   const m = useMessages();
+  const { control, root } = splitControlAttrs(rest);
   const fieldId = useId();
+  const inputId = control.id ?? fieldId;
   const [inner, setInner] = useState<string | null>(defaultValue);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -148,22 +151,22 @@ export function TimePicker({
 
   return (
     <>
-      <div {...rest} ref={rootRef} className={className}>
+      <div {...root} ref={rootRef} className={className}>
         {label ? (
-          <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
+          <label htmlFor={inputId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
             {label}
           </label>
         ) : null}
         <div className="relative">
           <input
-            id={fieldId}
+            id={inputId}
+            {...controlProps(control, { describedBy: undefined, invalid: !!error })}
             readOnly
             value={current ?? ''}
             placeholder={placeholder}
             disabled={disabled}
             onFocus={() => !disabled && setOpen(true)}
             onClick={() => !disabled && setOpen(true)}
-            aria-invalid={error ? true : undefined}
             aria-haspopup="dialog"
             className={`[unicode-bidi:plaintext] h-10 w-full cursor-pointer rounded-ot-md border bg-ot-bg ps-3 pe-16 font-mono text-sm text-ot-text outline-none transition-shadow placeholder:font-sans placeholder:text-ot-muted focus:border-navy focus:shadow-ot-ring ${
               error ? 'border-danger focus:border-danger' : 'border-ot-border'

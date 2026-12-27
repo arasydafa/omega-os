@@ -5,6 +5,7 @@ import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { FormValue } from './FormValue.js';
+import { controlProps, splitControlAttrs } from '../native.js';
 import type { RootAttrs } from '../native.js';
 
 export interface NumberInputProps extends RootAttrs {
@@ -45,7 +46,9 @@ export function NumberInput({
   ...rest
 }: NumberInputProps) {
   const m = useMessages();
+  const { control, root } = splitControlAttrs(rest);
   const id = useId();
+  const inputId = control.id ?? id;
   const messageId = `${id}-msg`;
   const [inner, setInner] = useState<number | null>(defaultValue);
   const current = value !== undefined ? value : inner;
@@ -89,9 +92,9 @@ export function NumberInput({
 
   return (
     <>
-      <div {...rest} className={className}>
+      <div {...root} className={className}>
         {label ? (
-          <label htmlFor={id} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
+          <label htmlFor={inputId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
             {label}
           </label>
         ) : null}
@@ -104,15 +107,14 @@ export function NumberInput({
             <Minus size={14} aria-hidden />
           </button>
           <input
-            id={id}
+            id={inputId}
+            {...controlProps(control, { describedBy: error || helper ? messageId : undefined, invalid: !!error })}
             type="text"
             inputMode="decimal"
             role="spinbutton"
             aria-valuenow={current ?? undefined}
             aria-valuemin={min}
             aria-valuemax={max}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error || helper ? messageId : undefined}
             value={shown}
             placeholder={placeholder}
             disabled={disabled}
