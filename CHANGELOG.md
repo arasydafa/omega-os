@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `Navbar`, `Sidebar` and `SubmenuBar` items accept `href` and render a real link (middle-click, open in new tab, `aria-current`, router-friendly), and `onClick` now receives the click event so a client router can `preventDefault()`. Items without `href`, and parents with children, stay buttons.
 - `Accordion`: `value` / `defaultValue` (open ids) for controlled and uncontrolled use.
 - `Table`: `onSortChange` and `onFilterChange`; `onSort` and `onFilter` still work and are marked deprecated. `TableColumn.key` autocompletes the row's fields.
 - `Drawer`: `size` (`sm`, `md`, `lg`), `initialFocusRef` and `role`, the same as `Modal`. `SegmentedControlSize` is exported.

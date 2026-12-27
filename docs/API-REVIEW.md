@@ -12,7 +12,7 @@ An independent read of the public API (a fresh reviewer with no context from the
 | 7 | `label` is `ReactNode` on some fields and `string` on others, and invisible (aria-label) on Tabs, Stepper, Sidebar, Carousel, ToggleGroup, SegmentedControl | no to widen | Widen the form fields to `ReactNode`. Document or rename the invisible ones. |
 | 8 | Several controls have an optional `label` and no way to be named without one (DatePicker family, Combobox, MultiSelect) | no | Require `label` or `aria-label` through a union type. |
 | 11 | `TableColumn.key` is `string`, so a typo in a key fails silently | done | Now `Extract<keyof T, string> \| (string & {})`: autocompletes, and other strings still work for `render` columns. A typo cannot be rejected without breaking custom keys. |
-| 12 | Navbar, Sidebar and SubmenuBar items are buttons: no `href`, no middle-click or open in new tab, no router `Link` | no | Add `href` (and an anchor mode for Button). Breadcrumbs already has it. |
+| 12 | Navbar, Sidebar and SubmenuBar items were buttons only | done | `href` renders a real link and `onClick` gets the event. Still open: an anchor mode for `Button` itself. |
 | 13 | Size and tone scales differ (Button sm/md/lg, CopyButton sm/md, Spinner and Pie take numbers; Badge has 6 tones, Alert 4, Progress 5) | no | Export shared `Size` and `Tone` types and add `size` to the form controls. |
 | 14 | `Combobox` takes `value: string \| null` but `onChange(value: string)`: a clear cannot be reported | yes (callback param) | Make `onChange` `(value: string \| null)` in a major. |
 

@@ -69,7 +69,7 @@ export function SidebarPage() {
         },
       ]}
       propsRows={[
-        { name: 'items', type: 'SidebarItemDef[]', defaultValue: '-', desc: 'Rows: id, label, icon, active, onClick, children.' },
+        { name: 'items', type: 'SidebarItemDef[]', defaultValue: '-', desc: 'Rows: id, label, icon, active, href (a real link when there are no children), onClick(event), children.' },
         { name: 'collapsed', type: 'boolean', defaultValue: 'false', desc: 'Rail mode. Icons only, 64px wide.' },
         { name: 'onSelect', type: '(id) => void', defaultValue: '-', desc: 'Fires for leaf picks.' },
         { name: 'label', type: 'string', defaultValue: "'Sidebar'", desc: 'Accessible name for the nav.' },
