@@ -29,6 +29,7 @@ export const PAGE_INDEX: PageIndexEntry[] = [
   { id: 'colors', label: 'Colors', group: 'Foundations', to: '/foundations/colors', keywords: 'navy maroon status surface tint token palette blue yellow green' },
   { id: 'radius', label: 'Radius', group: 'Foundations', to: '/foundations/radius', keywords: 'rounded corner pill 8 12 16 20' },
   { id: 'icons', label: 'Icons', group: 'Foundations', to: '/foundations/icons', keywords: 'lucide emoji approved set meaning size' },
+  { id: 'field', label: 'Field', group: 'Forms', to: '/components/field', keywords: 'form label helper error required aria wrapper react-hook-form zod validation control' },
   { id: 'number-input', label: 'NumberInput', group: 'Forms', to: '/components/number-input', keywords: 'number stepper quantity plus minus spinbutton increment decimal' },
   { id: 'divider', label: 'Divider', group: 'Layout', to: '/components/divider', keywords: 'separator rule hr line horizontal vertical label or' },
   { id: 'visually-hidden', label: 'VisuallyHidden', group: 'Layout', to: '/components/visually-hidden', keywords: 'sr-only screen reader accessible text hidden' },

@@ -1,6 +1,40 @@
-import { Badge } from '@omega-os/ui';
+import { useState } from 'react';
+import { Badge, Button, Table } from '@omega-os/ui';
 import { ComponentPage } from '../ComponentPage.js';
 import { DataDemo } from '../showcase-sections.js';
+
+type Person = { id: number; name: string; role: string };
+const PEOPLE: Person[] = [
+  { id: 1, name: 'Alpha', role: 'Design' },
+  { id: 2, name: 'Bravo', role: 'Platform' },
+  { id: 3, name: 'Charlie', role: 'Security' },
+];
+
+function SelectableDemo() {
+  const [keys, setKeys] = useState<(string | number)[]>([2]);
+  return (
+    <div className="grid w-full gap-3">
+      <Table<Person>
+        selectable
+        selectedKeys={keys}
+        onSelectionChange={setKeys}
+        rowLabel={(r) => `Select ${r.name}`}
+        columns={[
+          { key: 'name', header: 'Name', sortable: true },
+          { key: 'role', header: 'Team', sortable: true },
+        ]}
+        rows={PEOPLE}
+        keyOf={(r) => r.id}
+      />
+      <div className="flex items-center gap-3">
+        <span className="font-mono text-xs text-ot-muted">selected: {JSON.stringify(keys)}</span>
+        <Button variant="secondary" size="sm" disabled={keys.length === 0} onClick={() => setKeys([])}>
+          Clear
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 export function TablePage() {
   return (
@@ -43,6 +77,23 @@ export function TablePage() {
           demo: <span className="text-sm text-ot-muted">Type in the filter box in the preview above.</span>,
         },
         {
+          id: 'selection',
+          title: 'Row selection',
+          desc: 'selectable adds a checkbox column and a select-all box that follows the current filter. Use selectedKeys with onSelectionChange to control it, or defaultSelectedKeys to start with some rows picked. Name each box with rowLabel.',
+          code: `const [keys, setKeys] = useState<(string | number)[]>([]);
+
+<Table
+  selectable
+  selectedKeys={keys}
+  onSelectionChange={setKeys}
+  rowLabel={(r) => \`Select \${r.name}\`}
+  columns={columns}
+  rows={rows}
+  keyOf={(r) => r.id}
+/>`,
+          demo: <SelectableDemo />,
+        },
+        {
           id: 'loading',
           title: 'Loading + empty',
           desc: 'loading swaps rows for skeleton bars (override per column with skeleton). Empty rows render emptyTitle/emptyDescription/emptyAction.',
@@ -55,7 +106,12 @@ export function TablePage() {
         { name: 'rows', type: 'T[]', defaultValue: '-', desc: 'Row data for the current page/slice.' },
         { name: 'keyOf', type: '(row, index) => string | number', defaultValue: '-', desc: 'Stable key per row.' },
         { name: 'selectedKey', type: 'string | number | null', defaultValue: '-', desc: 'Highlights one row; pair with onRowClick.' },
-        { name: 'onRowClick', type: '(row) => void', defaultValue: '-', desc: 'Row selection handler.' },
+        { name: 'onRowClick', type: '(row) => void', defaultValue: '-', desc: 'Row click handler.' },
+        { name: 'selectable', type: 'boolean', defaultValue: 'false', desc: 'Adds a checkbox column and a select-all box in the header.' },
+        { name: 'selectedKeys', type: '(string | number)[]', defaultValue: '-', desc: 'Controlled selection, as the keys returned by keyOf.' },
+        { name: 'defaultSelectedKeys', type: '(string | number)[]', defaultValue: '[]', desc: 'Initial selection when uncontrolled.' },
+        { name: 'onSelectionChange', type: '(keys) => void', defaultValue: '-', desc: 'Called with the new set of selected keys.' },
+        { name: 'rowLabel', type: '(row) => string', defaultValue: '-', desc: "Accessible name of a row's checkbox. Defaults to \"Select row\"." },
         { name: 'loading', type: 'boolean', defaultValue: 'false', desc: 'Swaps rows for skeletons.' },
         { name: 'loadingRows', type: 'number', defaultValue: '3', desc: 'Number of skeleton rows.' },
         { name: 'filterable', type: 'boolean', defaultValue: 'false', desc: 'Renders the filter box.' },

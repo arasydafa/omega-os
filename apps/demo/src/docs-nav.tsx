@@ -100,6 +100,7 @@ const NAV_GROUPS: NavGroup[] = [
     icon: <TextCursorInput size={16} />,
     items: [
       { label: 'Input', to: '/components/input' },
+      { label: 'Field', to: '/components/field' },
       { label: 'NumberInput', to: '/components/number-input' },
       { label: 'Select', to: '/components/select' },
       { label: 'Textarea', to: '/components/textarea' },
