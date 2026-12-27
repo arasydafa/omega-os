@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 // Pixel snapshots of a few docs pages, light and dark. Baselines are Linux Chromium
 // renders (what CI uses); on other systems the fonts differ, so the spec is skipped there.
-// Update them with: npm run test:visual:update (runs in the official Playwright image).
+// To adopt intended changes see CONTRIBUTING, "Visual snapshots".
 test.skip(process.platform !== 'linux', 'Baselines are Linux renders');
 
 const PAGES = [

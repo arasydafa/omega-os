@@ -113,6 +113,15 @@ jobs:
       # axe-core in a real browser on every docs route, light and dark. This also
       # catches a blank production build, which unit tests cannot see.
       - run: npm run test:e2e
+      # On a failure the rendered images are kept, so intended visual changes can be adopted
+      # as the new baselines (see CONTRIBUTING, "Visual snapshots").
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-actual
+          path: test-results/**/*-actual.png
+          if-no-files-found: ignore
+          retention-days: 7
 
   demo:
     runs-on: ubuntu-latest

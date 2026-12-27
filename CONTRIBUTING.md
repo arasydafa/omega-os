@@ -16,4 +16,6 @@ maroon for danger only. Releases are tagged by the maintainer; do not tag or pub
 
 ## Visual snapshots
 
-`e2e/visual.spec.ts` compares screenshots of 16 docs pages (light and dark) with baselines in `e2e/visual.spec.ts-snapshots`. The baselines are Linux Chromium renders, so the spec only runs on Linux (CI); on macOS and Windows it is skipped. When a component change is meant to look different, regenerate them with `npm run test:visual:update` (needs Docker), look at the changed images in the diff, and commit them with the change.
+`e2e/visual.spec.ts` compares screenshots of 16 docs pages (light and dark) with baselines in `e2e/visual.spec.ts-snapshots`. They are Linux Chromium renders from CI, so the spec only runs on Linux; on macOS and Windows it is skipped. Baselines made anywhere else (even the official Playwright Docker image) differ by about 1% of pixels, so do not generate them locally.
+
+When a change is meant to look different, CI fails and uploads the rendered images as the `visual-actual` artifact. Run `sh scripts/adopt-visual.sh <run-id>`, look at the changed images in the diff, and commit them with the change.

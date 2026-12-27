@@ -32,7 +32,6 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:visual:update": "sh scripts/update-visual.sh",
     "check:docs": "node scripts/check-docs-props.cjs",
     "check:preview": "node scripts/check-preview.cjs",
     "check:routes": "node scripts/check-routes.cjs",

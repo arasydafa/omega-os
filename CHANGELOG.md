@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- Visual regression snapshots (`e2e/visual.spec.ts`): 16 docs pages in light and dark, compared in CI with Linux baselines. `npm run test:visual:update` regenerates them in the official Playwright Docker image.
+- Visual regression snapshots (`e2e/visual.spec.ts`): 16 docs pages in light and dark, compared in CI with Linux baselines. Intended changes are adopted from the images CI renders (`scripts/adopt-visual.sh`).
 - `SortableList`: reorder a vertical list by dragging a handle or with the keyboard (Space to grab, arrows to move, Escape to cancel), with live-region announcements that can be translated through `MessagesProvider` (new keys `reorder`, `sortGrabbed`, `sortMoved`, `sortDropped`, `sortCancelled`).
 - `ResizablePanels`: two or more panels split by handles that drag with the pointer and move with arrow keys, Shift+arrows, Home and End (separator role, min sizes, horizontal or vertical).
 - `HoverCard`: a preview that opens on hover or focus with open and close delays, ignores touch, and closes on ESC.
