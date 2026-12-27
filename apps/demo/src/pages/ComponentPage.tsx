@@ -136,10 +136,10 @@ function VariantCard({ v }: { v: VariantDef }) {
 function SectionRail({ items }: { items: { id: string; label: string }[] }) {
   const active = useScrollSpy(items.map((s) => `doc-${s.id}`));
   return (
-    <aside aria-label="On this page" className="absolute inset-y-0 left-full ml-8 hidden w-40 2xl:block">
+    <aside aria-label="On this page" className="absolute inset-y-0 start-full ms-8 hidden w-40 2xl:block">
       <div className="sticky top-28">
         <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-ot-muted">On this page</p>
-        <ul className="grid gap-0.5 border-l border-ot-border text-[13px]">
+        <ul className="grid gap-0.5 border-s border-ot-border text-[13px]">
           {items.map((s) => {
             const on = active === `doc-${s.id}`;
             return (
@@ -148,7 +148,7 @@ function SectionRail({ items }: { items: { id: string; label: string }[] }) {
                   type="button"
                   onClick={() => scrollToId(`doc-${s.id}`)}
                   aria-current={on ? 'location' : undefined}
-                  className={`-ml-px w-full border-l-2 py-1 pl-3 text-left transition-colors ${
+                  className={`-ms-px w-full border-s-2 py-1 ps-3 text-start transition-colors ${
                     on ? 'border-navy font-semibold text-navy-text' : 'border-transparent text-ot-muted hover:text-ot-text'
                   }`}
                 >
@@ -276,7 +276,7 @@ export function ComponentPage(props: ComponentPageProps) {
         <section id="doc-access" className="mt-4 scroll-mt-36 rounded-ot-lg border border-ot-border bg-ot-surface p-5">
           <h2 className="mb-1 text-lg font-bold">Accessibility</h2>
           <p className="mb-4 text-sm text-ot-muted">Keyboard and screen-reader behavior.</p>
-          <ul className="grid list-disc gap-1.5 pl-5 text-sm text-ot-muted">
+          <ul className="grid list-disc gap-1.5 ps-5 text-sm text-ot-muted">
             {a11y.map((note) => (
               <li key={note}>{note}</li>
             ))}
@@ -287,7 +287,7 @@ export function ComponentPage(props: ComponentPageProps) {
       <section id="doc-rules" className="mt-4 scroll-mt-36 rounded-ot-lg border border-ot-border bg-ot-surface p-5">
         <h2 className="mb-1 text-lg font-bold">Rules</h2>
         <p className="mb-4 text-sm text-ot-muted">Design-system constraints every usage must follow.</p>
-        <ul className="grid list-disc gap-1.5 pl-5 text-sm text-ot-muted">
+        <ul className="grid list-disc gap-1.5 ps-5 text-sm text-ot-muted">
           {rules.map((rule) => (
             <li key={rule}>{rule}</li>
           ))}

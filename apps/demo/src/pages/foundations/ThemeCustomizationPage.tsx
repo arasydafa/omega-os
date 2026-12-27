@@ -196,7 +196,7 @@ module.exports = {
       </Section>
 
       <Section id="validate" title="3. Check your theme" sub="Before you ship a custom theme.">
-        <ul className="grid list-disc gap-1.5 pl-5 text-sm text-ot-muted">
+        <ul className="grid list-disc gap-1.5 ps-5 text-sm text-ot-muted">
           <li>Body text contrast is 4.5:1 or better on every surface, in light and dark.</li>
           <li>Status colors are still told apart without color alone, because each carries an icon or text.</li>
           <li>
@@ -216,7 +216,7 @@ module.exports = {
               {g.label}
             </p>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[480px] text-left text-[13px]">
+              <table className="w-full min-w-[480px] text-start text-[13px]">
                 <thead className="sr-only">
                   <tr>
                     <th>Variable</th>
