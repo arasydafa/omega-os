@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `Button` renders a link when given `href` (with `target` and `rel`; `rel="noopener noreferrer"` is added for `_blank`). A disabled or loading link has no `href`, is `aria-disabled`, leaves the tab order and ignores clicks.
+- `Combobox`, `MultiSelect`, `NumberInput`, `Rating`, `OtpInput`, the three pickers, `Tabs` and `Accordion` forward native attributes (`id`, `data-*`, `aria-*`, `style`, handlers) to their root element. Their own `role` and props are not overridable. (`data-*` was accepted by the types before but silently dropped.)
 - `name` on `Combobox`, `MultiSelect`, `NumberInput`, `Rating`, `OtpInput`, `DatePicker`, `TimePicker` and `DateRangePicker` (`<name>-start` and `<name>-end`): the value goes into a plain `<form>` through hidden inputs, like a native control. Nothing is submitted without a name or for an empty value.
 - `Card`, `Badge`, `Alert`, `EmptyState` and `Progress` forward native attributes (`id`, `data-*`, `aria-*`, handlers) to their root. `Alert` and `Progress` keep their own `role`. `Dropdown` and `Tooltip` take a `className`.
 - `Navbar`, `Sidebar` and `SubmenuBar` items accept `href` and render a real link (middle-click, open in new tab, `aria-current`, router-friendly), and `onClick` now receives the click event so a client router can `preventDefault()`. Items without `href`, and parents with children, stay buttons.

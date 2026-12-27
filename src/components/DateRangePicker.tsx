@@ -7,6 +7,7 @@ import { CalendarRange, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
 import { isRtl } from '../direction.js';
 import { FormValue } from './FormValue.js';
+import type { RootAttrs } from '../native.js';
 
 export interface DateRange {
   /** ISO date YYYY-MM-DD, or null. */
@@ -14,7 +15,7 @@ export interface DateRange {
   end: string | null;
 }
 
-export interface DateRangePickerProps {
+export interface DateRangePickerProps extends RootAttrs {
   /** Submits `<name>-start` and `<name>-end` through a plain form. */
   name?: string;
   value?: DateRange;
@@ -67,6 +68,7 @@ export function DateRangePicker({
   placeholder = 'Pick a date range',
   disabled = false,
   className = '',
+  ...rest
 }: DateRangePickerProps) {
   const m = useMessages();
   const fieldId = useId();
@@ -169,7 +171,7 @@ export function DateRangePicker({
 
   return (
     <>
-      <div ref={rootRef} className={className}>
+      <div {...rest} ref={rootRef} className={className}>
         {label ? (
           <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
             {label}

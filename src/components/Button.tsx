@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react';
 import { Spinner } from './Spinner.js';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'solid' | 'danger' | 'ghost' | 'inverse' | 'inverse-outline';
@@ -12,6 +12,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: ReactNode;
   /** Shows a spinner and disables the button. */
   loading?: boolean;
+  /** Renders a link that looks like the button (navigation, middle-click, open in new tab). The `ref` is then the anchor element. */
+  href?: string;
+  /** Link only: where to open it, e.g. `_blank`. `rel="noopener noreferrer"` is added for `_blank` unless you set `rel`. */
+  target?: string;
+  /** Link only. */
+  rel?: string;
 }
 
 const VARIANTS: Record<ButtonVariant, string> = {
@@ -32,16 +38,43 @@ const SIZES: Record<ButtonSize, string> = {
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'primary', size = 'md', icon, loading = false, disabled, className = '', children, ...rest },
+  { variant = 'primary', size = 'md', icon, loading = false, disabled, className = '', children, href, target, rel, ...rest },
   ref,
 ) {
   const isDisabled = disabled || loading;
+  const classes = `inline-flex items-center justify-center gap-2 border border-transparent font-sans font-semibold transition-colors ${
+    isDisabled ? 'opacity-50 cursor-not-allowed' : ''
+  } ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
+  if (href !== undefined) {
+    // A link cannot be disabled, so it is marked, taken out of the tab order and made inert.
+    const { type: _type, onClick, ...anchorRest } = rest;
+    void _type;
+    return (
+      <a
+        ref={ref as never}
+        href={isDisabled ? undefined : href}
+        target={target}
+        rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
+        aria-disabled={isDisabled || undefined}
+        tabIndex={isDisabled ? -1 : undefined}
+        className={`${classes} no-underline`}
+        {...(anchorRest as object)}
+        onClick={(e) => {
+          if (isDisabled) e.preventDefault();
+          else onClick?.(e as unknown as MouseEvent<HTMLButtonElement>);
+        }}
+      >
+        {loading ? <Spinner size={16} /> : icon}
+        {children}
+      </a>
+    );
+  }
   return (
     <button
       ref={ref}
       type="button"
       disabled={isDisabled}
-      className={`inline-flex items-center justify-center gap-2 border border-transparent font-sans font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`${classes} disabled:opacity-50 disabled:cursor-not-allowed`}
       {...rest}
     >
       {loading ? <Spinner size={16} /> : icon}

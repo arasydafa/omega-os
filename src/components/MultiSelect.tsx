@@ -5,13 +5,14 @@ import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Check, ChevronDown, X } from 'lucide-react';
 import { FormValue } from './FormValue.js';
+import type { RootAttrs } from '../native.js';
 
 export interface MultiSelectOption {
   value: string;
   label: string;
 }
 
-export interface MultiSelectProps {
+export interface MultiSelectProps extends RootAttrs {
   /** Submits every selected value under this name (one hidden input each). */
   name?: string;
   options: MultiSelectOption[];
@@ -38,6 +39,7 @@ export function MultiSelect({
   error,
   disabled = false,
   className = '',
+  ...rest
 }: MultiSelectProps) {
   const m = useMessages();
   const fieldId = useId();
@@ -99,7 +101,7 @@ export function MultiSelect({
 
   return (
     <>
-      <div
+      <div {...rest}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) close();
         }}

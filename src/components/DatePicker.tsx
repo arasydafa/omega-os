@@ -7,8 +7,9 @@ import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
 import { isRtl } from '../direction.js';
 import { FormValue } from './FormValue.js';
+import type { RootAttrs } from '../native.js';
 
-export interface DatePickerProps {
+export interface DatePickerProps extends RootAttrs {
   /** Submits the ISO date through a plain form. */
   name?: string;
   /** ISO date YYYY-MM-DD. */
@@ -65,6 +66,7 @@ export function DatePicker({
   placeholder = 'Pick a date',
   disabled = false,
   className = '',
+  ...rest
 }: DatePickerProps) {
   const m = useMessages();
   const fieldId = useId();
@@ -172,7 +174,7 @@ export function DatePicker({
 
   return (
     <>
-      <div ref={rootRef} className={className}>
+      <div {...rest} ref={rootRef} className={className}>
         {label ? (
           <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
             {label}

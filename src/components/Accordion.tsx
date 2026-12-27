@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
+import type { RootAttrs } from '../native.js';
 
 export interface AccordionItemDef {
   id: string;
@@ -11,7 +12,7 @@ export interface AccordionItemDef {
   defaultOpen?: boolean;
 }
 
-export interface AccordionProps {
+export interface AccordionProps extends RootAttrs {
   items: AccordionItemDef[];
   /** Single allows one open panel, multiple allows many. Defaults to single. */
   mode?: 'single' | 'multiple';
@@ -23,7 +24,7 @@ export interface AccordionProps {
   className?: string;
 }
 
-export function Accordion({ items, mode = 'single', value, defaultValue, onChange, className = '' }: AccordionProps) {
+export function Accordion({ items, mode = 'single', value, defaultValue, onChange, className = '' , ...rest }: AccordionProps) {
   const [inner, setInner] = useState<string[]>(() => defaultValue ?? items.filter((i) => i.defaultOpen).map((i) => i.id));
   const open = value ?? inner;
   const headerRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -50,7 +51,7 @@ export function Accordion({ items, mode = 'single', value, defaultValue, onChang
   };
 
   return (
-    <div className={`grid gap-2 font-sans ${className}`}>
+    <div {...rest} className={`grid gap-2 font-sans ${className}`}>
       {items.map((item) => {
         const isOpen = open.includes(item.id);
         return (

@@ -6,8 +6,9 @@ import { useMessages } from '../messages.js';
 import { Star } from 'lucide-react';
 import { isRtl } from '../direction.js';
 import { FormValue } from './FormValue.js';
+import type { RootAttrs } from '../native.js';
 
-export interface RatingProps {
+export interface RatingProps extends RootAttrs {
   /** Submits the rating through a plain form (nothing while 0). */
   name?: string;
   /** 0 means no rating. */
@@ -32,6 +33,7 @@ export function Rating({
   readOnly = false,
   disabled = false,
   className = '',
+  ...rest
 }: RatingProps) {
   const m = useMessages();
   const id = useId();
@@ -79,7 +81,7 @@ export function Rating({
 
   return (
     <>
-      <div
+      <div {...rest}
         ref={rootRef}
         role="radiogroup"
         aria-label={label ?? m.rating}

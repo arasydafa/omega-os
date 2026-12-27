@@ -462,3 +462,32 @@ describe('custom controls post through a plain form', () => {
     expect(values(container.querySelector('form') as HTMLFormElement)).toEqual([]);
   });
 });
+
+describe('composite controls forward attributes to their root', () => {
+  it('passes id, data-* and aria-* through, and keeps its own role and handlers', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const { container } = render(
+      <>
+        <Combobox label="Fruit" options={[{ value: 'a', label: 'Apple' }]} data-testid="combo" id="combo-root" />
+        <MultiSelect label="Tags" options={[{ value: 'x', label: 'X' }]} data-testid="multi" />
+        <NumberInput label="Qty" data-testid="num" />
+        <Rating data-testid="rating" onChange={onChange} />
+        <OtpInput label="Code" data-testid="otp" length={4} />
+        <DatePicker label="Day" data-testid="day" />
+        <DateRangePicker label="Range" data-testid="range" />
+        <TimePicker label="At" data-testid="time" />
+        <Tabs tabs={[{ id: 'a', label: 'A' }]} defaultValue="a" data-testid="tabs" />
+        <Accordion items={[{ id: 'a', title: 'T', content: 'C' }]} data-testid="acc" />
+      </>,
+    );
+    for (const id of ['combo', 'multi', 'num', 'rating', 'otp', 'day', 'range', 'time', 'tabs', 'acc']) {
+      expect(container.querySelector(`[data-testid="${id}"]`), id).not.toBeNull();
+    }
+    expect(screen.getByTestId('combo')).toHaveAttribute('id', 'combo-root');
+    expect(screen.getByTestId('rating')).toHaveAttribute('role', 'radiogroup');
+    expect(screen.getByTestId('tabs')).toHaveAttribute('role', 'tablist');
+    await user.click(screen.getByRole('radio', { name: '3 of 5' }));
+    expect(onChange).toHaveBeenCalledWith(3);
+  });
+});
