@@ -27,6 +27,16 @@ const SEGMENT_BG: Record<TimingSegmentTone, string> = {
   grey: 'bg-ot-surface-2',
 };
 
+// Text on a segment: status colours are deep in light mode and pastel in dark mode.
+const SEGMENT_TEXT: Record<TimingSegmentTone, string> = {
+  navy: 'text-white',
+  info: 'text-white dark:text-ot-bg',
+  warning: 'text-white dark:text-ot-bg',
+  success: 'text-white dark:text-ot-bg',
+  danger: 'text-white dark:text-ot-bg',
+  grey: 'text-ot-text',
+};
+
 const LEGEND_TEXT: Record<TimingSegmentTone, string> = {
   navy: 'text-navy-text',
   info: 'text-info',
@@ -53,7 +63,7 @@ export function TimingBar({ segments, unit = 'ms', totalLabel = 'Total', label, 
               key={s.id}
               title={`${s.label}: ${s.value.toFixed(1)}${unit}`}
               style={{ width: `${pct}%` }}
-              className={`flex h-full items-center justify-center overflow-hidden whitespace-nowrap text-[10px] font-semibold text-white ot-chart-resize ${SEGMENT_BG[s.tone ?? 'navy']}`}
+              className={`flex h-full items-center justify-center overflow-hidden whitespace-nowrap text-[10px] font-semibold ot-chart-resize ${SEGMENT_TEXT[s.tone ?? 'navy']} ${SEGMENT_BG[s.tone ?? 'navy']}`}
             >
               {s.value >= 0.1 ? `${s.value.toFixed(1)}${unit}` : ''}
             </div>

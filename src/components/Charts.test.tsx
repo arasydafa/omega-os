@@ -39,9 +39,9 @@ describe('Pie', () => {
       />,
     );
     expect(screen.getByText('67%')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Toggle Docs' }));
+    await user.click(screen.getByRole('button', { name: /Toggle Docs/ }));
     expect(screen.getByText('100%')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Toggle Docs' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: /Toggle Docs/ })).toHaveAttribute('aria-pressed', 'false');
   });
 });
 

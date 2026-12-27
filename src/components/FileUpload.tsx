@@ -96,7 +96,7 @@ export function FileUpload({
       <div
         role="button"
         tabIndex={disabled ? undefined : 0}
-        aria-labelledby={`${fieldId}-label`}
+        aria-describedby={`${fieldId}-label`}
         aria-disabled={disabled || undefined}
         onClick={() => {
           if (!disabled) inputRef.current?.click();
@@ -131,7 +131,8 @@ export function FileUpload({
           accept={accept}
           multiple={multiple}
           disabled={disabled}
-          className="sr-only"
+          hidden
+          tabIndex={-1}
           onChange={(e) => {
             if (e.target.files) addFiles(e.target.files);
             e.target.value = '';

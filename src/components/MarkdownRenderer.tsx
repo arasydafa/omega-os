@@ -11,7 +11,7 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
         <span className="min-w-0 flex-1 truncate font-mono text-xs text-ot-muted">{language || 'code'}</span>
         <CopyButton text={code} />
       </div>
-      <pre className="scrollbar-thin overflow-x-auto bg-ot-bg p-3 font-mono text-[13px] leading-6 text-ot-text">
+      <pre tabIndex={0} className="scrollbar-thin overflow-x-auto bg-ot-bg p-3 font-mono text-[13px] leading-6 text-ot-text">
         <code>{code}</code>
       </pre>
     </div>

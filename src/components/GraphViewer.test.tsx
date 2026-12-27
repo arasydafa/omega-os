@@ -25,7 +25,7 @@ describe('GraphViewer', () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
     render(<GraphViewer nodes={NODES} edges={EDGES} onSelect={onSelect} />);
-    await user.click(screen.getByRole('button', { name: /Node Auth/ }));
+    await user.click(screen.getByRole('button', { name: /^Auth/ }));
     expect(onSelect).toHaveBeenCalledWith('auth');
   });
 
@@ -34,7 +34,7 @@ describe('GraphViewer', () => {
     expect(screen.getByText(/100%/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Zoom in' }));
     expect(screen.getByText(/125%/)).toBeInTheDocument();
-    const svg = screen.getByRole('img', { name: /Graph with 3 nodes/ });
+    const svg = screen.getByRole('group', { name: /Graph with 3 nodes/ });
     fireEvent.wheel(svg, { deltaY: 100 });
     expect(screen.getByText(/115%/)).toBeInTheDocument();
     // Wheel over the graph must not bubble a scrollable default.

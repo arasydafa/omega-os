@@ -19,8 +19,8 @@ export interface WordCloudProps {
 }
 
 const PALETTE = [
-  'var(--ot-navy)',
-  'var(--ot-maroon)',
+  'var(--ot-navy-text)',
+  'var(--ot-danger)',
   'var(--ot-info)',
   'var(--ot-warning)',
   'var(--ot-success)',
@@ -146,7 +146,7 @@ export function WordCloud({ words, onSelect, label, className = '' }: WordCloudP
 
   return (
     <div
-      role="img"
+      role="group"
       aria-label={label ?? `Word cloud with ${valid.length} words. Drag words to rearrange them.`}
       className={`flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 p-4 font-sans ${className}`}
       onPointerMove={move}

@@ -26,6 +26,7 @@ export function CodeBlock({ code, language, maxHeight = 320, onCopy, className =
         <CopyButton text={text} onCopy={onCopy} />
       </div>
       <pre
+        tabIndex={0}
         className="scrollbar-thin overflow-auto p-3 font-mono text-[13px] leading-6 text-ot-text"
         style={{ maxHeight }}
       >

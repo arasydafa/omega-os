@@ -9,3 +9,7 @@
 
 Design rules live in `AGENTS.md`: tokens instead of hex, lucide icons only, no emoji, navy primary,
 maroon for danger only. Releases are tagged by the maintainer; do not tag or publish from a PR.
+
+## Accessibility tests
+
+`npm test` runs axe-core on open overlays and pickers in jsdom (jsdom cannot compute colour contrast). `npm run test:e2e` runs axe in Chromium on every docs route in light and dark, with reduced motion so colours are final. Build first: `npm run build && (cd apps/demo && npx vite build)`, and install the browser once with `npx playwright install chromium`.

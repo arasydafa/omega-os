@@ -96,7 +96,7 @@ describe('WordCloud', () => {
   it('drags a word to a new offset', () => {
     render(<WordCloud words={[{ text: 'omega', weight: 10 }]} />);
     const word = screen.getByText('omega');
-    const zone = screen.getByRole('img');
+    const zone = screen.getByRole('group');
     fireEvent(
       word,
       new MouseEvent('pointerdown', { clientX: 0, clientY: 0, bubbles: true }),
@@ -127,7 +127,7 @@ describe('WordCloud', () => {
         />,
       );
       const word = screen.getByText('omega');
-      const zone = screen.getByRole('img');
+      const zone = screen.getByRole('group');
       fireEvent(word, new MouseEvent('pointerdown', { clientX: 0, clientY: 0, bubbles: true }));
       // Hover over the second word's box: it gets pushed away mid-drag…
       fireEvent(zone, new MouseEvent('pointermove', { clientX: 110, clientY: 5, bubbles: true }));

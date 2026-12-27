@@ -8,7 +8,7 @@ const KEYS = Object.entries(defaultMessages).map(([key, value]) => ({
 
 function KeyTable() {
   return (
-    <div className="max-h-72 w-full overflow-auto rounded-ot-md border border-ot-border">
+    <div tabIndex={0} role="region" aria-label="Message keys" className="max-h-72 w-full overflow-auto rounded-ot-md border border-ot-border">
       <table className="w-full text-left font-mono text-xs">
         <thead className="sticky top-0 bg-ot-surface-2 text-ot-muted">
           <tr>

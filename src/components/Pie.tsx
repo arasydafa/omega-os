@@ -63,7 +63,7 @@ export function Pie({ data, size = 200, hole = true, showLegend = true, label, c
             key={d.label}
             type="button"
             aria-pressed={!off}
-            aria-label={`Toggle ${d.label}`}
+            aria-label={`Toggle ${d.label} ${pct}%`}
             onClick={() => toggle(d.label)}
             className={`inline-flex items-center gap-1.5 rounded-ot-sm px-1.5 py-0.5 transition-opacity ${
               off ? 'opacity-50' : 'text-ot-muted hover:bg-ot-surface'

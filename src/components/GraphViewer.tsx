@@ -218,7 +218,7 @@ export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, 
         width="100%"
         viewBox={`0 0 ${W} ${height}`}
         style={{ height }}
-        role="img"
+        role="group"
         aria-label={`Graph with ${nodes.length} nodes and ${edges.length} edges`}
         className="block cursor-grab touch-none select-none active:cursor-grabbing"
         onPointerDown={(e) => {
@@ -272,7 +272,8 @@ export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, 
               <g
                 key={n.id}
                 role="button"
-                aria-label={`Node ${n.label}${selected ? ', selected' : ''}`}
+                aria-label={n.sub ? `${n.label} ${n.sub}` : n.label}
+                aria-pressed={selected}
                 tabIndex={0}
                 onClick={() => onSelect?.(n.id)}
                 onKeyDown={(e) => {
@@ -308,6 +309,7 @@ export function GraphViewer({ nodes, edges, selectedId, onSelect, height = 320, 
                 <text x={p.x + 12} y={p.y + (n.sub ? 21 : 31)} fontSize={13} fontWeight={600} className="fill-ot-text">
                   {n.label.length > 20 ? `${n.label.slice(0, 19)}…` : n.label}
                 </text>
+                {n.sub ? ' ' : null}
                 {n.sub ? (
                   <text x={p.x + 12} y={p.y + 38} fontSize={11} className="fill-ot-muted">
                     {n.sub.length > 24 ? `${n.sub.slice(0, 23)}…` : n.sub}

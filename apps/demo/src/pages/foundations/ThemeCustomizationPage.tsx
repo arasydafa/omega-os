@@ -25,7 +25,7 @@ const PRESETS: Preset[] = [
       '--ot-surface-2': '#ece4d5',
       '--ot-border': '#ded3bf',
       '--ot-text': '#2a2118',
-      '--ot-muted': '#7a6a55',
+      '--ot-muted': '#5c4f3c',
     },
   },
   {
