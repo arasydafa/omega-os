@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `npm run test:e2e` and a CI job (`e2e (axe)`): axe-core in a real browser on every docs route in light and dark (187 checks), which also fails on a blank production build.
 - `@omega-os/ui/tokens.json`: the design tokens as `{ light, dark }` maps (generated from `tokens.css` at build time and checked by `verify`).
 - `npm run check:size` and a CI step: gzip budgets for one component, three components and the whole library (about 0.7 kB, 3.1 kB and 36 kB today), which also proves tree-shaking.
 - A deprecation policy in `docs/VERSIONING.md`.
@@ -30,6 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Repo: CI job on React 18, CI job that installs the packed tarball, Dependabot, SECURITY, CONTRIBUTING, issue and PR templates, `engines`.
 
 ### Fixed
+- Found by the real-browser axe run: WordCloud words were nearly invisible on dark surfaces (navy and maroon, now theme-aware tokens); TimingBar segments used white text on pastel status colours in dark mode; a disabled MultiSelect faded its chips below readable contrast (now restyled instead); code blocks and the file viewer that scroll are now keyboard-focusable; Treemap, WordCloud, Heatmap and GraphViewer no longer use `role="img"` around focusable children (now `group`); the FileUpload dropzone no longer nests a file input inside a `role="button"` (the input is hidden) and is named from its visible text; Pie legend names include the visible percentage; GraphViewer node names match their visible text.
 - Accessibility (found by new axe tests on open overlays and pickers): the DatePicker and DateRangePicker day grid now has `row` elements and the month and year views are groups; Combobox and MultiSelect list items no longer break the listbox structure, an empty result shows a status message instead of an empty listbox, and the date, range and time inputs no longer carry an invalid `aria-expanded`.
 - Input, Textarea, Select and Combobox link helper and error text with `aria-describedby`; Combobox exposes `aria-controls` and `aria-activedescendant`; Escape in a Combobox closes only the list.
 - Dropdown: trigger gets `aria-haspopup` and `aria-expanded`, focus moves into the menu, Up/Down/Home/End walk items, focus returns to the trigger.

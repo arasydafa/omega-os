@@ -110,12 +110,14 @@ export function MultiSelect({
           onClick={() => inputRef.current?.focus()}
           className={`flex min-h-10 flex-wrap items-center gap-1.5 rounded-ot-md border bg-ot-bg py-1.5 pl-2 pr-9 transition-shadow focus-within:border-navy focus-within:shadow-ot-ring ${
             error ? 'border-danger focus-within:border-danger' : 'border-ot-border'
-          } ${disabled ? 'cursor-not-allowed opacity-50' : ''}`}
+          } ${disabled ? 'cursor-not-allowed bg-ot-surface-2' : ''}`}
         >
           {current.map((v) => (
             <span
               key={v}
-              className="inline-flex items-center gap-1 rounded-ot-sm bg-navy px-2 py-0.5 font-sans text-xs font-semibold text-white"
+              className={`inline-flex items-center gap-1 rounded-ot-sm px-2 py-0.5 font-sans text-xs font-semibold ${
+                disabled ? 'bg-ot-border text-ot-text' : 'bg-navy text-white'
+              }`}
             >
               {labelOf(v)}
               {disabled ? null : (

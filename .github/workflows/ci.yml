@@ -93,6 +93,26 @@ jobs:
           done
           echo "Tailwind 4 build contains the library classes with no consumer config"
 
+  e2e:
+    name: e2e (axe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm ci --no-audit --no-fund
+        working-directory: apps/demo
+      - run: npx vite build
+        working-directory: apps/demo
+      - run: npx playwright install --with-deps chromium
+      # axe-core in a real browser on every docs route, light and dark. This also
+      # catches a blank production build, which unit tests cannot see.
+      - run: npm run test:e2e
+
   demo:
     runs-on: ubuntu-latest
     defaults:

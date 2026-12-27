@@ -116,7 +116,7 @@ export function Treemap({ data, width = 320, height = 220, onSelect, label, clas
       <svg
         width="100%"
         viewBox={`0 0 ${width} ${height}`}
-        role="img"
+        role="group"
         aria-label={label ?? `Treemap with ${data.length} blocks`}
         className="block overflow-hidden rounded-ot-md"
       >

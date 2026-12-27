@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 // esbuild (built into Vitest) handles TSX with the automatic JSX runtime,
 // so no extra transform plugin is needed for tests.
@@ -6,6 +6,8 @@ export default defineConfig({
   // The docs app imports the package by name; point it at the source so its tests run against the working tree.
   resolve: { alias: [{ find: /^@omega-os\/ui$/, replacement: new URL('./src/index.ts', import.meta.url).pathname }] },
   test: {
+    // Playwright specs run with `npm run test:e2e`, not here.
+    exclude: [...configDefaults.exclude, 'e2e/**'],
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     globals: true,

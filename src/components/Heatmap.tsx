@@ -33,7 +33,7 @@ export function Heatmap({ data, xLabels, yLabels, onSelect, label, className = '
   return (
     <figure className={`font-sans ${className}`}>
       <div
-        role="img"
+        role="group"
         aria-label={label ?? `Heatmap with ${xs.length} columns and ${ys.length} rows`}
         className="grid gap-1"
         style={{ gridTemplateColumns: `auto repeat(${xs.length}, minmax(0, 1fr))` }}
