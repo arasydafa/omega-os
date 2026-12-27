@@ -103,6 +103,8 @@ const PAGE_MAP = {
   'components/TooltipPage.tsx': ['TooltipProps'],
   'components/ConfirmDialogPage.tsx': ['ConfirmDialogProps'],
   'components/PopoverPage.tsx': ['PopoverProps'],
+  'components/HoverCardPage.tsx': ['HoverCardProps'],
+  'components/VirtualListPage.tsx': ['VirtualListProps'],
   'components/TagPage.tsx': ['TagProps', 'TagInputProps'],
   'components/TreeViewPage.tsx': ['TreeViewProps'],
 };

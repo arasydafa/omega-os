@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `HoverCard`: a preview that opens on hover or focus with open and close delays, ignores touch, and closes on ESC.
+- `VirtualList`: renders only the rows in view (fixed row height) with `aria-posinset`/`aria-setsize`, so very long lists stay fast and announced correctly.
+
 ## [1.4.0] - Tailwind 4, i18n, a11y in a real browser, 13 new components
 
 ### Added
