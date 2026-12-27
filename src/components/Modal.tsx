@@ -113,7 +113,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-ot-modal flex items-center justify-center bg-black/50 p-5 backdrop-blur-sm ${
+      className={`fixed inset-0 z-ot-modal flex items-center justify-center bg-black/50 p-5 backdrop-blur-[4px] ${
         closing ? 'ot-anim-fade-out' : 'ot-anim-fade-in'
       }`}
       onMouseDown={(e) => {

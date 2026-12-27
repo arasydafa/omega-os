@@ -112,7 +112,7 @@ export function CommandPalette({ items, open, defaultOpen = false, onOpenChange,
   let lastGroup: string | undefined;
   return (
     <div
-      className="fixed inset-0 z-ot-modal flex items-start justify-center bg-black/50 p-4 pt-[12vh] backdrop-blur-sm ot-anim-fade-in"
+      className="fixed inset-0 z-ot-modal flex items-start justify-center bg-black/50 p-4 pt-[12vh] backdrop-blur-[4px] ot-anim-fade-in"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}

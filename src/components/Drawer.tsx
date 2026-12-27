@@ -92,7 +92,7 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-ot-modal bg-black/50 backdrop-blur-sm ${
+      className={`fixed inset-0 z-ot-modal bg-black/50 backdrop-blur-[4px] ${
         closing ? 'ot-anim-fade-out' : 'ot-anim-fade-in'
       }`}
       onMouseDown={(e) => {

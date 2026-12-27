@@ -13,7 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `Tabs` (`defaultValue`) and `Switch` (`defaultChecked`) can now be used uncontrolled; `value`/`checked` and `onChange` are optional.
 
 ### Changed
-- Switch knob uses `shadow-ot-sm` and the MultiSelect chip remove button `rounded-[2px]`, so both render the same in Tailwind 3 and 4.
+- Switch knob uses `shadow-ot-sm`, the MultiSelect chip remove button `rounded-[2px]`, and the Modal, Drawer and CommandPalette backdrops `backdrop-blur-[4px]`, so they render the same in Tailwind 3 and 4 (`check:tailwind` now fails on names whose meaning changed in v4).
 - Dev tooling updated (Vitest 5, jsdom 29, Vite 8 for the docs app); `npm audit` reports 0 vulnerabilities at the root and in the docs app.
 - `ConfirmDialog`: a rejected `onConfirm` is logged and the dialog stays open instead of raising an unhandled rejection.
 - `WordCloud` and `GraphViewer` ignore pointer-capture errors.

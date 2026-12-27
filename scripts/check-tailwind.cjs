@@ -32,7 +32,8 @@ for (const f of walk(dist)) {
 const candidates = [...tokens];
 
 const esc = (c) => c.replace(/[^a-zA-Z0-9_-]/g, (ch) => '\\' + ch);
-const has = (css, c) => css.includes('.' + esc(c));
+// Exact class match: `.col` must not be satisfied by `.col-span-2`.
+const has = (css, c) => css.includes('.' + esc(c)) && new RegExp('\\.' + esc(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9_\\\\-])').test(css);
 
 async function v3() {
   const postcss = require('postcss');
@@ -67,6 +68,14 @@ ${entry}`;
     if (a && b) both++;
     else if (a) missing4.push(c);
     else if (b) missing3.push(c);
+  }
+  // Names that exist in both versions but mean something different (renamed in v4).
+  // A rule existing is not enough for these, so they are not allowed at all.
+  const CHANGED = ['shadow', 'shadow-sm', 'drop-shadow', 'drop-shadow-sm', 'blur', 'blur-sm', 'backdrop-blur', 'backdrop-blur-sm', 'rounded', 'rounded-sm', 'ring'];
+  const changed = candidates.filter((c) => CHANGED.includes(c));
+  if (changed.length) {
+    console.error('Utilities that changed meaning in Tailwind 4 (use an explicit value or a token): ' + changed.join(' '));
+    process.exit(1);
   }
   console.log(`${candidates.length} tokens, ${both} generate rules in both Tailwind 3 and 4`);
   if (missing3.length) console.log('only in v4 (informational):', missing3.join(' '));
