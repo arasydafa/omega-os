@@ -6,8 +6,9 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Clock, X } from 'lucide-react';
 import { useEscapeLayer } from '../overlay.js';
 import { FormValue } from './FormValue.js';
+import type { RootAttrs } from '../native.js';
 
-export interface TimePickerProps {
+export interface TimePickerProps extends RootAttrs {
   /** Submits the time (HH:mm) through a plain form. */
   name?: string;
   /** 24-hour time, HH:mm. */
@@ -55,6 +56,7 @@ export function TimePicker({
   placeholder = 'Pick a time',
   disabled = false,
   className = '',
+  ...rest
 }: TimePickerProps) {
   const m = useMessages();
   const fieldId = useId();
@@ -146,7 +148,7 @@ export function TimePicker({
 
   return (
     <>
-      <div ref={rootRef} className={className}>
+      <div {...rest} ref={rootRef} className={className}>
         {label ? (
           <label htmlFor={fieldId} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
             {label}

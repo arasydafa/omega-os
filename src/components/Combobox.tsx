@@ -5,13 +5,14 @@ import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { FormValue } from './FormValue.js';
+import type { RootAttrs } from '../native.js';
 
 export interface ComboboxOption {
   value: string;
   label: string;
 }
 
-export interface ComboboxProps {
+export interface ComboboxProps extends RootAttrs {
   /** Submits the selected value through a plain form (hidden input). */
   name?: string;
   options: ComboboxOption[];
@@ -38,6 +39,7 @@ export function Combobox({
   error,
   disabled = false,
   className = '',
+  ...rest
 }: ComboboxProps) {
   const m = useMessages();
   const fieldId = useId();
@@ -95,7 +97,7 @@ export function Combobox({
 
   return (
     <>
-      <div
+      <div {...rest}
         ref={rootRef}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) close();

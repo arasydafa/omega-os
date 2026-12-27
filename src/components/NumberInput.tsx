@@ -5,8 +5,9 @@ import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { FormValue } from './FormValue.js';
+import type { RootAttrs } from '../native.js';
 
-export interface NumberInputProps {
+export interface NumberInputProps extends RootAttrs {
   /** Submits the number through a plain form. */
   name?: string;
   value?: number | null;
@@ -41,6 +42,7 @@ export function NumberInput({
   placeholder,
   disabled = false,
   className = '',
+  ...rest
 }: NumberInputProps) {
   const m = useMessages();
   const id = useId();
@@ -87,7 +89,7 @@ export function NumberInput({
 
   return (
     <>
-      <div className={className}>
+      <div {...rest} className={className}>
         {label ? (
           <label htmlFor={id} className="mb-1.5 block font-sans text-[13px] font-semibold text-ot-text">
             {label}

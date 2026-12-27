@@ -4,8 +4,9 @@ import { useId, useRef, useState } from 'react';
 import type { ClipboardEvent, KeyboardEvent } from 'react';
 import { useMessages } from '../messages.js';
 import { FormValue } from './FormValue.js';
+import type { RootAttrs } from '../native.js';
 
-export interface OtpInputProps {
+export interface OtpInputProps extends RootAttrs {
   /** Submits the code through a plain form. */
   name?: string;
   /** Number of boxes. Defaults to 6. */
@@ -38,6 +39,7 @@ export function OtpInput({
   pattern = /^\d$/,
   disabled = false,
   className = '',
+  ...rest
 }: OtpInputProps) {
   const m = useMessages();
   const id = useId();
@@ -98,7 +100,7 @@ export function OtpInput({
 
   return (
     <>
-      <div className={className}>
+      <div {...rest} className={className}>
         <div role="group" aria-label={label} aria-describedby={error || helper ? messageId : undefined}>
           <p className="mb-1.5 font-sans text-[13px] font-semibold text-ot-text" aria-hidden>
             {label}
