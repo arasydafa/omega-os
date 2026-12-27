@@ -48,7 +48,7 @@ Once the package is published to npm it will be `npm install @omega-os/ui lucide
 Tagging a release (`v*`) publishes to npm and attaches the tarball to a GitHub
 release; that has not happened yet.
 
-Peer dependencies: `react` and `react-dom` (>=18), `tailwindcss` ^3.3, and
+Peer dependencies: `react` and `react-dom` (>=18), `tailwindcss` ^3.3 or ^4, and
 `lucide-react`. The `Markdown` component additionally needs two optional
 peers, loaded only when you render it:
 
@@ -68,8 +68,10 @@ import '@omega-os/ui/tokens.css';
 import './index.css';
 ```
 
-2. Register the preset in `tailwind.config.js` (include the UI dist so
-   library classes are generated):
+2. Wire up Tailwind.
+
+   **Tailwind 3**: register the preset in `tailwind.config.js` (include the UI
+   dist so library classes are generated):
 
 ```js
 export default {
@@ -77,6 +79,21 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}', './node_modules/@omega-os/ui/dist/**/*.js'],
 };
 ```
+
+   **Tailwind 4**: there is no config file. Import the tokens and the theme
+   next to Tailwind in your CSS entry. The theme file already tells Tailwind to
+   scan the library, so no `content` or `@source` line is needed:
+
+```css
+@import "tailwindcss";
+@import "@omega-os/ui/tokens.css";
+@import "@omega-os/ui/tailwind.css";
+```
+
+   It maps the same `--ot-*` tokens to the same class names, defines the `dark`
+   variant as the `.dark` class (not the OS setting), and restores the pointer
+   cursor on buttons that Tailwind 3's preflight used to give. That cursor rule
+   has zero specificity, so any rule of yours wins.
 
 3. Use semantic classes:
 

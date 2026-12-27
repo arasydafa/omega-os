@@ -6,9 +6,11 @@ https://arasydafa.github.io/omega-os/.
 ## Setup
 
 - `import '@omega-os/ui/tokens.css'` once, at the app entry.
-- Tailwind: `presets: [require('@omega-os/ui/tailwind.preset.js')]` and add
+- Tailwind 3: `presets: [require('@omega-os/ui/tailwind.preset.js')]` and add
   `./node_modules/@omega-os/ui/dist/**/*.js` to `content`.
-- Peers: react, react-dom, tailwindcss 3, lucide-react. `Markdown` also needs
+- Tailwind 4: no config file; in the CSS entry `@import "tailwindcss"; @import "@omega-os/ui/tokens.css"; @import "@omega-os/ui/tailwind.css";`.
+  Same class names as v3 (`bg-ot-bg`, `rounded-ot-md`).
+- Peers: react, react-dom, tailwindcss 3 or 4, lucide-react. `Markdown` also needs
   the optional `react-markdown` and `remark-gfm`.
 
 ## Rules
