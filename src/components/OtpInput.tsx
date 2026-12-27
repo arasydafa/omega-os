@@ -4,6 +4,7 @@ import { useId, useRef, useState } from 'react';
 import type { ClipboardEvent, KeyboardEvent } from 'react';
 import { useMessages } from '../messages.js';
 import { FormValue } from './FormValue.js';
+import { controlProps, splitControlAttrs } from '../native.js';
 import type { RootAttrs } from '../native.js';
 
 export interface OtpInputProps extends RootAttrs {
@@ -41,6 +42,7 @@ export function OtpInput({
   className = '',
   ...rest
 }: OtpInputProps) {
+  const { control, root } = splitControlAttrs(rest);
   const m = useMessages();
   const id = useId();
   const messageId = `${id}-msg`;
@@ -100,8 +102,13 @@ export function OtpInput({
 
   return (
     <>
-      <div {...rest} className={className}>
-        <div role="group" aria-label={label} aria-describedby={error || helper ? messageId : undefined}>
+      <div {...root} className={className}>
+        <div
+          role="group"
+          id={control.id}
+          {...controlProps(control, { describedBy: error || helper ? messageId : undefined })}
+          aria-label={control['aria-label'] ?? label}
+        >
           <p className="mb-1.5 font-sans text-[13px] font-semibold text-ot-text" aria-hidden>
             {label}
           </p>
