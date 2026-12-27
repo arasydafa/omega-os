@@ -12,7 +12,8 @@ export type TableAlign = 'left' | 'center' | 'right';
 export type SortDir = 'asc' | 'desc';
 
 export interface TableColumn<T> {
-  key: string;
+  /** The row field to show and sort by. Autocompletes the fields of `T`; any other string works with `render`. */
+  key: Extract<keyof T, string> | (string & {});
   header: ReactNode;
   /** Cell content. Defaults to the row's value under `key`. */
   render?: (row: T, index: number) => ReactNode;
@@ -50,11 +51,15 @@ export interface TableProps<T> {
   /** Controlled sort. Omit both for uncontrolled. */
   sortKey?: string | null;
   sortDir?: SortDir | null;
+  onSortChange?: (key: string | null, dir: SortDir | null) => void;
+  /** @deprecated Use `onSortChange`. Still called, so nothing breaks. */
   onSort?: (key: string | null, dir: SortDir | null) => void;
   /** Renders a filter box above the table. */
   filterable?: boolean;
   /** Controlled filter text. Omit for uncontrolled. */
   filter?: string;
+  onFilterChange?: (query: string) => void;
+  /** @deprecated Use `onFilterChange`. Still called, so nothing breaks. */
   onFilter?: (query: string) => void;
   filterPlaceholder?: string;
   className?: string;
@@ -85,9 +90,11 @@ export function Table<T>({
   sortKey: controlledKey,
   sortDir: controlledDir,
   onSort,
+  onSortChange,
   filterable = false,
   filter: controlledFilter,
   onFilter,
+  onFilterChange,
   filterPlaceholder = 'Filter rows…',
   className = '',
 }: TableProps<T>) {
@@ -115,11 +122,13 @@ export function Table<T>({
       setInnerKey(nextKey);
       setInnerDir(nextDir);
     }
+    onSortChange?.(nextKey, nextDir);
     onSort?.(nextKey, nextDir);
   };
 
   const setQuery = (next: string) => {
     if (controlledFilter === undefined) setInnerFilter(next);
+    onFilterChange?.(next);
     onFilter?.(next);
   };
 

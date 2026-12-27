@@ -53,7 +53,7 @@ export { DatePicker } from './components/DatePicker.js';
 export type { DatePickerProps } from './components/DatePicker.js';
 
 export { Drawer } from './components/Drawer.js';
-export type { DrawerProps, DrawerSide } from './components/Drawer.js';
+export type { DrawerSize, DrawerProps, DrawerSide } from './components/Drawer.js';
 
 export { Dropdown } from './components/Dropdown.js';
 export type { DropdownItemDef, DropdownProps } from './components/Dropdown.js';
@@ -201,7 +201,7 @@ export type { VisuallyHiddenProps } from './components/VisuallyHidden.js';
 export { RadioGroup } from './components/RadioGroup.js';
 export type { RadioGroupOption, RadioGroupProps } from './components/RadioGroup.js';
 export { SegmentedControl } from './components/SegmentedControl.js';
-export type { SegmentOption, SegmentedControlProps } from './components/SegmentedControl.js';
+export type { SegmentOption, SegmentedControlProps, SegmentedControlSize } from './components/SegmentedControl.js';
 export { Container, Stack } from './components/Layout.js';
 export type { ContainerProps, ContainerSize, StackAlign, StackDirection, StackGap, StackJustify, StackProps } from './components/Layout.js';
 

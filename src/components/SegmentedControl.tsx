@@ -12,6 +12,8 @@ export interface SegmentOption {
   disabled?: boolean;
 }
 
+export type SegmentedControlSize = 'sm' | 'md';
+
 export interface SegmentedControlProps {
   options: SegmentOption[];
   value?: string;
@@ -19,7 +21,7 @@ export interface SegmentedControlProps {
   onChange?: (value: string) => void;
   /** Accessible name for the group. */
   label?: string;
-  size?: 'sm' | 'md';
+  size?: SegmentedControlSize;
   className?: string;
 }
 
