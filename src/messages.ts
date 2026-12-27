@@ -43,6 +43,8 @@ export interface Messages {
   pickLastDay: string;
   hour: string;
   selectAllRows: string;
+  otpDigit: (n: number, count: number) => string;
+  ratingValue: (n: number, max: number) => string;
   selectRow: string;
   minute: string;
   // Carousel, pagination, navigation
@@ -98,6 +100,8 @@ export const defaultMessages: Messages = {
   pickLastDay: 'Pick the last day.',
   hour: 'Hour',
   selectAllRows: 'Select all rows',
+  otpDigit: (n, count) => `Digit ${n} of ${count}`,
+  ratingValue: (n, max) => `${n} of ${max}`,
   selectRow: 'Select row',
   minute: 'Minute',
   previousSlide: 'Previous slide',

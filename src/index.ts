@@ -164,6 +164,14 @@ export type { Breakpoint } from './useMediaQuery.js';
 
 export { MessagesProvider, defaultMessages, useMessages } from './messages.js';
 export type { Messages, MessagesProviderProps } from './messages.js';
+export { Collapsible } from './components/Collapsible.js';
+export type { CollapsibleProps } from './components/Collapsible.js';
+export { ToggleGroup } from './components/ToggleGroup.js';
+export type { ToggleGroupOption, ToggleGroupProps } from './components/ToggleGroup.js';
+export { Rating } from './components/Rating.js';
+export type { RatingProps } from './components/Rating.js';
+export { OtpInput } from './components/OtpInput.js';
+export type { OtpInputProps } from './components/OtpInput.js';
 export { Field } from './components/Field.js';
 export type { FieldControlProps, FieldProps } from './components/Field.js';
 export { NumberInput } from './components/NumberInput.js';
