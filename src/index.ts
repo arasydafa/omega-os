@@ -164,6 +164,8 @@ export type { Breakpoint } from './useMediaQuery.js';
 
 export { MessagesProvider, defaultMessages, useMessages } from './messages.js';
 export type { Messages, MessagesProviderProps } from './messages.js';
+export { Field } from './components/Field.js';
+export type { FieldControlProps, FieldProps } from './components/Field.js';
 export { NumberInput } from './components/NumberInput.js';
 export type { NumberInputProps } from './components/NumberInput.js';
 export { MultiSelect } from './components/MultiSelect.js';

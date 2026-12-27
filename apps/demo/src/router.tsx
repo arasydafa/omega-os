@@ -28,6 +28,7 @@ const PAGE_ROUTES: ReadonlyArray<readonly [string, string]> = [
   ['foundations/radius', 'foundations/RadiusPage'],
   ['foundations/icons', 'foundations/IconsPage'],
   ['components/stack', 'components/StackPage'],
+  ['components/field', 'components/FieldPage'],
   ['components/number-input', 'components/NumberInputPage'],
   ['components/multi-select', 'components/MultiSelectPage'],
   ['components/context-menu', 'components/ContextMenuPage'],

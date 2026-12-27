@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { useMessages } from '../messages.js';
 import { EmptyState } from './EmptyState.js';
 import { SearchBar } from './SearchBar.js';
 import { Skeleton } from './Skeleton.js';
@@ -13,6 +14,7 @@ export type SortDir = 'asc' | 'desc';
 export interface TableColumn<T> {
   key: string;
   header: ReactNode;
+  /** Cell content. Defaults to the row's value under `key`. */
   render?: (row: T, index: number) => ReactNode;
   align?: TableAlign;
   /** Loading placeholder for this column. Defaults to a text-width bar. */
@@ -32,6 +34,14 @@ export interface TableProps<T> {
   /** Key of the highlighted row. */
   selectedKey?: string | number | null;
   onRowClick?: (row: T) => void;
+  /** Adds a checkbox column with a select-all box in the header. */
+  selectable?: boolean;
+  /** Controlled selection: the keys returned by keyOf. Omit for uncontrolled. */
+  selectedKeys?: (string | number)[];
+  defaultSelectedKeys?: (string | number)[];
+  onSelectionChange?: (keys: (string | number)[]) => void;
+  /** Accessible name of a row's checkbox, e.g. (row) => `Select ${row.name}`. Defaults to "Select row". */
+  rowLabel?: (row: T) => string;
   loading?: boolean;
   loadingRows?: number;
   emptyTitle?: ReactNode;
@@ -62,6 +72,11 @@ export function Table<T>({
   keyOf,
   selectedKey,
   onRowClick,
+  selectable = false,
+  selectedKeys: controlledSelection,
+  defaultSelectedKeys = [],
+  onSelectionChange,
+  rowLabel,
   loading = false,
   loadingRows = 3,
   emptyTitle = 'No data',
@@ -76,6 +91,9 @@ export function Table<T>({
   filterPlaceholder = 'Filter rows…',
   className = '',
 }: TableProps<T>) {
+  const m = useMessages();
+  const [innerSelection, setInnerSelection] = useState<(string | number)[]>(defaultSelectedKeys);
+  const selection = controlledSelection !== undefined ? controlledSelection : innerSelection;
   const [innerKey, setInnerKey] = useState<string | null>(null);
   const [innerDir, setInnerDir] = useState<SortDir | null>(null);
   const [innerFilter, setInnerFilter] = useState('');
@@ -137,6 +155,23 @@ export function Table<T>({
     });
   }, [filtered, sortKey, sortDir, columns]);
 
+  const commitSelection = (next: (string | number)[]) => {
+    if (controlledSelection === undefined) setInnerSelection(next);
+    onSelectionChange?.(next);
+  };
+  const shownKeys = sorted.map((row, i) => keyOf(row, i));
+  const checkedShown = shownKeys.filter((k) => selection.includes(k));
+  const allChecked = shownKeys.length > 0 && checkedShown.length === shownKeys.length;
+  const someChecked = checkedShown.length > 0 && !allChecked;
+  const toggleAll = () =>
+    commitSelection(
+      allChecked
+        ? selection.filter((k) => !shownKeys.includes(k))
+        : [...selection, ...shownKeys.filter((k) => !selection.includes(k))],
+    );
+  const toggleRow = (key: string | number) =>
+    commitSelection(selection.includes(key) ? selection.filter((k) => k !== key) : [...selection, key]);
+
   const showEmpty = !loading && sorted.length === 0;
   return (
     <div className={`font-sans ${className}`}>
@@ -152,6 +187,21 @@ export function Table<T>({
       <table className="w-full border-collapse text-sm" aria-busy={loading || undefined}>
         <thead>
           <tr className="bg-ot-surface text-left text-xs uppercase tracking-wide text-ot-muted">
+            {selectable ? (
+              <th scope="col" className="w-10 px-3 py-2.5">
+                <input
+                  type="checkbox"
+                  aria-label={m.selectAllRows}
+                  checked={allChecked}
+                  disabled={loading || shownKeys.length === 0}
+                  ref={(el) => {
+                    if (el) el.indeterminate = someChecked;
+                  }}
+                  onChange={toggleAll}
+                  className="h-4 w-4 cursor-pointer accent-navy"
+                />
+              </th>
+            ) : null}
             {columns.map((col) => (
               <th
                 key={col.key}
@@ -185,6 +235,7 @@ export function Table<T>({
           {loading
             ? Array.from({ length: loadingRows }, (_, i) => (
                 <tr key={`loading-${i}`} className="border-t border-ot-border">
+                  {selectable ? <td className="w-10 px-3 py-2.5" /> : null}
                   {columns.map((col) => (
                     <td key={col.key} className={`px-3 py-2.5 ${ALIGN[col.align ?? 'left']}`}>
                       {col.skeleton ?? (
@@ -205,7 +256,8 @@ export function Table<T>({
                 </tr>
               ))
             : sorted.map((row, i) => {                const key = keyOf(row, i);
-                const selected = selectedKey != null && key === selectedKey;
+                const checked = selection.includes(key);
+                const selected = (selectedKey != null && key === selectedKey) || (selectable && checked);
                 return (
                   <tr
                     key={key}
@@ -215,9 +267,21 @@ export function Table<T>({
                       onRowClick ? 'cursor-pointer hover:bg-ot-surface' : ''
                     } ${selected ? 'bg-navy-bg' : ''}`}
                   >
+                    {selectable ? (
+                      <td className="w-10 px-3 py-2.5">
+                        <input
+                          type="checkbox"
+                          aria-label={rowLabel ? rowLabel(row) : m.selectRow}
+                          checked={checked}
+                          onClick={(e) => e.stopPropagation()}
+                          onChange={() => toggleRow(key)}
+                          className="h-4 w-4 cursor-pointer accent-navy"
+                        />
+                      </td>
+                    ) : null}
                     {columns.map((col) => (
                       <td key={col.key} className={`px-3 py-2.5 text-ot-text ${ALIGN[col.align ?? 'left']}`}>
-                        {col.render ? col.render(row, i) : null}
+                        {col.render ? col.render(row, i) : ((row as Record<string, unknown>)[col.key] as ReactNode)}
                       </td>
                     ))}
                   </tr>

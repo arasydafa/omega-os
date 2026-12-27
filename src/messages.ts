@@ -42,6 +42,8 @@ export interface Messages {
   pickFirstDay: string;
   pickLastDay: string;
   hour: string;
+  selectAllRows: string;
+  selectRow: string;
   minute: string;
   // Carousel, pagination, navigation
   previousSlide: string;
@@ -95,6 +97,8 @@ export const defaultMessages: Messages = {
   pickFirstDay: 'Pick the first day.',
   pickLastDay: 'Pick the last day.',
   hour: 'Hour',
+  selectAllRows: 'Select all rows',
+  selectRow: 'Select row',
   minute: 'Minute',
   previousSlide: 'Previous slide',
   nextSlide: 'Next slide',
