@@ -109,6 +109,6 @@
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^6.0.0",
-    "@fontsource/plus-jakarta-sans": "^6.0.0"
+    "@fontsource/plus-jakarta-sans": "^6.0.2"
   }
 }
