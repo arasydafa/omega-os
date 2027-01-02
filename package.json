@@ -108,7 +108,7 @@
     "provenance": true
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.2",
     "@fontsource/plus-jakarta-sans": "^6.0.0"
   }
 }
