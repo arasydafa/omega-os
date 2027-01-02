@@ -71,13 +71,13 @@
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "jsdom": "^31.3.0",
-    "lucide-react": "^1.96.0",
+    "lucide-react": "^1.97.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "typescript": "^5.6.3",
-    "typescript-eslint": "^8.15.0",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   },
   "keywords": [
